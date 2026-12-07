@@ -2,13 +2,39 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
+	"log/slog"
 	"net/http"
+
+	"speak/backend/internal/chat"
+	"speak/backend/internal/speech"
 )
 
-func NewRouter() http.Handler {
+// Speech is the speech service (TTS + ASR).
+type Speech interface {
+	Transcribe(ctx context.Context, audio []byte, contentType string) (speech.Transcript, error)
+	Synthesize(ctx context.Context, text string) ([]byte, error)
+}
+
+// Chat produces the tutor's reply.
+type Chat interface {
+	Reply(ctx context.Context, history []chat.Turn, said string) (string, error)
+}
+
+type Deps struct {
+	Speech Speech
+	Chat   Chat
+	Log    *slog.Logger
+}
+
+func NewRouter(d Deps) http.Handler {
+	if d.Log == nil {
+		d.Log = slog.Default()
+	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", health)
+	mux.Handle("POST /api/talk", talkHandler(d))
 	return mux
 }
 
@@ -20,4 +46,8 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(v)
+}
+
+func writeError(w http.ResponseWriter, status int, msg string) {
+	writeJSON(w, status, map[string]string{"error": msg})
 }

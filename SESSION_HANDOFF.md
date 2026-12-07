@@ -3,36 +3,37 @@
 > Overwrite this file at the end of every session. It is a snapshot for the next agent, not a log
 > (history goes in `PROGRESS.md`). Keep it short.
 
-**Last updated:** 2026-12-07 — Session 1 (scaffold + design review)
+**Last updated:** 2026-12-07 — Session 2 (MVP build: voice conversation)
 
 ## State right now
-- Monorepo skeleton done: `frontend/` (Vite React TS), `backend/` (Go), `tts/` (Kokoro stub), `resources/`, `docs/`.
-- Working: `GET :8080/api/health`, `GET :5173/api/health` (proxy), `GET :8001/health`, `go test ./...`, `npm run build`.
-- Stubs: `POST :8001/synthesize` returns 501; `backend/internal/tts` and `internal/lesson` empty.
-- Added: structured JSON logging (Go `internal/logging`, Python `tts/log.py`), fixed chunking `tts/chunking.py` (+7 tests), `docs/BOUNDARIES.md` + `scripts/check-boundaries.sh`, `clean-state-checklist.md`.
-- Added model routing: Haiku subagents `.claude/agents/handoff-writer.md` and `.claude/agents/doc-scribe.md`, `docs/ORCHESTRATION.md`, and a "Model routing" section in `CLAUDE.md` and `AGENTS.md`.
-- Design review (grill) done. Decisions written into `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/TEST.md`, `docs/BOUNDARIES.md` (planned-changes table), `feature-lists.json`, `CLAUDE.md`/`AGENTS.md`.
-- Key decisions: local single-user; `tts/` to be renamed `speech/` (Kokoro + faster-whisper base.en, no target-phrase bias); TTS audio on demand with disk cache in `data/cache`; SQLite `data/speak.db` via modernc.org/sqlite; scoring in Go `internal/score` (word alignment, focus words x2, pass >= 0.80); uploads webm/opus max 2MB / 15s; TTS quality not measured; latency p95 < 1.5s cold, < 100ms cached.
-- Verification tiers: Tier 1 unit + boundaries every commit; `[api]` automated API tests; `[ui]` manual 5-item checklist the user confirms; `[eval]` `scripts/eval.sh` scorer gate (false pass <= 5%, false fail <= 10%, per-word accuracy >= 90%) on 30 real clips.
-- `feature-lists.json` has 11 features, all `"passes": false`. New: `speech-service`, `asr-transcribe`, `eval-dataset`, `eval-harness`. `pronunciation-feedback` is blocked_by `eval-dataset` and `eval-harness`.
-- `.gitignore` ignores `data/` and `eval/dataset/*` except `labels.json`.
-- Git initialised, nothing committed.
+- MVP works: learner speaks → faster-whisper transcript → Claude reply via Claude Code CLI (`claude -p --model haiku`, no tools/settings/MCP, temp cwd) → reply spoken by local Kokoro.
+- `tts/` renamed to `speech/`. `speech/engines.py` (Kokoro + faster-whisper base.en CPU int8, lazy-loaded, background warmup), `speech/server.py` (`/health`, `/synthesize`, `/transcribe`; 400/413/415/500), `speech/test_server.py`, `speech/requirements.txt`.
+- Go: `internal/speech` (client, StatusError), `internal/chat` (claude CLI, last 10 turns, `<learner>` tags), `POST /api/talk` in `internal/api/talk.go` (2MB, webm/ogg/wav, 15s, history validation; 400/413/415/422/502; reply audio as base64 WAV inline).
+- Frontend: `ConversationPage`, `useRecorder` (15s auto-stop), `api/talk.ts`.
+- `feature-lists.json` passes: `health`, `voice-conversation`, `speech-service`, `asr-transcribe`. All others `false`.
+- Verification: Tier 1 green (gofmt, go vet, go test, 13 python tests, ruff `--target-version py39`, oxlint, tsc + vite build, boundaries). Playwright E2E 5/5 passed twice; results in `frontend/e2e/results/latest.json` and `docs/TEST-RESULTS.md`.
+- Per turn ~9–12 s (ASR 0.9–2.4 s, Claude ~3.1 s, TTS 4.5–5.9 s).
+- Committed at end of session 2 (`feat: voice conversation MVP`).
 
 ## In progress
 Nothing half-done.
 
 ## Blockers / environment
-- conda not installed on dev machine → Kokoro env `kokoro` never created; `init.sh` skips TTS with a warning.
-- `pronunciation-feedback` cannot pass until the user records and labels 30 eval clips (`eval-dataset`).
+- No blockers for MVP.
+- Not verified: conda env path (`speech/environment.yml` says Python 3.9; only the uv 3.12 venv was tested). conda not installed; not needed.
+- Not verified: real microphone and human speech (fake mic fixture only); manual UI checklist not yet run by the user.
 
 ## Next session: start here
-1. Install Miniconda, run `./init.sh` (creates `kokoro` env), verify feature `health` → set `passes: true`.
-2. Build `speech-service`: rename `tts/` → `speech/`, add faster-whisper to the env, `TTS_URL` → `SPEECH_URL`, update `init.sh`, docs and boundary script.
-3. End session with `clean-state-checklist.md`.
+1. User tries the demo with a real mic: `./init.sh`, then open http://localhost:5173.
+2. Speed up turn time: TTS is the largest cost. First try one prompt line capping replies at ~25 words (`internal/chat` systemPrompt); only consider streaming if that is not enough.
+3. Phase 2, starting with `lesson-list`, then `tts-synthesize` (lesson phrase audio + cache).
+4. User records 30 eval clips for `eval-dataset`.
 
 ## Gotchas
-- `check-boundaries.sh` uses system `python3` (needs 3.10+ for `sys.stdlib_module_names`), not the conda 3.9 env.
+- First `./init.sh` run downloads torch and models (several minutes; HF cache).
+- `pkill -f` with a pattern that appears in your own command kills your shell. Anchor patterns, e.g. `'^\.venv/bin/python server\.py$'`.
+- Playwright `webServer` starts `./init.sh`. Stop any manually started services first (ports 8001, 8080, 5173).
+- faster-whisper's own `decode_audio` is broken with PyAV >= 15. Keep `engines.decode_audio`.
+- ruff must use `--target-version py39` to stay compatible with the conda spec.
+- `claude` CLI must be logged in, or replies fail.
 - `CLAUDE.md` and `AGENTS.md` must stay identical.
-- TTS service binds `127.0.0.1` only; frontend must go through `/api`.
-- Haiku subagents (`.claude/agents/`) only exist in Claude Code; give them full context in the prompt, since they do not see the conversation.
-- Until `speech-service` lands, docs and code still say `tts/` and `TTS_URL`; the planned rename is recorded in `docs/BOUNDARIES.md`.

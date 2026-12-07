@@ -1,7 +1,7 @@
 # Architecture
 
-> Status: target design agreed 2026-12-07. Code today still has `tts/` (Kokoro stub only); the rename to
-> `speech/` and everything marked *planned* land through `feature-lists.json`.
+> Status 2026-12-07: MVP voice conversation is **built and verified** (speech service, `/api/talk`, Claude replies,
+> conversation UI). Lessons, cache, scoring and storage are *planned* (Phase 2) via `feature-lists.json`.
 
 ```
 Browser (React, :5173)
@@ -10,6 +10,7 @@ Browser (React, :5173)
 Go API (:8080) ──reads──▶ resources/lessons/*.json   (validated at startup)
    │  ├─rw──▶ data/speak.db       (SQLite: attempts)
    │  └─rw──▶ data/cache/*.wav    (TTS audio cache)
+   │  exec (CLAUDE_BIN) ──▶ claude -p --model haiku   (tutor reply; no tools, no settings, cwd=tmp)
    │  HTTP (SPEECH_URL)
    ▼
 Speech service (Python, 127.0.0.1:8001)
@@ -27,11 +28,14 @@ Speech service (Python, 127.0.0.1:8001)
   | `config` | env config | done |
   | `logging` | slog JSON + request middleware | done |
   | `lesson` | load + validate lesson JSON | planned |
-  | `speech` (renamed from `tts`) | HTTP client for synthesize/transcribe + audio cache | planned |
+  | `speech` | HTTP client for synthesize/transcribe (`StatusError` for non-200) | done (cache planned) |
+  | `chat` | tutor reply via `claude -p` (JSON output, last 10 turns, learner text in `<learner>` tags) | done |
   | `score` | normalize, align, score attempts (pure, no I/O) | planned |
   | `store` | SQLite via `modernc.org/sqlite` (pure Go, no cgo) | planned |
-- **speech/** (renamed from `tts/`) — Python 3.9, one conda env `kokoro`: `kokoro`, `misaki[en]`, `soundfile`,
-  `faster-whisper`. Stdlib `http.server`; binds localhost only. Returns raw model output, never feedback.
+- **speech/** — `kokoro`, `misaki[en]`, `soundfile`, `faster-whisper`. Env: `speech/.venv` (uv, Python 3.12, torch CPU;
+  what is tested) or conda env `kokoro` (`environment.yml`, untested). Stdlib `http.server`; binds localhost only;
+  models warm up in a background thread at start. Audio decoded with PyAV in `engines.decode_audio`
+  (faster-whisper's own decoder breaks on PyAV ≥ 15). Returns raw model output, never feedback.
 
 ## Key decisions
 | Decision | Choice | Why |
@@ -42,6 +46,8 @@ Speech service (Python, 127.0.0.1:8001)
 | TTS audio | on demand + disk cache, plus `prewarm` command | fast after first play; lesson edits invalidate only changed phrases |
 | Storage | SQLite file `data/speak.db` | attempt history + queries, safe writes; pure-Go driver |
 | Scoring | in Go (`internal/score`) | testable without models; speech service stays a model runtime |
+| Tutor replies | Claude Code CLI headless, `haiku`, no tools/settings/MCP | user's choice ("Claude Code response"); no API key; fast (~3 s) |
+| Reply audio | base64 WAV inline in `/api/talk` JSON | one round trip; shortcut until replies get long |
 
 ## Audio cache
 Key = `sha256(text | voice | kokoro_model_version)` → `data/cache/<key>.wav`. Miss → synthesize → write atomically
@@ -84,14 +90,17 @@ Every HTTP request logs `method`, `path`, `status` (+ `duration_ms` in Go). Leve
 | Method | Path | Returns | Status |
 |--------|------|---------|--------|
 | GET | `/api/health` | `{status}` | done |
+| POST | `/api/talk` | multipart `audio` (webm/ogg/wav ≤ 2 MB, ≤ 15 s) + `history` JSON → `{transcript, reply, audio, audioType, timingsMs}`; 400/413/415/422/502 | done |
 | GET | `/api/lessons` | `[{id, title, level, phraseCount}]` | planned |
 | GET | `/api/lessons/{id}` | lesson with phrases | planned |
 | GET | `/api/lessons/{id}/phrases/{phraseId}/audio` | `audio/wav` (cached) | planned |
 | POST | `/api/attempts` | `{score, passed, words: [{target, heard, status}], extra: []}` | planned |
 | GET | `/api/progress` | per lesson: attempts, best score, phrases passed | planned |
 
-Speech service (internal): `GET /health` · `POST /synthesize {text, voice}` → `audio/wav` ·
-`POST /transcribe` (audio body) → `{text, duration_s, words: [{word, start, end, confidence}]}`.
+Speech service (internal): `GET /health` (`models_loaded`) · `POST /synthesize {text, voice}` → `audio/wav` ·
+`POST /transcribe` (audio body) → `{text, duration_s, words: [{word, start, end, confidence}]}` · 400 bad input, 413, 415, 500.
+
+Measured on this machine (8 CPU, no GPU): ASR 0.9–2.4 s, Claude 3.1–3.2 s, TTS 4.5–5.9 s per reply → ~9–12 s per turn.
 
 ## Boundaries
 See [BOUNDARIES.md](BOUNDARIES.md).

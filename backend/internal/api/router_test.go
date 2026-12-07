@@ -1,16 +1,160 @@
 package api
 
 import (
+	"bytes"
+	"context"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"io"
+	"log/slog"
+	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
+	"net/textproto"
 	"strings"
 	"testing"
+
+	"speak/backend/internal/chat"
+	"speak/backend/internal/speech"
 )
 
+type fakeSpeech struct {
+	tr       speech.Transcript
+	trErr    error
+	ttsErr   error
+	gotAudio []byte
+	gotType  string
+	gotText  string
+}
+
+func (f *fakeSpeech) Transcribe(_ context.Context, a []byte, ct string) (speech.Transcript, error) {
+	f.gotAudio, f.gotType = a, ct
+	return f.tr, f.trErr
+}
+
+func (f *fakeSpeech) Synthesize(_ context.Context, text string) ([]byte, error) {
+	f.gotText = text
+	return []byte("RIFFwav"), f.ttsErr
+}
+
+type fakeChat struct {
+	reply   string
+	err     error
+	history []chat.Turn
+	said    string
+}
+
+func (f *fakeChat) Reply(_ context.Context, h []chat.Turn, said string) (string, error) {
+	f.history, f.said = h, said
+	return f.reply, f.err
+}
+
+func newDeps() (*fakeSpeech, *fakeChat, http.Handler) {
+	s := &fakeSpeech{tr: speech.Transcript{Text: "hello how are you", DurationS: 2}}
+	c := &fakeChat{reply: "I am fine, thanks! And you?"}
+	return s, c, NewRouter(Deps{Speech: s, Chat: c, Log: slog.New(slog.NewTextHandler(io.Discard, nil))})
+}
+
+func talkRequest(t *testing.T, audio []byte, ctype, history string) *http.Request {
+	t.Helper()
+	var body bytes.Buffer
+	mw := multipart.NewWriter(&body)
+	if audio != nil {
+		h := textproto.MIMEHeader{}
+		h.Set("Content-Disposition", `form-data; name="audio"; filename="a.webm"`)
+		h.Set("Content-Type", ctype)
+		part, _ := mw.CreatePart(h)
+		part.Write(audio)
+	}
+	if history != "" {
+		mw.WriteField("history", history)
+	}
+	mw.Close()
+	req := httptest.NewRequest(http.MethodPost, "/api/talk", &body)
+	req.Header.Set("Content-Type", mw.FormDataContentType())
+	return req
+}
+
 func TestHealth(t *testing.T) {
+	_, _, h := newDeps()
 	rec := httptest.NewRecorder()
-	NewRouter().ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/health", nil))
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/health", nil))
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"ok"`) {
 		t.Fatalf("got %d %s", rec.Code, rec.Body.String())
+	}
+}
+
+func TestTalkHappyPath(t *testing.T) {
+	s, c, h := newDeps()
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, talkRequest(t, []byte("OPUS"), "audio/webm;codecs=opus", `[{"role":"tutor","text":"Hi!"}]`))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status %d: %s", rec.Code, rec.Body.String())
+	}
+	var resp talkResponse
+	if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
+		t.Fatal(err)
+	}
+	wav, _ := base64.StdEncoding.DecodeString(resp.Audio)
+	if resp.Transcript != "hello how are you" || resp.Reply != "I am fine, thanks! And you?" || string(wav) != "RIFFwav" {
+		t.Fatalf("resp %+v", resp)
+	}
+	if string(s.gotAudio) != "OPUS" || s.gotType != "audio/webm" || s.gotText != resp.Reply {
+		t.Errorf("speech got audio=%q type=%q text=%q", s.gotAudio, s.gotType, s.gotText)
+	}
+	if c.said != "hello how are you" || len(c.history) != 1 || c.history[0].Role != "tutor" {
+		t.Errorf("chat got said=%q history=%v", c.said, c.history)
+	}
+	for _, k := range []string{"asr", "chat", "tts"} {
+		if _, ok := resp.TimingsMS[k]; !ok {
+			t.Errorf("missing timing %s", k)
+		}
+	}
+}
+
+func TestTalkRejections(t *testing.T) {
+	big := bytes.Repeat([]byte("x"), MaxUploadBytes+1)
+	cases := []struct {
+		name   string
+		req    func(t *testing.T) *http.Request
+		setup  func(*fakeSpeech, *fakeChat)
+		status int
+	}{
+		{"not multipart", func(t *testing.T) *http.Request {
+			return httptest.NewRequest(http.MethodPost, "/api/talk", strings.NewReader("x"))
+		}, nil, 400},
+		{"missing audio", func(t *testing.T) *http.Request { return talkRequest(t, nil, "", `[]`) }, nil, 400},
+		{"empty audio", func(t *testing.T) *http.Request { return talkRequest(t, []byte{}, "audio/webm", "") }, nil, 400},
+		{"wrong type", func(t *testing.T) *http.Request { return talkRequest(t, []byte("x"), "text/plain", "") }, nil, 415},
+		{"too big", func(t *testing.T) *http.Request { return talkRequest(t, big, "audio/webm", "") }, nil, 413},
+		{"bad history", func(t *testing.T) *http.Request {
+			return talkRequest(t, []byte("x"), "audio/webm", `[{"role":"system","text":"x"}]`)
+		}, nil, 400},
+		{"too long", func(t *testing.T) *http.Request { return talkRequest(t, []byte("x"), "audio/webm", "") },
+			func(s *fakeSpeech, _ *fakeChat) { s.tr.DurationS = 15.5 }, 422},
+		{"no speech", func(t *testing.T) *http.Request { return talkRequest(t, []byte("x"), "audio/webm", "") },
+			func(s *fakeSpeech, _ *fakeChat) { s.tr.Text = "" }, 422},
+		{"asr down", func(t *testing.T) *http.Request { return talkRequest(t, []byte("x"), "audio/webm", "") },
+			func(s *fakeSpeech, _ *fakeChat) { s.trErr = errors.New("down") }, 502},
+		{"undecodable audio", func(t *testing.T) *http.Request { return talkRequest(t, []byte("x"), "audio/webm", "") },
+			func(s *fakeSpeech, _ *fakeChat) { s.trErr = &speech.StatusError{Code: 400} }, 422},
+		{"claude fails", func(t *testing.T) *http.Request { return talkRequest(t, []byte("x"), "audio/webm", "") },
+			func(_ *fakeSpeech, c *fakeChat) { c.err = errors.New("cli") }, 502},
+		{"tts fails", func(t *testing.T) *http.Request { return talkRequest(t, []byte("x"), "audio/webm", "") },
+			func(s *fakeSpeech, _ *fakeChat) { s.ttsErr = errors.New("tts") }, 502},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			s, c, h := newDeps()
+			if tc.setup != nil {
+				tc.setup(s, c)
+			}
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, tc.req(t))
+			if rec.Code != tc.status || !strings.Contains(rec.Body.String(), `"error"`) {
+				t.Fatalf("got %d %s, want %d", rec.Code, rec.Body.String(), tc.status)
+			}
+		})
 	}
 }

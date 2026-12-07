@@ -5,45 +5,45 @@ Changing a rule = change this file **and** the script in the same commit.
 
 ## Service boundaries
 ```
-frontend ──/api/*──▶ backend ──HTTP──▶ tts
-                        │
+frontend ──/api/*──▶ backend ──HTTP──▶ speech (Kokoro TTS + faster-whisper ASR)
+                        │  └──exec──▶ claude CLI (tutor replies)
                         └──reads──▶ resources/ (data)
 ```
 | From | May talk to | Must NOT |
 |------|-------------|----------|
-| `frontend/` | Go API via relative `/api/*` | hardcode hosts/ports (`localhost`, `127.0.0.1`, `:8080`, `:8001`), call TTS |
-| `backend/` | TTS via `TTS_URL`, files in `RESOURCES_DIR` | serve TTS models itself, import frontend code |
-| `tts/` | nothing (serves HTTP only, binds `127.0.0.1`) | import non-allowlisted packages, read lessons |
+| `frontend/` | Go API via relative `/api/*` | hardcode hosts/ports (`localhost`, `127.0.0.1`, `:8080`, `:8001`), call speech or Claude |
+| `backend/` | speech via `SPEECH_URL`, Claude via `CLAUDE_BIN`, files in `RESOURCES_DIR` | run models itself, import frontend code |
+| `speech/` | nothing (serves HTTP only, binds `127.0.0.1`) | import non-allowlisted packages, read lessons, compute scores or replies |
 | `resources/` | — | contain code (`.go .py .ts .tsx .js .sh`) |
 
 ## Go package rules (`backend/internal/`)
 | Package | May import (internal) | Role |
 |---------|-----------------------|------|
-| `api` | `tts`, `lesson`, `config`, `logging` | HTTP handlers, routing |
-| `tts` | — | HTTP client to TTS service |
+| `api` | `speech`, `chat`, `lesson`, `config`, `logging` | HTTP handlers, routing, upload validation |
+| `speech` | — | HTTP client to speech service (TTS + ASR) |
+| `chat` | — | tutor reply via Claude Code CLI; only package allowed to `os/exec` |
 | `lesson` | — | load lesson JSON |
 | `config` | — | env config |
 | `logging` | — | slog JSON logger + middleware |
 | `cmd/server` | anything | wiring only |
 
-Leaf packages (`tts`, `lesson`, `config`, `logging`) get dependencies passed in, never import siblings.
+Leaf packages (`speech`, `chat`, `lesson`, `config`, `logging`) get dependencies passed in, never import siblings.
 A new `internal/` package fails the check until it has a rule here and in the script.
 
-## TTS (Python) allowlist
-Python stdlib + `kokoro`, `misaki`, `soundfile`, `numpy`, `torch` + modules inside `tts/`.
+## Speech service (Python) allowlist
+Python stdlib + `kokoro`, `misaki`, `soundfile`, `numpy`, `torch`, `faster_whisper`, `av` + modules inside `speech/`.
 No web frameworks: stdlib `http.server` only.
 
 ## Planned changes (apply with the feature that lands them, doc + script together)
 | Feature | Boundary change |
 |---------|-----------------|
-| `speech-service` | `tts/` → `speech/` everywhere; allowlist adds `faster_whisper`, `ctranslate2`, `av`; `TTS_URL` → `SPEECH_URL` |
 | `lesson-list` | add `lesson` rule (leaf) |
-| `tts-synthesize` | Go `tts` → `speech` (leaf; may write `data/cache/` only) |
+| `tts-synthesize` | `speech` may write `data/cache/` only |
 | `pronunciation-feedback` | add `score` — leaf, **pure**: no I/O, no `net/http`, no `os` |
 | `progress-tracking` | add `store` — leaf; only package allowed to import `database/sql` / `modernc.org/sqlite` |
-| all | `api` may import `lesson`, `speech`, `score`, `store`, `config`, `logging` |
+| all | `api` may also import `score`, `store` |
 | all | speech service returns model output only; it never computes scores or reads lessons |
 
 ## Cross-cutting rules
-- **Logging:** both services log JSON lines to stdout with `time`, `level`, `msg`, `service` (`api` | `tts`) + fields. No `fmt.Println` / `print` for runtime logs.
-- **Chunking:** text is split only in `tts/chunking.py` (`chunk_text`). Backend sends full phrase text; it does not chunk.
+- **Logging:** both services log JSON lines to stdout with `time`, `level`, `msg`, `service` (`api` | `speech`) + fields. No `fmt.Println` / `print` for runtime logs.
+- **Chunking:** text is split only in `speech/chunking.py` (`chunk_text`). Backend sends full phrase text; it does not chunk.

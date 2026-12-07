@@ -1,0 +1,344 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/home/nyiyenaing/Projects/Speak/frontend/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/nyiyenaing/Projects/Speak/frontend/playwright.config.ts",
+    "rootDir": "/home/nyiyenaing/Projects/Speak/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/nyiyenaing/Projects/Speak/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-fake-mic",
+        "name": "chromium-fake-mic",
+        "testDir": "/home/nyiyenaing/Projects/Speak/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/nyiyenaing/Projects/Speak/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium-fake-mic",
+        "testDir": "/home/nyiyenaing/Projects/Speak/frontend/e2e",
+        "snapshotDir": "/home/nyiyenaing/Projects/Speak/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "trace": "retain-on-failure",
+          "permissions": [
+            "microphone"
+          ],
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {
+            "args": [
+              "--use-fake-ui-for-media-stream",
+              "--use-fake-device-for-media-stream",
+              "--use-file-for-fake-audio-capture=/home/nyiyenaing/Projects/Speak/frontend/e2e/fixtures/learner-hello.wav",
+              "--autoplay-policy=no-user-gesture-required"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium-fake-mic"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "e2e/results/latest.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "e2e/results/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "cd .. && ./init.sh",
+      "url": "http://localhost:5173/api/health",
+      "reuseExistingServer": true,
+      "timeout": 600000
+    }
+  },
+  "suites": [
+    {
+      "title": "api.spec.ts",
+      "file": "api.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "health is ok through the proxy",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 56,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T06:56:18.090Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1ea1b1599cbc08f16936-36978ee418bec64fc6ad",
+          "file": "api.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "talk: wav in -> transcript, Claude reply, wav out",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "timingsMs",
+                  "description": "{\"asr\":2440,\"chat\":3146,\"tts\":5902}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11521,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T06:56:18.176Z",
+                  "annotations": [
+                    {
+                      "type": "timingsMs",
+                      "description": "{\"asr\":2440,\"chat\":3146,\"tts\":5902}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1ea1b1599cbc08f16936-145c69a7fcecfd3b1190",
+          "file": "api.spec.ts",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "talk rejects wrong content type (415) and oversize upload (413)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 37,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T06:56:29.712Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1ea1b1599cbc08f16936-2145c6074287f07b1114",
+          "file": "api.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "talk rejects undecodable audio with 422 and keeps serving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T06:56:29.758Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1ea1b1599cbc08f16936-31869c8ac526debe34ea",
+          "file": "api.spec.ts",
+          "line": 40,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "conversation.spec.ts",
+      "file": "conversation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "speak -> transcript -> Claude reply -> reply audio, twice (history kept)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "conversation",
+                  "description": "You: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! Football is a great sport, and it's fun to play with friends. Do you play on a team or with friends for fun?\nYou: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! Football is a fun sport to play. Do you play with a team or with friends?"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30033,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T06:56:29.788Z",
+                  "annotations": [
+                    {
+                      "type": "conversation",
+                      "description": "You: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! Football is a great sport, and it's fun to play with friends. Do you play on a team or with friends for fun?\nYou: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! Football is a fun sport to play. Do you play with a team or with friends?"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e7085d83df82ab600126-badeefa1f2c95e5f5e55",
+          "file": "conversation.spec.ts",
+          "line": 26,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T06:56:16.624Z",
+    "duration": 43470.093,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

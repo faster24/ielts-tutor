@@ -5,14 +5,16 @@ Anything that can't be ticked → write why in `SESSION_HANDOFF.md`.
 
 ## Code
 - [ ] `cd backend && gofmt -l . && go vet ./... && go test ./...` — no output from gofmt, all pass
-- [ ] `cd tts && python3 -m unittest -q` — all pass
+- [ ] `cd speech && python3 -m unittest -q` — all pass
+- [ ] `uvx ruff check --target-version py39 speech --exclude speech/.venv` — clean
 - [ ] `cd frontend && npm run lint && npm run build` — pass
 - [ ] `./scripts/check-boundaries.sh` — prints `boundaries ok`
+- [ ] If app behaviour changed: `cd frontend && npx playwright test` passes; `docs/TEST-RESULTS.md` updated
 - [ ] No debug leftovers: `print(`, `fmt.Println`, `console.log`, commented-out code, `TODO` without context
 
 ## Runtime
 - [ ] `./init.sh` starts; health checks in `docs/TEST.md` all return ok
-- [ ] All dev processes stopped (no stray servers on :5173, :8080, :8001)
+- [ ] All dev processes stopped (no stray servers on :5173, :8080, :8001 — `ss -ltnp | grep -E ':(5173|8080|8001) '`)
 - [ ] No generated junk committed (`*.wav`, `dist/`, `node_modules/`, `__pycache__/`)
 
 ## Tracking

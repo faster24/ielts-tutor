@@ -1,0 +1,46 @@
+# Test Results
+
+Latest verification of the MVP (voice conversation). Raw Playwright report: `frontend/e2e/results/latest.json`.
+
+## 2026-12-07 — MVP verification (Session 2)
+Machine: Arch Linux, 8 CPU, 7 GB RAM, no GPU. Go 1.27.1, Node 26.10, Python 3.12 (uv venv), Playwright 1.65.2 / Chromium 159,
+Claude Code 2.1.337 (`haiku` → claude-haiku-5-5).
+
+| Check | Command | Result |
+|-------|---------|--------|
+| Go format | `gofmt -l backend` | clean |
+| Go vet | `go vet ./...` | clean |
+| Go unit tests | `go test ./...` | pass — api, chat, logging, speech |
+| Python unit tests | `cd speech && python3 -m unittest -q` | pass — 13 tests (chunking + server with fake engines) |
+| Python lint | `uvx ruff check --target-version py39 speech --exclude speech/.venv` | clean |
+| Frontend lint | `npm run lint` (oxlint) | clean |
+| Frontend build | `npm run build` (tsc + vite) | pass |
+| Boundaries | `./scripts/check-boundaries.sh` | ok |
+| E2E | `cd frontend && npx playwright test` | **5/5 passed** (43.5 s), 2 consecutive runs, 0 flaky |
+
+### E2E detail (run 2)
+| Test | Result | Time |
+|------|--------|------|
+| health is ok through the proxy | pass | 0.06 s |
+| talk: wav in → transcript, Claude reply, wav out | pass | 11.5 s (asr 2.4 s, chat 3.1 s, tts 5.9 s) |
+| talk rejects wrong content type (415) and oversize upload (413) | pass | 0.04 s |
+| talk rejects undecodable audio with 422 and keeps serving | pass | 0.02 s |
+| speak → transcript → Claude reply → reply audio, twice (history kept) | pass | 30.0 s |
+
+Recorded conversation (fake mic plays the same fixture sentence both turns):
+```
+You:   Hello, how are you today? I like to play football.
+Tutor: I'm doing well, thank you for asking! Football is a great sport, and it's fun to play with friends.
+       Do you play on a team or with friends for fun?
+You:   Hello, how are you today? I like to play football.
+Tutor: I'm doing well, thank you for asking! Football is a fun sport to play. Do you play with a team or with friends?
+```
+
+### Issues found and fixed during verification
+- faster-whisper 1.2.1 + PyAV 19: `av.open(metadata_errors=…)` TypeError → decode audio ourselves (`engines.decode_audio`).
+- Undecodable audio returned 502 (blamed server) → speech 400 now maps to 422 via `speech.StatusError`.
+
+### Not verified
+- Conda env path (`speech/environment.yml`, Python 3.9) — only the uv venv was tested.
+- Real microphone / human speech (fake mic only); manual UI checklist not yet run by the user.
+- Phase 2 features (lessons, cache, scoring, storage, eval).

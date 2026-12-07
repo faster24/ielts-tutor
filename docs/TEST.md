@@ -1,13 +1,15 @@
 # Testing & Verification
 
-Three tiers. A feature in `feature-lists.json` flips to `"passes": true` only when **every** step tagged on it passes:
-`[api]` automated · `[ui]` manual checklist confirmed by the user · `[eval]` scorer eval gate.
+A feature in `feature-lists.json` flips to `"passes": true` only when **every** step tagged on it passes:
+`[api]` automated · `[ui]` Playwright where covered, else manual checklist confirmed by the user · `[eval]` scorer eval gate.
+Latest recorded results: [`TEST-RESULTS.md`](TEST-RESULTS.md).
 
 ## Tier 1 — every commit (seconds, no models)
 Part of `clean-state-checklist.md`.
 - Backend: `cd backend && gofmt -l . && go vet ./... && go test ./...`
-- Speech service: `cd tts && python3 -m unittest -q` (→ `speech/` after rename)
-- Frontend: `cd frontend && npm run lint && npm run build`
+- Speech service: `cd speech && python3 -m unittest -q` (fake engines; no models needed)
+- Python lint: `uvx ruff check --target-version py39 speech --exclude speech/.venv`
+- Frontend: `cd frontend && npm run lint && npm run build` (build runs `tsc`)
 - Boundaries: `./scripts/check-boundaries.sh`
 
 Unit tests that must exist once their feature lands:
@@ -17,7 +19,15 @@ Unit tests that must exist once their feature lands:
 - `speech` client: cache key stable; cache hit skips HTTP; atomic write.
 - `api`: upload limits → 413 / 415 / 404 / 422.
 
-## API tests — automated, against running services
+## E2E — Playwright against the real stack (MVP gate)
+`cd frontend && npx playwright test` — starts `../init.sh` itself (or reuses a running stack), Chromium with a fake mic
+playing `e2e/fixtures/learner-hello.wav`. Needs speech models, the `claude` CLI logged in, ~1 min.
+- `e2e/api.spec.ts`: health via proxy; talk wav → transcript + Claude reply + WAV; 415, 413; undecodable → 422 and still healthy.
+- `e2e/conversation.spec.ts`: two spoken turns in the UI; transcript, reply, reply audio duration > 1 s, replay buttons.
+Results: `e2e/results/latest.json` (committed; includes timings and the conversation) and `e2e/results/html/` (local).
+After a run, update `docs/TEST-RESULTS.md`.
+
+## API tests — Phase 2, against running services
 Go tests behind the `e2e` build tag: `cd backend && go test -tags e2e ./...` with `./init.sh` running.
 Cover every `[api]` step: health, lessons, audio, attempts (with fixture clips in `eval/fixtures/`), progress.
 **Latency check:** synthesize every phrase of `sample.json` after clearing the cache → p95 < 1.5 s;

@@ -9,3 +9,5 @@ resources/voices/*
 data/
 eval/dataset/*
 !eval/dataset/labels.json
+.venv/
+!frontend/e2e/fixtures/*.wav

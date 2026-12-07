@@ -12,7 +12,7 @@ class JSONFormatter(logging.Formatter):
             "time": datetime.now(timezone.utc).isoformat(),
             "level": record.levelname,
             "msg": record.getMessage(),
-            "service": "tts",
+            "service": "speech",
         }
         line.update(getattr(record, "fields", {}))
         if record.exc_info:
@@ -20,7 +20,7 @@ class JSONFormatter(logging.Formatter):
         return json.dumps(line)
 
 
-def get_logger(name="tts"):
+def get_logger(name="speech"):
     log = logging.getLogger(name)
     if not log.handlers:
         h = logging.StreamHandler(sys.stdout)

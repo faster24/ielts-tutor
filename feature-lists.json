@@ -6,21 +6,33 @@
     "steps": [
       "[api] ./init.sh starts all three services",
       "[api] GET :8080/api/health returns ok",
-      "[api] GET :8001/health returns ok",
+      "[api] GET :8001/health returns ok (speech service)",
       "[api] GET :5173/api/health returns ok via Vite proxy"
     ],
-    "passes": false
+    "passes": true
+  },
+  {
+    "id": "voice-conversation",
+    "category": "mvp",
+    "description": "MVP: learner speaks -> faster-whisper transcript -> Claude Code CLI (haiku) tutor reply -> Kokoro reply audio. POST /api/talk + conversation UI with multi-turn history",
+    "steps": [
+      "[api] Go unit tests: happy path, 400/413/415/422/502 rejections, history validation",
+      "[api] e2e/api.spec.ts: wav in -> transcript, reply, WAV out; 415; 413; 422 and still healthy",
+      "[ui] e2e/conversation.spec.ts: two spoken turns via fake mic, transcript + reply shown, reply audio plays, replay buttons",
+      "[api] runtime: lint (go vet, gofmt, oxlint, ruff), build and all tests green"
+    ],
+    "passes": true
   },
   {
     "id": "speech-service",
     "category": "infra",
-    "description": "Rename tts/ to speech/; add faster-whisper to the kokoro conda env; TTS_URL -> SPEECH_URL; update init.sh, docs, boundary script",
+    "description": "tts/ renamed to speech/ with Kokoro + faster-whisper; env via uv venv (speech/.venv, Python 3.12) or conda env kokoro; SPEECH_URL; init.sh, docs, boundary script updated",
     "steps": [
-      "[api] conda env create -f speech/environment.yml succeeds with faster-whisper",
+      "[api] speech/.venv created by uv with torch CPU + requirements.txt (conda path untested)",
       "[api] ./scripts/check-boundaries.sh passes with speech/ rules",
       "[api] all Tier 1 tests pass after rename"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "lesson-list",
@@ -72,10 +84,11 @@
     "category": "speech",
     "description": "Speech service POST /transcribe with faster-whisper base.en (CPU int8), no target-phrase bias; returns text, duration_s, words[{word,start,end,confidence}]",
     "steps": [
-      "[api] transcribes eval/fixtures webm clip with word timings and confidence",
-      "[api] request never includes the target phrase (unit test on Go client)"
+      "[api] transcribes webm and wav of frontend/e2e/fixtures/learner-hello.wav exactly, with word timings and confidence",
+      "[api] request never includes the target phrase (Go unit test TestTranscribeSendsAudioOnly)",
+      "[api] undecodable audio -> 400 from speech, 422 from /api/talk"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "pronunciation-feedback",
@@ -87,7 +100,10 @@
       "[eval] scorer eval meets eval/thresholds.json with no regression",
       "[ui] per-word feedback and pass/retry shown after recording"
     ],
-    "blocked_by": ["eval-dataset", "eval-harness"],
+    "blocked_by": [
+      "eval-dataset",
+      "eval-harness"
+    ],
     "passes": false
   },
   {

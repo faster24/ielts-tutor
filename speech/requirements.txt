@@ -1,0 +1,5 @@
+# Speech service deps for uv/pip (mirrors environment.yml). torch comes from the CPU index (see init.sh).
+kokoro>=0.3.1
+soundfile
+misaki[en]
+faster-whisper>=1.0

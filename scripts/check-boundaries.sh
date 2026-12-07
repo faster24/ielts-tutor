@@ -9,8 +9,9 @@ violation() { echo "BOUNDARY VIOLATION: $*" >&2; fail=1; }
 # --- Go: internal package import rules -------------------------------------------------
 # allowed internal imports per package (space separated, short names under internal/)
 declare -A allowed=(
-  [api]="tts lesson config logging"
-  [tts]=""
+  [api]="speech chat lesson config logging"
+  [speech]=""
+  [chat]=""
   [lesson]=""
   [config]=""
   [logging]=""
@@ -35,14 +36,14 @@ if hits=$(grep -rnE 'localhost|127\.0\.0\.1|:8001|:8080' frontend/src 2>/dev/nul
   violation "frontend/src must call relative /api/* only:"$'\n'"$hits"
 fi
 
-# --- Python: tts = stdlib + Kokoro stack + own modules only ---------------------------
+# --- Python: speech = stdlib + Kokoro/whisper stack + own modules only ---------------
 python3 - <<'PY' || fail=1
 import ast, pathlib, sys
-rules = {"tts": {"kokoro", "soundfile", "misaki", "numpy", "torch"}}
+rules = {"speech": {"kokoro", "soundfile", "misaki", "numpy", "torch", "faster_whisper", "av"}}
 bad = 0
 for d, extra in rules.items():
   allowed = set(sys.stdlib_module_names) | extra | {p.stem for p in pathlib.Path(d).glob("*.py")}
-  for f in pathlib.Path(d).glob("*.py"):
+  for f in pathlib.Path(d).glob("*.py"):  # top level only: skips .venv
     for node in ast.walk(ast.parse(f.read_text())):
         names = [a.name for a in node.names] if isinstance(node, ast.Import) else \
                 [node.module] if isinstance(node, ast.ImportFrom) and node.module else []

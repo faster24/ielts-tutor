@@ -6,7 +6,9 @@ import "os"
 type Config struct {
 	Port         string // HTTP port for the API server
 	ResourcesDir string // root of our prepared lessons and voice packs
-	TTSURL       string // base URL of the Kokoro TTS service
+	SpeechURL    string // base URL of the speech service (TTS + ASR)
+	ClaudeBin    string // Claude Code CLI used for tutor replies
+	ClaudeModel  string // model alias passed to the CLI
 	LogLevel     string // debug|info|warn|error
 }
 
@@ -14,7 +16,9 @@ func Load() Config {
 	return Config{
 		Port:         env("PORT", "8080"),
 		ResourcesDir: env("RESOURCES_DIR", "../resources"),
-		TTSURL:       env("TTS_URL", "http://127.0.0.1:8001"),
+		SpeechURL:    env("SPEECH_URL", "http://127.0.0.1:8001"),
+		ClaudeBin:    env("CLAUDE_BIN", "claude"),
+		ClaudeModel:  env("CLAUDE_MODEL", "haiku"),
 		LogLevel:     env("LOG_LEVEL", "info"),
 	}
 }
