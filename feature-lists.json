@@ -1,0 +1,124 @@
+[
+  {
+    "id": "health",
+    "category": "infra",
+    "description": "Speech and API services expose health checks; init.sh starts all services",
+    "steps": [
+      "[api] ./init.sh starts all three services",
+      "[api] GET :8080/api/health returns ok",
+      "[api] GET :8001/health returns ok",
+      "[api] GET :5173/api/health returns ok via Vite proxy"
+    ],
+    "passes": false
+  },
+  {
+    "id": "speech-service",
+    "category": "infra",
+    "description": "Rename tts/ to speech/; add faster-whisper to the kokoro conda env; TTS_URL -> SPEECH_URL; update init.sh, docs, boundary script",
+    "steps": [
+      "[api] conda env create -f speech/environment.yml succeeds with faster-whisper",
+      "[api] ./scripts/check-boundaries.sh passes with speech/ rules",
+      "[api] all Tier 1 tests pass after rename"
+    ],
+    "passes": false
+  },
+  {
+    "id": "lesson-list",
+    "category": "content",
+    "description": "Load lessons {id,title,level,phrases:[{id,text,focus?,note?}]} from resources/lessons, validate at startup (fail fast), serve GET /api/lessons and /api/lessons/{id}",
+    "steps": [
+      "[api] unit: duplicate IDs, empty text, focus word not in text -> startup error",
+      "[api] GET /api/lessons lists sample lesson with phraseCount",
+      "[api] GET /api/lessons/{id} returns phrases; unknown id -> 404",
+      "[ui] lesson list shows; opening a lesson shows phrases with focus words highlighted"
+    ],
+    "passes": false
+  },
+  {
+    "id": "tts-synthesize",
+    "category": "speech",
+    "description": "Kokoro /synthesize (via chunk_text) and Go GET /api/lessons/{id}/phrases/{phraseId}/audio with disk cache keyed sha256(text|voice|model version); prewarm command",
+    "steps": [
+      "[api] POST :8001/synthesize returns audio/wav",
+      "[api] GET phrase audio returns 200 audio/wav; second call served from data/cache",
+      "[api] latency: p95 < 1.5s cold, < 100ms cached over sample lesson",
+      "[api] prewarm fills cache for every phrase",
+      "[ui] play button plays phrase audio"
+    ],
+    "passes": false
+  },
+  {
+    "id": "listen-repeat",
+    "category": "practice",
+    "description": "Practice screen: play phrase, learner repeats, next/previous navigation",
+    "steps": [
+      "[ui] play, next and previous work through a whole lesson"
+    ],
+    "passes": false
+  },
+  {
+    "id": "record-speech",
+    "category": "practice",
+    "description": "Record learner (MediaRecorder webm/opus, max 15s) and upload via POST /api/attempts; Go validates before forwarding",
+    "steps": [
+      "[api] >2MB -> 413, wrong content type -> 415, unknown lesson/phrase -> 404, >15s -> 422",
+      "[api] valid webm fixture is accepted",
+      "[ui] mic permission requested, recording plays back"
+    ],
+    "passes": false
+  },
+  {
+    "id": "asr-transcribe",
+    "category": "speech",
+    "description": "Speech service POST /transcribe with faster-whisper base.en (CPU int8), no target-phrase bias; returns text, duration_s, words[{word,start,end,confidence}]",
+    "steps": [
+      "[api] transcribes eval/fixtures webm clip with word timings and confidence",
+      "[api] request never includes the target phrase (unit test on Go client)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "pronunciation-feedback",
+    "category": "practice",
+    "description": "Go internal/score: normalize, word-level Levenshtein align, ok/missed/wrong/extra, unclear at confidence<0.5, focus words weight 2, pass >= 0.80; returned by POST /api/attempts",
+    "steps": [
+      "[api] unit tests for normalization, alignment, weighting, unclear, pass boundary",
+      "[api] POST /api/attempts returns per-word statuses for fixture clips",
+      "[eval] scorer eval meets eval/thresholds.json with no regression",
+      "[ui] per-word feedback and pass/retry shown after recording"
+    ],
+    "blocked_by": ["eval-dataset", "eval-harness"],
+    "passes": false
+  },
+  {
+    "id": "progress-tracking",
+    "category": "progress",
+    "description": "Store attempts in data/speak.db (SQLite, modernc.org/sqlite); GET /api/progress per lesson: attempts, best score, phrases passed",
+    "steps": [
+      "[api] attempt persisted and survives API restart",
+      "[api] GET /api/progress reflects attempts",
+      "[ui] home page shows progress update after an attempt"
+    ],
+    "passes": false
+  },
+  {
+    "id": "eval-dataset",
+    "category": "eval",
+    "description": "30 real clips over sample lessons (10 correct, 10 accented-correct, 10 deliberate mistakes) recorded by user + helpers; per-word labels in eval/dataset/labels.json; clip audio gitignored",
+    "steps": [
+      "[eval] 30 clips present with matching labels.json entries",
+      "[eval] labels validate against lesson phrases"
+    ],
+    "passes": false
+  },
+  {
+    "id": "eval-harness",
+    "category": "eval",
+    "description": "scripts/eval.sh runs scorer on eval/dataset, computes false pass, false fail, per-word accuracy; compares with eval/thresholds.json and previous eval/reports/<date>.json",
+    "steps": [
+      "[eval] writes report json with the three metrics",
+      "[eval] exits non-zero when a gate fails or a metric regresses vs previous report"
+    ],
+    "passes": false
+  }
+]

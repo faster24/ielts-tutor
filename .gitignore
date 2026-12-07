@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.env
+__pycache__/
+*.wav
+resources/voices/*
+!resources/voices/.gitkeep
+data/
+eval/dataset/*
+!eval/dataset/labels.json

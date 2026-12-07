@@ -1,0 +1,10 @@
+{
+  "id": "greetings-01",
+  "title": "Everyday Greetings",
+  "level": "beginner",
+  "phrases": [
+    { "id": "p1", "text": "Good morning! How are you today?" },
+    { "id": "p2", "text": "Nice to meet you." },
+    { "id": "p3", "text": "See you later." }
+  ]
+}
