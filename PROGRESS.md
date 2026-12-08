@@ -33,6 +33,12 @@ Skeleton only. No features done. See `feature-lists.json`.
 - Verification: gofmt and go vet clean, go test pass, lint and build clean, boundaries ok, Playwright 7/7 passed (57.8 s).
 - `resources/lessons/Speaking part 1.pdf` is third-party; deliberately not committed (left untracked).
 - Committed: `feat: topic list for speaking practice`. Not done yet: `ASR_MODEL` small.en switch, `CLAUDE_SCORE_MODEL`, `DB_PATH` (each comes with its feature).
+- User checked the Topics page by hand, so `topic-list` is now `passes: true`.
+- Built `question-audio`: `GET /api/topics/{id}/questions/{qid}/audio` in `backend/internal/api/topics.go`. Go owns the disk cache in `CACHE_DIR` (new env, default `../data/cache`), key sha256("kokoro-v1|af_heart|"+text); bump `ttsCacheVersion` when voice or model changes. Write to temp file, then rename; cache is best effort. 404 unknown topic or question; 502 on TTS error. Frontend: ▶ Play per question (`TopicListPage`), `questionAudioUrl` in `api/topics.ts`. Unit `TestQuestionAudioCaches`; e2e in `topics.spec.ts`.
+- `BOUNDARIES.md` planned row for `tts-synthesize` updated: Go api owns the cache, speech writes nothing. "Repeat question" UI step moved to `topic-answer`.
+- Verification: go vet and go test pass; lint and build clean; boundaries ok; Playwright 9/9 passed (50.4 s). Cold question synthesis ~2 s, cached 8–12 ms. Fixed one test bug (read duration before `loadedmetadata`).
+- `question-audio` stays `passes: false` until the user clicks the play buttons by hand. Committed: `feat: cached question audio for topics`.
+- New gotcha: Playwright reuses running servers (`reuseExistingServer: true`). Stop a manual `./init.sh` before E2E. `go run` leaves a child binary (`~/.cache/go-build/.../server`) holding :8080; kill it too.
 
 ## Next
 - User tries the demo with a real mic: `./init.sh`, open http://localhost:5173.

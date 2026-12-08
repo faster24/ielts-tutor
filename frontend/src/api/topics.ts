@@ -18,3 +18,6 @@ async function getJSON<T>(url: string): Promise<T> {
 
 export const listTopics = () => getJSON<TopicSummary[]>('/api/topics')
 export const getTopic = (id: string) => getJSON<Topic>(`/api/topics/${encodeURIComponent(id)}`)
+
+export const questionAudioUrl = (topicId: string, qid: string) =>
+  `/api/topics/${encodeURIComponent(topicId)}/questions/${encodeURIComponent(qid)}/audio`

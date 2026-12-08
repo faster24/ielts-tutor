@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/textproto"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -27,6 +28,7 @@ type fakeSpeech struct {
 	gotAudio []byte
 	gotType  string
 	gotText  string
+	synths   int
 }
 
 func (f *fakeSpeech) Transcribe(_ context.Context, a []byte, ct string) (speech.Transcript, error) {
@@ -36,6 +38,7 @@ func (f *fakeSpeech) Transcribe(_ context.Context, a []byte, ct string) (speech.
 
 func (f *fakeSpeech) Synthesize(_ context.Context, text string) ([]byte, error) {
 	f.gotText = text
+	f.synths++
 	return []byte("RIFFwav"), f.ttsErr
 }
 
@@ -184,5 +187,37 @@ func TestTopics(t *testing.T) {
 	}
 	if rec = get("/api/topics/nope"); rec.Code != http.StatusNotFound {
 		t.Fatalf("unknown: %d", rec.Code)
+	}
+}
+
+func TestQuestionAudioCaches(t *testing.T) {
+	s := &fakeSpeech{}
+	dir := filepath.Join(t.TempDir(), "cache") // not created yet: handler must create it
+	h := NewRouter(Deps{Speech: s, Topics: testTopics, CacheDir: dir, Log: slog.New(slog.NewTextHandler(io.Discard, nil))})
+	get := func(path string) *httptest.ResponseRecorder {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
+		return rec
+	}
+	for i := 0; i < 2; i++ {
+		rec := get("/api/topics/hometown/questions/q1/audio")
+		if rec.Code != http.StatusOK || rec.Header().Get("Content-Type") != "audio/wav" || rec.Body.String() != "RIFFwav" {
+			t.Fatalf("call %d: %d %q", i, rec.Code, rec.Body.String())
+		}
+	}
+	if s.synths != 1 || s.gotText != "Where is your hometown?" {
+		t.Fatalf("want 1 synth of q1, got %d %q", s.synths, s.gotText)
+	}
+	for _, p := range []string{"/api/topics/nope/questions/q1/audio", "/api/topics/hometown/questions/q9/audio"} {
+		if rec := get(p); rec.Code != http.StatusNotFound {
+			t.Fatalf("%s: %d", p, rec.Code)
+		}
+	}
+	s.ttsErr = errors.New("down")
+	if rec := get("/api/topics/hometown/questions/q2/audio"); rec.Code != http.StatusBadGateway {
+		t.Fatalf("tts error: %d", rec.Code)
+	}
+	if files, _ := filepath.Glob(filepath.Join(dir, "*")); len(files) != 1 {
+		t.Fatalf("want 1 cache file, no temp leftovers: %v", files)
 	}
 }

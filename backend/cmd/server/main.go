@@ -25,10 +25,11 @@ func main() {
 		os.Exit(1)
 	}
 	router := api.NewRouter(api.Deps{
-		Speech: speech.New(cfg.SpeechURL),
-		Chat:   chat.New(cfg.ClaudeBin, cfg.ClaudeModel),
-		Topics: topics,
-		Log:    log,
+		Speech:   speech.New(cfg.SpeechURL),
+		Chat:     chat.New(cfg.ClaudeBin, cfg.ClaudeModel),
+		Topics:   topics,
+		CacheDir: cfg.CacheDir,
+		Log:      log,
 	})
 	addr := ":" + cfg.Port
 	log.Info("api listening", "addr", addr, "speech_url", cfg.SpeechURL, "claude_model", cfg.ClaudeModel)

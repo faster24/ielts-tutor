@@ -2,6 +2,17 @@
 
 Latest verification of the MVP (voice conversation). Raw Playwright report: `frontend/e2e/results/latest.json`.
 
+## 2026-12-08 — `question-audio` (Session 3)
+| Check | Result |
+|-------|--------|
+| `gofmt`, `go vet ./...`, `go test ./...` | clean / pass (new: `TestQuestionAudioCaches`) |
+| `npm run lint`, `npm run build` | clean / pass |
+| `npx playwright test` | **9/9 passed** (50.4 s) |
+
+Cold synthesis of a question: about 2 s, measured as total test time (the first run's test 8 took 2.0 s). Cached: 8–12 ms. The cold timing shown in `latest.json` is a cache hit, because the earlier run had already filled the cache.
+The first run failed once on a test bug: it read `duration` before the metadata loaded. Fixed by waiting for `loadedmetadata`.
+Not verified: the user has not yet clicked the play buttons by hand.
+
 ## 2026-12-08 — `topic-list` (Session 3)
 | Check | Result |
 |-------|--------|

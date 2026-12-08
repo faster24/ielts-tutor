@@ -39,7 +39,7 @@ No web frameworks: stdlib `http.server` only.
 | Feature | Boundary change |
 |---------|-----------------|
 | `lesson-list` | add `lesson` rule (leaf) |
-| `tts-synthesize` | `speech` may write `data/cache/` only |
+| `tts-synthesize` | done differently by `question-audio`: Go `api` owns the TTS cache in `CACHE_DIR` (`data/cache/`); `speech` writes nothing |
 | `pronunciation-feedback` | add `score` — leaf, **pure**: no I/O, no `net/http`, no `os` |
 | `progress-tracking` | add `store` — leaf; only package allowed to import `database/sql` / `modernc.org/sqlite` |
 | all | `api` may also import `score`, `store` |

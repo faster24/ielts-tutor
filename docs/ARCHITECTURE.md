@@ -93,7 +93,7 @@ Every HTTP request logs `method`, `path`, `status` (+ `duration_ms` in Go). Leve
 | POST | `/api/talk` | multipart `audio` (webm/ogg/wav ≤ 2 MB, ≤ 15 s) + `history` JSON → `{transcript, reply, audio, audioType, timingsMs}`; 400/413/415/422/502 | done |
 | GET | `/api/topics` | `[{id, title, questionCount}]` | done |
 | GET | `/api/topics/{id}` | topic with questions; 404 | done |
-| GET | `/api/topics/{id}/questions/{qid}/audio` | `audio/wav` (cached) | planned |
+| GET | `/api/topics/{id}/questions/{qid}/audio` | `audio/wav`, disk cache `CACHE_DIR` keyed sha256(version\|voice\|text); 404; 502 | done |
 | POST | `/api/topics/{id}/answers` | multipart `qid`, `audio` (≤ 40 s) → `{transcript, words, features, followUp?}` | planned |
 | POST | `/api/topics/{id}/score` | all answers → `{bands{fc,lr,gra,p,overall}, reasons, perAnswer}`; saved to SQLite | planned |
 | GET | `/api/sessions` | saved session reports | planned |

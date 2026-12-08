@@ -146,15 +146,16 @@
       "[api] GET /api/topics lists 10 topics with questionCount; /api/topics/{id} returns questions; unknown -> 404 (e2e/topics.spec.ts)",
       "[ui] Topics page lists topics; opening one shows its questions (e2e/topics.spec.ts + user check)"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "question-audio",
     "category": "topics",
-    "description": "GET /api/topics/{id}/questions/{qid}/audio: Kokoro WAV with disk cache data/cache keyed sha256(text|voice)",
+    "description": "GET /api/topics/{id}/questions/{qid}/audio: Kokoro WAV with disk cache CACHE_DIR (data/cache) keyed sha256(cache version|voice|text); play button per question",
     "steps": [
-      "[api] returns audio/wav; second call served from cache; unknown topic/question -> 404",
-      "[ui] question plays; Repeat question button replays"
+      "[api] unit: second call served from cache (1 synth), unknown topic/question -> 404, TTS error -> 502, no temp files left",
+      "[api] e2e: returns audio/wav RIFF; cached call < 100 ms; unknown -> 404",
+      "[ui] play button on each question plays its audio (e2e + user check)"
     ],
     "blocked_by": [
       "topic-list"
@@ -168,7 +169,7 @@
     "steps": [
       "[api] unit: Features from word timings; 400/404/413/415/422/502",
       "[api] e2e: wav fixture -> transcript + features",
-      "[ui] session page: question plays, recording auto-starts, timer, Done stops early"
+      "[ui] session page: question plays, Repeat question replays, recording auto-starts, timer, Done stops early"
     ],
     "blocked_by": [
       "question-audio"

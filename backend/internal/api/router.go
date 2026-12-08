@@ -24,10 +24,11 @@ type Chat interface {
 }
 
 type Deps struct {
-	Speech Speech
-	Chat   Chat
-	Topics []topic.Topic
-	Log    *slog.Logger
+	Speech   Speech
+	Chat     Chat
+	Topics   []topic.Topic
+	CacheDir string // TTS audio cache (data/cache)
+	Log      *slog.Logger
 }
 
 func NewRouter(d Deps) http.Handler {
@@ -39,6 +40,7 @@ func NewRouter(d Deps) http.Handler {
 	mux.Handle("POST /api/talk", talkHandler(d))
 	mux.HandleFunc("GET /api/topics", listTopics(d.Topics))
 	mux.HandleFunc("GET /api/topics/{id}", getTopic(d.Topics))
+	mux.HandleFunc("GET /api/topics/{id}/questions/{qid}/audio", questionAudio(d))
 	return mux
 }
 

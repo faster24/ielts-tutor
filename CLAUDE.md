@@ -13,7 +13,7 @@ Design: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/TEST.md`; latest result
 | `resources/lessons/` | Lesson JSON we author (see `sample.json`) |
 | `resources/topics/` | Speaking-test topics we author (`{id,title,questions}`), loaded by `internal/topic` |
 | `resources/voices/` | Our own voice packs (gitignored) |
-| `data/` | runtime: `speak.db` (SQLite), `cache/` TTS audio (gitignored, planned) |
+| `data/` | runtime: `speak.db` (SQLite), `cache/` TTS audio (gitignored; question audio cached by Go) |
 | `eval/` | scorer eval: `dataset/` (clips gitignored, `labels.json` committed), `thresholds.json`, `reports/` (planned) |
 | `docs/` | `PRODUCT.md`, `ARCHITECTURE.md`, `BOUNDARIES.md`, `TEST.md`, `TEST-RESULTS.md`, `ORCHESTRATION.md` |
 | `frontend/e2e/` | Playwright specs, fake-mic fixture, `results/latest.json` |
@@ -32,7 +32,7 @@ Design: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/TEST.md`; latest result
 - Respect `docs/BOUNDARIES.md` (enforced by `scripts/check-boundaries.sh`). Frontend → `/api/*` only; only Go calls speech and Claude.
 - Logging: structured JSON only. Go: `log/slog` via `internal/logging`. Python: `speech/log.py`. No print/Println for runtime logs.
 - TTS text chunking lives only in `speech/chunking.py` (`chunk_text`, max 300 chars, sentence-first).
-- Go: stdlib first; no web framework. Only planned dependency: `modernc.org/sqlite`. Config via env (`PORT`, `RESOURCES_DIR`, `SPEECH_URL`, `CLAUDE_BIN`, `CLAUDE_MODEL`).
+- Go: stdlib first; no web framework. Only planned dependency: `modernc.org/sqlite`. Config via env (`PORT`, `RESOURCES_DIR`, `SPEECH_URL`, `CLAUDE_BIN`, `CLAUDE_MODEL`, `CACHE_DIR`).
 - ASR never receives the target phrase (no prompt/hotwords). Scoring lives only in Go `internal/score`.
 - Speech service stays dependency-light: only what `speech/requirements.txt` / `environment.yml` install.
 - Tutor replies: `claude -p` with `--tools "" --setting-sources "" --strict-mcp-config`, cwd = temp dir. Never give it tools.

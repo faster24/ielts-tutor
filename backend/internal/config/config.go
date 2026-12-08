@@ -10,6 +10,7 @@ type Config struct {
 	ClaudeBin    string // Claude Code CLI used for tutor replies
 	ClaudeModel  string // model alias passed to the CLI
 	LogLevel     string // debug|info|warn|error
+	CacheDir     string // TTS audio cache
 }
 
 func Load() Config {
@@ -20,6 +21,7 @@ func Load() Config {
 		ClaudeBin:    env("CLAUDE_BIN", "claude"),
 		ClaudeModel:  env("CLAUDE_MODEL", "haiku"),
 		LogLevel:     env("LOG_LEVEL", "info"),
+		CacheDir:     env("CACHE_DIR", "../data/cache"),
 	}
 }
 

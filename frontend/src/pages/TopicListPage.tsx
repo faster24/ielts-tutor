@@ -1,10 +1,18 @@
-import { useEffect, useState } from 'react'
-import { getTopic, listTopics, type Topic, type TopicSummary } from '../api/topics'
+import { useEffect, useRef, useState } from 'react'
+import { getTopic, listTopics, questionAudioUrl, type Topic, type TopicSummary } from '../api/topics'
 
 export default function TopicListPage() {
   const [topics, setTopics] = useState<TopicSummary[]>([])
   const [open, setOpen] = useState<Topic | null>(null)
   const [error, setError] = useState('')
+  const player = useRef<HTMLAudioElement>(null)
+
+  function play(topicId: string, qid: string) {
+    const a = player.current
+    if (!a) return
+    a.src = questionAudioUrl(topicId, qid)
+    a.play().catch(() => setError('Could not play the question audio.'))
+  }
 
   useEffect(() => {
     listTopics().then(setTopics, (e: Error) => setError(e.message))
@@ -36,9 +44,15 @@ export default function TopicListPage() {
           <h2>{open.title}</h2>
           <ol>
             {open.questions.map((q) => (
-              <li key={q.id}>{q.text}</li>
+              <li key={q.id}>
+                {q.text}{' '}
+                <button type="button" className="replay" onClick={() => play(open.id, q.id)} aria-label={`Play question ${q.id}`}>
+                  ▶ Play
+                </button>
+              </li>
             ))}
           </ol>
+          <audio ref={player} data-testid="question-audio" />
         </section>
       ) : (
         <ul className="topics" data-testid="topic-list">
