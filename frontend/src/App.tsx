@@ -1,19 +1,28 @@
 import { useState } from 'react'
+import { BookOpen, MessageCircle, Mic } from 'lucide-react'
 import ConversationPage from './pages/ConversationPage'
 import TopicListPage from './pages/TopicListPage'
 
-const pages = { talk: 'Free talk', topics: 'Topics' } as const
+const pages = { talk: { label: 'Free talk', Icon: Mic }, topics: { label: 'Topics', Icon: BookOpen } } as const
 
 export default function App() {
   const [page, setPage] = useState<keyof typeof pages>('talk')
   return (
     <>
       <nav className="nav" aria-label="Main">
-        {(Object.keys(pages) as (keyof typeof pages)[]).map((p) => (
-          <button key={p} type="button" aria-current={page === p ? 'page' : undefined} onClick={() => setPage(p)}>
-            {pages[p]}
-          </button>
-        ))}
+        <span className="brand">
+          <MessageCircle aria-hidden size={26} strokeWidth={2.5} />
+          <span>Speak</span>
+        </span>
+        {(Object.keys(pages) as (keyof typeof pages)[]).map((p) => {
+          const { label, Icon } = pages[p]
+          return (
+            <button key={p} type="button" aria-current={page === p ? 'page' : undefined} onClick={() => setPage(p)}>
+              <Icon aria-hidden size={18} />
+              {label}
+            </button>
+          )
+        })}
       </nav>
       {page === 'talk' ? <ConversationPage /> : <TopicListPage />}
     </>

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { AlertCircle, ArrowLeft, Play } from 'lucide-react'
 import TopicSessionPage from './TopicSessionPage'
 import ReportPage from './ReportPage'
 import {
@@ -65,7 +66,7 @@ export default function TopicListPage() {
     return (
       <main className="conversation">
         <button type="button" className="replay" onClick={() => setPastReport(null)}>
-          ← All topics
+          <ArrowLeft aria-hidden size={18} /> All topics
         </button>
         <h1>{pastReport.topicTitle}</h1>
         <ReportPage report={pastReport} />
@@ -78,40 +79,42 @@ export default function TopicListPage() {
       <p className="hint">Pick a topic. The examiner will ask you its questions, then give you an estimated band.</p>
       {error && (
         <p role="alert" className="error" data-testid="error">
+          <AlertCircle aria-hidden size={18} />
           {error}
         </p>
       )}
       {open ? (
         <section data-testid="topic-detail">
           <button type="button" className="replay" onClick={() => setOpen(null)}>
-            ← All topics
+            <ArrowLeft aria-hidden size={18} /> All topics
           </button>
           <h2>{open.title}</h2>
-          <button type="button" className="talk" onClick={() => setTesting(true)} data-testid="open-test">
-            Start test
-          </button>
-          <ol>
+          <p className="hint">{open.questions.length} questions. Play any of them first, or start the test when you are ready.</p>
+          <ol className="questions">
             {open.questions.map((q) => (
               <li key={q.id}>
                 {q.text}{' '}
                 <button type="button" className="replay" onClick={() => play(open.id, q.id)} aria-label={`Play question ${q.id}`}>
-                  ▶ Play
+                  <Play aria-hidden size={16} /> Play
                 </button>
               </li>
             ))}
           </ol>
+          <button type="button" className="talk" onClick={() => setTesting(true)} data-testid="open-test">
+            Start test
+          </button>
           <audio ref={player} data-testid="question-audio" />
         </section>
       ) : (
         <ul className="topics" data-testid="topic-list">
-          {topics.map((t) => (
-            <li key={t.id}>
+          {topics.map((t, i) => (
+            <li key={t.id} style={{ '--i': i } as CSSProperties}>
               <button type="button" className="topic" onClick={() => choose(t.id)}>
                 <span>{t.title}</span>
                 <span className="who">
                   {lastBand.has(t.id) && (
                     <span className="last-band" data-testid={`last-band-${t.id}`}>
-                      Last band {lastBand.get(t.id)!.toFixed(1)} ·{' '}
+                      Last band <span className="mono">{lastBand.get(t.id)!.toFixed(1)}</span> ·{' '}
                     </span>
                   )}
                   {t.questionCount} questions
@@ -125,12 +128,12 @@ export default function TopicListPage() {
         <section data-testid="past-tests">
           <h2>Past tests</h2>
           <ul className="topics">
-            {sessions.slice(0, 10).map((x) => (
-              <li key={x.id}>
+            {sessions.slice(0, 10).map((x, i) => (
+              <li key={x.id} style={{ '--i': i } as CSSProperties}>
                 <button type="button" className="topic" onClick={() => openPast(x.id)} data-testid="past-test">
                   <span>{x.topicTitle || x.topicId}</span>
                   <span className="who">
-                    Band {x.overall.toFixed(1)} · {new Date(x.createdAt).toLocaleString()}
+                    Band <span className="mono">{x.overall.toFixed(1)}</span> · {new Date(x.createdAt).toLocaleString()}
                   </span>
                 </button>
               </li>

@@ -2,7 +2,7 @@
 
 MVP (built): learner speaks → local ASR (faster-whisper) → Claude (Claude Code CLI, haiku) replies as a tutor → reply spoken by local Kokoro TTS.
 Phase 2: topic speaking practice (IELTS Part 1 style examiner + estimated band, `docs/plans/topic-practice.md`). Phase 3: phrase practice with word-level feedback. Local, single user; no cloud TTS/ASR.
-Design: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/TEST.md`; latest results `docs/TEST-RESULTS.md`.
+Design: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md` (UI look), `docs/TEST.md`; latest results `docs/TEST-RESULTS.md`.
 
 ## Layout
 | Path | What |
@@ -15,12 +15,13 @@ Design: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/TEST.md`; latest result
 | `resources/voices/` | Our own voice packs (gitignored) |
 | `data/` | runtime (gitignored): `speak.db` (SQLite, saved tests), `e2e.db` (Playwright runs), `cache/` TTS audio |
 | `eval/` | `topic-fixtures/` + `reports/<date>-band.json` (band scorer eval); word scorer eval `dataset/`, `thresholds.json` (planned) |
-| `docs/` | `PRODUCT.md`, `ARCHITECTURE.md`, `BOUNDARIES.md`, `TEST.md`, `TEST-RESULTS.md`, `ORCHESTRATION.md` |
+| `docs/` | `PRODUCT.md`, `ARCHITECTURE.md`, `DESIGN.md`, `BOUNDARIES.md`, `TEST.md`, `TEST-RESULTS.md`, `ORCHESTRATION.md` |
 | `frontend/e2e/` | Playwright specs, fake-mic fixture, `results/latest.json` |
 | `scripts/` | `check-boundaries.sh`, `eval.sh` (`band`) |
 | `.claude/agents/` | Haiku subagents: `handoff-writer`, `doc-scribe` (see `docs/ORCHESTRATION.md`) |
 
 ## Commands
+- Install (macOS/Linux, one-time): `./install.sh` (`--yes`, `--no-models`, `--dev` for Playwright browser)
 - Run all: `./init.sh` (`--no-speech` to skip Python service; first run builds `speech/.venv` with uv)
 - Backend: `cd backend && go run ./cmd/server` · test `go test ./...` · vet `go vet ./...`
 - Frontend: `cd frontend && npm run dev` · build `npm run build` · lint `npm run lint`
@@ -38,6 +39,13 @@ Design: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/TEST.md`; latest result
 - Speech service stays dependency-light: only what `speech/requirements.txt` / `environment.yml` install.
 - Tutor replies: `claude -p` with `--tools "" --setting-sources "" --strict-mcp-config`, cwd = temp dir. Never give it tools.
 - Keep `CLAUDE.md` and `AGENTS.md` identical — edit one, copy to the other.
+
+## UI design
+1. `docs/DESIGN.md` is the visual source of truth (hand-drawn sketch-note, light only). Read it before any UI change.
+2. Claude Code: load the `ui-ux-pro-max` skill for UX/accessibility rules and run its pre-delivery checklist. DESIGN.md wins on conflict (ignore its suggested style/palette); don't persist a `design-system/` folder. Other agents: DESIGN.md + the checklist below.
+3. All styles in `frontend/src/index.css`: use its `:root` tokens, no raw hex outside `:root`. Icons: `lucide-react` with `aria-hidden` (no emoji or ▶/← glyphs). Fonts: `@fontsource` (Patrick Hand, Kalam, JetBrains Mono), no CDN.
+4. Checklist: contrast ≥ 4.5:1, visible `:focus-visible`, targets ≥ 44px, `prefers-reduced-motion`, no horizontal scroll at 375px, keep every `data-testid`/aria-label the e2e specs use.
+5. Verify: `npm run build && npm run lint`, `npx playwright test`, screenshots at 375px and 1280px; the user confirms the `[ui]` checklist.
 
 ## Model routing
 Opus 5.5 (main session) = orchestrator and the only reasoner. Haiku subagents do light work only:

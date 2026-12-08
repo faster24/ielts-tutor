@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Report } from '../api/topics'
 
 /** End-of-test band report. */
@@ -13,11 +14,11 @@ export default function ReportPage({ report }: { report: Report }) {
       </div>
 
       <ul className="criteria">
-        {report.criteria.map((c) => (
-          <li key={c.key} data-testid={`criterion-${c.key}`}>
+        {report.criteria.map((c, i) => (
+          <li key={c.key} data-testid={`criterion-${c.key}`} style={{ '--i': i } as CSSProperties}>
             <span className="criterion-head">
               <span>{c.name}</span>
-              <span className="band">{c.band}</span>
+              <span className="band mono">{c.band}</span>
             </span>
             <span className="hint">{c.reason}</span>
           </li>
@@ -36,7 +37,8 @@ export default function ReportPage({ report }: { report: Report }) {
               <strong>You said:</strong> {a.transcript}
             </span>
             <span className="hint">
-              {a.features.words} words · {Math.round(a.features.wpm)} words/min · {a.features.longPauses} long pauses
+              <span className="mono">{a.features.words}</span> words · <span className="mono">{Math.round(a.features.wpm)}</span> words/min ·{' '}
+              <span className="mono">{a.features.longPauses}</span> long pauses
             </span>
             <span>
               <strong>Tip:</strong> {a.notes}

@@ -258,5 +258,15 @@
       "question-audio"
     ],
     "passes": false
+  },
+  {
+    "id": "ui-design",
+    "category": "ui",
+    "description": "Hand-drawn sketch-note restyle of every screen per docs/DESIGN.md: :root tokens in index.css, notebook-paper background, Patrick Hand/Kalam/JetBrains Mono via @fontsource, lucide-react icons, speech-bubble messages, taped question card, circled band, skeletons while finishing/scoring, reduced-motion respected. No behaviour change",
+    "steps": [
+      "[api] npm run build + npm run lint clean; npx playwright test passes",
+      "[ui] user confirms each screen at 375px and 1280px: nav, Free talk (empty/recording/messages), topic list + past tests, topic detail, session question/timer, finishing/scoring skeleton, report; keyboard focus visible"
+    ],
+    "passes": false
   }
 ]

@@ -105,6 +105,18 @@ Skeleton only. No features done. See `feature-lists.json`.
 - Note: one earlier test run reused the user's manually started stack and wrote 2 test sessions (hometown, ids 2–3) to `data/speak.db`. Not deleted; waiting for the user's decision.
 - Committed: `feat: background answer transcription with scripted follow-ups`
 
+### 2026-12-08 — Session 4: ui-design, install script, ASR benchmark
+- Built `ui-design`. Whole frontend restyled to the hand-drawn sketch-note look in `docs/DESIGN.md`. Tokens in `frontend/src/index.css` `:root` (no raw hex outside `:root`); notebook-paper background; fonts self-hosted via @fontsource (Patrick Hand, Kalam, JetBrains Mono); lucide-react icons replace ▶ and ← glyphs; speech-bubble messages (learner = yellow sticky note); red Talk button, blue pulsing ring while recording; taped question card; circled overall band; sticky-note "stronger answer"; skeleton shimmer while finishing or scoring; empty state on Free talk; `prefers-reduced-motion` respected. Topic detail: Start test moved below the question list. No other behaviour change.
+- Button accessible names: "← All topics" → "All topics", "← Leave test" → "Leave test"; `frontend/e2e/topics.spec.ts` updated.
+- Verification: `npm run build` and `npm run lint` clean. Full Playwright run 13/14: the session test failed on a stale `← Leave test` selector (fixed); rerun of the 2 session UI tests 2/2 passed. Screenshots at 375px and 1280px with mocked API: no horizontal overflow, focus ring visible. Recorded in `docs/TEST-RESULTS.md`.
+- `CLAUDE.md` and `AGENTS.md`: new "UI design" section (DESIGN.md is the visual source of truth; ui-ux-pro-max skill for UX rules and checklist, DESIGN.md wins on conflict; token, icon and font rules; checklist; verify steps). Install command added under Commands.
+- Added `install.sh` (macOS Apple Silicon and Linux). Checks or offers to install Go >= 1.21, Node ^20.19 || >= 22.12, uv, Claude CLI (brew / apt / dnf / pacman / zypper); builds `speech/.venv` (CPU torch); `npm ci`; `go mod download` and build; pre-downloads Kokoro and Whisper models. Flags: `--yes`, `--no-models`, `--dev` (Playwright chromium). Full run tested on Linux; not tested on macOS or non-apt distros. README updated.
+- ASR benchmark (synthetic clips): `distil-small.en` vs `small.en`. 4.5 s clip: 2.1 s vs 2.7 s (~22% faster). 18.5 s clip: 8.4 s vs 15.8 s (~47% faster). Same words. Default unchanged (`small.en`). Needs a check on real accented learner audio before switching (`ASR_MODEL`).
+- `ui-design` stays `passes: false` until the user confirms the per-screen checklist at 375px and 1280px.
+- Note: `resources/lessons/Speaking part 1.pdf` is the user's file; left untracked.
+- Note: a `main` branch was created from `master` at the end of this session; work continues on `main`.
+- Committed: `feat: sketch-note UI per DESIGN.md and install.sh`
+
 ## Next
 1. User manual UI check: `./init.sh`, Topics → Start test, answer everything, see the report, return to the list (last band + Past tests). Then set `passes: true` for `question-audio`, `topic-answer`, `follow-up`, `band-score`, `session-history`, and `band-eval` (after band-score).
 2. Test with a real microphone and real speech (only the fake mic so far).

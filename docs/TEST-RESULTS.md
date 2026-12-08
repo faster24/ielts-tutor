@@ -2,6 +2,15 @@
 
 Latest verification of the MVP (voice conversation). Raw Playwright report: `frontend/e2e/results/latest.json`.
 
+## 2026-12-08 — `ui-design` sketch-note restyle (Session 4)
+| Check | Result |
+|-------|--------|
+| `npm run lint`, `npm run build` | clean / pass |
+| `npx playwright test` | full run 13/14: the session test failed on a stale `'← Leave test'` selector (button name is now "Leave test", icon is `aria-hidden`), fixed. Rerun of `topics.spec.ts -g "session ui"` **2/2 passed** (3.3 min) |
+| Screenshots (mocked API, 375px + 1280px) | every screen rendered; no horizontal overflow; focus ring visible. Fixed: fixed Talk button broken by the page's transform animation (page now fades only), button label wrapping, report grid gap |
+
+- `[ui]` user checklist: pending.
+
 ## 2026-12-08 — `async-answers`, scripted `follow-up`, `tts-prewarm` (Session 3)
 | Check | Result |
 |-------|--------|

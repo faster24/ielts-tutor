@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { AlertCircle, LoaderCircle, MessagesSquare, Mic, Play, Square } from 'lucide-react'
 import { audioUrl, talk, type Turn } from '../api/talk'
 import { useRecorder } from '../hooks/useRecorder'
 
@@ -34,6 +35,7 @@ export default function ConversationPage() {
 
   const status: Status = recording ? 'recording' : thinking ? 'thinking' : 'idle'
   const label = { idle: 'Start talking', recording: 'Stop and send', thinking: 'Thinking…' }[status]
+  const Icon = { idle: Mic, recording: Square, thinking: LoaderCircle }[status]
 
   async function onTalk() {
     setError('')
@@ -50,6 +52,13 @@ export default function ConversationPage() {
       <h1>Speak</h1>
       <p className="hint">Press the button, say something in English, then press it again. Your tutor will answer out loud.</p>
 
+      {messages.length === 0 && (
+        <div className="empty">
+          <MessagesSquare aria-hidden size={56} strokeWidth={1.5} />
+          <span>No messages yet. Say hello, or tell your tutor about your day.</span>
+        </div>
+      )}
+
       <ol className="messages" aria-live="polite">
         {messages.map((m, i) => (
           <li key={i} className={`msg ${m.role}`} data-testid={`msg-${m.role}`}>
@@ -57,7 +66,7 @@ export default function ConversationPage() {
             <span className="text">{m.text}</span>
             {m.audio && (
               <button type="button" className="replay" onClick={() => new Audio(m.audio).play()} aria-label="Replay tutor reply">
-                ▶ Replay
+                <Play aria-hidden size={16} /> Replay
               </button>
             )}
           </li>
@@ -66,13 +75,17 @@ export default function ConversationPage() {
 
       {error && (
         <p role="alert" className="error" data-testid="error">
+          <AlertCircle aria-hidden size={18} />
           {error}
         </p>
       )}
 
-      <button type="button" className={`talk ${status}`} onClick={onTalk} disabled={thinking} data-testid="talk-button" data-status={status}>
-        {label}
-      </button>
+      <div className="talk-dock">
+        <button type="button" className={`talk ${status}`} onClick={onTalk} disabled={thinking} data-testid="talk-button" data-status={status}>
+          <Icon aria-hidden size={22} fill={status === 'recording' ? 'currentColor' : 'none'} />
+          {label}
+        </button>
+      </div>
       <audio ref={player} data-testid="reply-audio" />
     </main>
   )

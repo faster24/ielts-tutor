@@ -18,7 +18,7 @@ test('topics ui: list shows, opening a topic shows its questions', async ({ page
   await expect(page.getByTestId('topic-list').getByRole('listitem')).toHaveCount(10)
   await page.getByTestId('topic-list').getByRole('button', { name: /Hometown/ }).click()
   await expect(page.getByTestId('topic-detail')).toContainText('Where is your hometown?')
-  await page.getByRole('button', { name: '← All topics' }).click()
+  await page.getByRole('button', { name: 'All topics' }).click()
   await expect(page.getByTestId('topic-list')).toBeVisible()
 })
 
@@ -120,8 +120,8 @@ test('session ui: no wait between questions, scripted follow-up on short answers
   const overall = await page.getByTestId('overall-band').textContent()
 
   // session-history: the test is saved; the topic list shows its band, also after a reload, and reopens the report.
-  await page.getByRole('button', { name: '← Leave test' }).click()
-  await page.getByRole('button', { name: '← All topics' }).click()
+  await page.getByRole('button', { name: 'Leave test' }).click()
+  await page.getByRole('button', { name: 'All topics' }).click()
   await expect(page.getByTestId('last-band-weather')).toHaveText(`Last band ${overall} · `)
   await page.reload()
   await page.getByRole('button', { name: 'Topics' }).click()

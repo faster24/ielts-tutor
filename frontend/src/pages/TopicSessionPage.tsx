@@ -9,6 +9,7 @@ import {
   type Report,
   type Topic,
 } from '../api/topics'
+import { AlertCircle, ArrowLeft, Mic, RotateCcw, Square } from 'lucide-react'
 import ReportPage from './ReportPage'
 import { useRecorder } from '../hooks/useRecorder'
 
@@ -189,7 +190,7 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
   return (
     <main className="conversation" data-testid="session" data-phase={phase}>
       <button type="button" className="replay" onClick={onExit}>
-        ← Leave test
+        <ArrowLeft aria-hidden size={18} /> Leave test
       </button>
       <h1>{topic.title}</h1>
 
@@ -200,46 +201,57 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
             results at the end.
           </p>
           <button type="button" className="talk" onClick={() => ask(0)} data-testid="start-test">
-            Start test
+            <Mic aria-hidden size={22} /> Start test
           </button>
         </>
       )}
 
       {(phase === 'asking' || phase === 'answering') && slot && (
         <section aria-live="polite">
-          <p className="who">
-            Question {slot.qIndex + 1} of {topic.questions.length}
-            {slot.followUp !== null && <span data-testid="follow-up-label"> · follow-up</span>}
-          </p>
-          <p className="question" data-testid="question-text">
-            {slot.question}
-          </p>
+          <div className="question-card">
+            <p className="who">
+              Question {slot.qIndex + 1} of {topic.questions.length}
+              {slot.followUp !== null && <span data-testid="follow-up-label"> · follow-up</span>}
+            </p>
+            <p className="question" data-testid="question-text">
+              {slot.question}
+            </p>
+          </div>
           <p className="hint" data-testid="session-status">
             {phase === 'asking' ? 'Listen to the question…' : 'Answering…'}
-            {phase === 'answering' && <span data-testid="timer"> {secondsLeft} s left</span>}
+            {phase === 'answering' && (
+              <span className="timer" data-testid="timer">
+                {' '}
+                <span className="mono">{secondsLeft}</span> s left
+              </span>
+            )}
           </p>
           {error && (
             <p role="alert" className="error" data-testid="error">
+              <AlertCircle aria-hidden size={18} />
               {error}
             </p>
           )}
           <div className="actions">
             {phase === 'answering' && (
               <button type="button" className="talk recording" onClick={stop} data-testid="done-button">
-                Done
+                <Square aria-hidden size={20} fill="currentColor" /> Done
               </button>
             )}
             <button type="button" className="secondary" onClick={repeatQuestion} data-testid="repeat-question">
-              Repeat question
+              <RotateCcw aria-hidden size={18} /> Repeat question
             </button>
           </div>
         </section>
       )}
 
       {phase === 'finishing' && (
-        <p className="hint" data-testid="finishing-status" aria-live="polite">
-          Listening back to your answers… {left} left
-        </p>
+        <>
+          <p className="hint" data-testid="finishing-status" aria-live="polite">
+            Listening back to your answers… {left} left
+          </p>
+          <Skeletons />
+        </>
       )}
 
       {phase === 'review' && (
@@ -249,9 +261,12 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
           </h2>
           <ul className="topics">
             {failed.map((u) => (
-              <li key={u.slot.key} data-testid="failed-answer">
+              <li key={u.slot.key} className="failed" data-testid="failed-answer">
                 <span className="who">{u.slot.question}</span>
-                <span className="error">{u.error}</span>
+                <span className="error">
+                  <AlertCircle aria-hidden size={18} />
+                  {u.error}
+                </span>
                 <div className="actions">
                   <button type="button" className="secondary" onClick={() => reask(u.slot)} data-testid="reask">
                     Answer again
@@ -267,9 +282,12 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
       )}
 
       {phase === 'scoring' && (
-        <p className="hint" data-testid="scoring-status" aria-live="polite">
-          The examiner is scoring your test… {scoringSecs} s (usually 20–60 s)
-        </p>
+        <>
+          <p className="hint" data-testid="scoring-status" aria-live="polite">
+            The examiner is scoring your test… {scoringSecs} s (usually 20–60 s)
+          </p>
+          <Skeletons />
+        </>
       )}
 
       {phase === 'report' && report && <ReportPage report={report} />}
@@ -279,6 +297,7 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
           <h2>Test complete</h2>
           {error && (
             <p role="alert" className="error" data-testid="error">
+              <AlertCircle aria-hidden size={18} />
               {error}
             </p>
           )}
@@ -291,5 +310,16 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
       )}
       <audio ref={player} data-testid="examiner-audio" />
     </main>
+  )
+}
+
+/** Placeholder rows while answers are transcribed or scored (DESIGN.md: skeletons, not spinners). */
+function Skeletons() {
+  return (
+    <div className="skeletons" aria-hidden>
+      <div className="skeleton" />
+      <div className="skeleton" />
+      <div className="skeleton" />
+    </div>
   )
 }
