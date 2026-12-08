@@ -36,14 +36,12 @@ export interface Answer {
   transcript: string
   durationS: number
   features: Features
-  followUp?: { text: string; audio: string; audioType: string } // examiner asks this after a short answer
 }
 
 /** Upload one spoken answer; returns its transcript and speaking features (no feedback). */
-export async function sendAnswer(topicId: string, qid: string, audio: Blob, isFollowUp = false): Promise<Answer> {
+export async function sendAnswer(topicId: string, qid: string, audio: Blob): Promise<Answer> {
   const form = new FormData()
   form.append('qid', qid)
-  if (isFollowUp) form.append('followUp', '1')
   form.append('audio', audio, 'answer.webm')
   const res = await fetch(`/api/topics/${encodeURIComponent(topicId)}/answers`, { method: 'POST', body: form })
   const body = await res.json().catch(() => ({}))
@@ -100,3 +98,7 @@ export interface SessionSummary {
 
 export const listSessions = () => getJSON<SessionSummary[]>('/api/sessions')
 export const getSession = (id: number) => getJSON<Report>(`/api/sessions/${id}`)
+
+/** The examiner's scripted follow-up lines ("Why is that?" …). */
+export const listFollowUps = () => getJSON<string[]>('/api/followups')
+export const followUpAudioUrl = (n: number) => `/api/followups/${n}/audio`

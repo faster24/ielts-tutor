@@ -1,10 +1,12 @@
 package main
 
 import (
+	"context"
 	"log/slog"
 	"net/http"
 	"os"
 	"path/filepath"
+	"time"
 
 	"speak/backend/internal/api"
 	"speak/backend/internal/chat"
@@ -31,16 +33,25 @@ func main() {
 		os.Exit(1)
 	}
 	defer db.Close()
-	claude := chat.New(cfg.ClaudeBin, cfg.ClaudeModel)
-	claude.ScoreModel = cfg.ScoreModel
-	router := api.NewRouter(api.Deps{
+	claude := chat.New(cfg.ClaudeBin, cfg.ClaudeModel, cfg.ScoreModel)
+	deps := api.Deps{
 		Speech:   speech.New(cfg.SpeechURL),
-		Chat:     chat.New(cfg.ClaudeBin, cfg.ClaudeModel),
+		Chat:     claude,
 		Topics:   topics,
 		CacheDir: cfg.CacheDir,
 		Store:    db,
 		Log:      log,
-	})
+	}
+	router := api.NewRouter(deps)
+	go func() { // fill the TTS cache in the background; the API serves meanwhile
+		start := time.Now()
+		n, err := api.Prewarm(context.Background(), deps)
+		if err != nil {
+			log.Warn("tts prewarm stopped", "err", err, "synthesized", n)
+			return
+		}
+		log.Info("tts prewarm done", "synthesized", n, "ms", time.Since(start).Milliseconds())
+	}()
 	addr := ":" + cfg.Port
 	log.Info("api listening", "addr", addr, "speech_url", cfg.SpeechURL, "claude_model", cfg.ClaudeModel, "score_model", cfg.ScoreModel)
 	if err := http.ListenAndServe(addr, logging.Middleware(log, router)); err != nil {

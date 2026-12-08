@@ -94,7 +94,9 @@ Every HTTP request logs `method`, `path`, `status` (+ `duration_ms` in Go). Leve
 | GET | `/api/topics` | `[{id, title, questionCount}]` | done |
 | GET | `/api/topics/{id}` | topic with questions; 404 | done |
 | GET | `/api/topics/{id}/questions/{qid}/audio` | `audio/wav`, disk cache `CACHE_DIR` keyed sha256(version\|voice\|text); 404; 502 | done |
-| POST | `/api/topics/{id}/answers` | multipart `qid`, `audio` (webm/ogg/wav ≤ 2 MB, ≤ 40 s) + optional `followUp=1` → `{qid, transcript, durationS, features, followUp?{text, audio, audioType}, timingsMs}`; 400/404/413/415/422/502. Short answer to a main question → one haiku follow-up (best effort) | done |
+| POST | `/api/topics/{id}/answers` | multipart `qid`, `audio` (webm/ogg/wav ≤ 2 MB, ≤ 40 s) → `{qid, transcript, durationS, features, timingsMs}`; 400/404/413/415/422/502. The browser sends these in the background | done |
+| GET | `/api/followups` | scripted follow-up lines | done |
+| GET | `/api/followups/{n}/audio` | `audio/wav` (cached); 404 | done |
 | POST | `/api/topics/{id}/score` | JSON `{answers:[{qid, isFollowUp, question, transcript, features}]}` → `{topicId, topicTitle, overall, criteria:[{key,name,band,reason}], answers:[…, notes, better], disclaimer}`; 400/404/502. Scorer: `CLAUDE_SCORE_MODEL` (sonnet) | done |
 | GET | `/api/sessions` | `[{id, topicId, topicTitle, overall, createdAt}]` newest first (max 200) | done |
 | GET | `/api/sessions/{id}` | saved report (as returned by score); 404 | done |

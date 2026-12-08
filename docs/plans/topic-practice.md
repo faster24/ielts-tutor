@@ -9,11 +9,11 @@ Source of topics: `resources/lessons/Speaking part 1.pdf` (IELTS Part 1: 29 topi
 |---|---|
 | Scope | Full IELTS band estimate. This **reverses the PRODUCT.md non-goal** "exam grading". Label it "Estimated band, not an official IELTS score" |
 | Questions | Scripted, from `resources/topics/<id>.json`, 4–5 per topic. One session = one topic |
-| Follow-up | Only when an answer is short (< 15 words or < 6 s), at most 1 per question. Go makes the decision; Claude (haiku) writes the line |
+| Follow-up | **Changed 2026-12-08:** scripted lines ("Why is that?" …), asked when a main answer was recorded for < 8 s, decided in the browser with no transcript, audio pre-cached. This replaces the Claude (haiku) line and the <15 words / <6 s rule, so that transcription can run in the background |
 | Feedback timing | None during the session. One report at the end |
 | Scoring | Hybrid. Go `internal/score` computes features; Claude **sonnet** (`CLAUDE_SCORE_MODEL`) returns the 4 criterion bands with reasons. Go rounds the overall band. Criterion bands are whole numbers 0–9, as IELTS examiners give them (built 2026-12-08; this replaces the 0.5 steps first planned) |
 | Answer cap | 40 s with a timer and a "Done" button. Conversation mode keeps 15 s |
-| Wait after answer | ASR on CPU takes about as long as the answer (small.en). The user chose (2026-12-08) to keep waiting and show progress with an estimate, not to upload in the background |
+| Wait after answer | **Changed 2026-12-08 (second grill-me):** uploads and transcription run in the background in the browser, and the examiner moves on at once. Failed answers are re-asked at the end. The TTS cache is pre-warmed at startup |
 | ASR | `small.en` everywhere through the `ASR_MODEL` env setting (default changes from base.en) |
 | State | The browser holds the per-answer results and posts them all once at the end. No server session |
 | Persist | SQLite `data/speak.db` (modernc.org/sqlite) stores the report, transcripts and features. No audio |

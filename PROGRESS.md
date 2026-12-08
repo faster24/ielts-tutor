@@ -93,6 +93,18 @@ Skeleton only. No features done. See `feature-lists.json`.
 - Feature status: `topic-list` true; `question-audio`, `topic-answer`, `follow-up`, `band-score`, `session-history` false (each waits ONLY for the user's manual UI check; all automated steps pass); `band-eval` false (blocked by band-score).
 - Committed: `feat: band scorer eval gate`.
 
+### 2026-12-08 — Session 3: background answers + scripted follow-ups
+- Second grill-me with the user (decisions in `docs/plans/topic-practice.md`, dated 2026-12-08). Answer transcription now runs in the background in the browser; the examiner moves on at once.
+- Follow-ups are scripted: a main answer recorded for < 8 s (browser-measured) gets one fixed line, rotating ("Why is that?", "Can you tell me a bit more about that?", "Why do you think so?"). No Claude call and no transcript. Failed uploads are re-asked at the end (Answer again / Skip).
+- Backend: removed `chat.FollowUp`, the Claude follow-up in `/answers` and `score.Short`. Added `GET /api/followups` and `GET /api/followups/{n}/audio` (cached via `cachedSynth`; shared `serveSpeech` helper). Added `api.Prewarm` (caches every question and follow-up line), run as a background goroutine at API startup; logs `tts prewarm done`.
+- BUG FIXED: `cmd/server/main.go` never passed the score model to the chat client, so `/score` used haiku, not sonnet, since `dca8251`. Earlier E2E band numbers were haiku. The band eval was unaffected. `chat.New(bin, model, scoreModel)` now takes it as a required argument.
+- Frontend: `TopicSessionPage` rewritten around answer "slots". Uploads go into state in insertion order; phases are finishing ("Listening back to your answers… N left") and review (failed answers). `api/topics.ts` gained `listFollowUps` and `followUpAudioUrl`.
+- `feature-lists.json`: follow-up description and steps updated (scripted); new entries `async-answers` and `tts-prewarm` (both `passes: false`, waiting for the user's check).
+- Optimizations chosen: prewarm the TTS cache; benchmark `distil-small.en` (running now; recorded separately).
+- Verification: go vet and go test pass; lint and build clean; boundaries ok. Playwright `topics.spec.ts` 9/9 (3.5 min) after fixing test selectors (saved "Past tests" buttons clashed with topic names). The session test with 10 answers plus scoring takes 94 s (was 2.7 min); the next prompt arrives within 3 s of Done. The failure path (forced 422 → review → Answer again → report) passes.
+- Note: one earlier test run reused the user's manually started stack and wrote 2 test sessions (hometown, ids 2–3) to `data/speak.db`. Not deleted; waiting for the user's decision.
+- Committed: `feat: background answer transcription with scripted follow-ups`
+
 ## Next
 1. User manual UI check: `./init.sh`, Topics → Start test, answer everything, see the report, return to the list (last band + Past tests). Then set `passes: true` for `question-audio`, `topic-answer`, `follow-up`, `band-score`, `session-history`, and `band-eval` (after band-score).
 2. Test with a real microphone and real speech (only the fake mic so far).

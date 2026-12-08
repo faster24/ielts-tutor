@@ -22,7 +22,6 @@ type Speech interface {
 // Chat produces the tutor's reply.
 type Chat interface {
 	Reply(ctx context.Context, history []chat.Turn, said string) (string, error)
-	FollowUp(ctx context.Context, question, answer string) (string, error)
 	Score(ctx context.Context, answers []chat.ScoreAnswer) (chat.Assessment, error)
 }
 
@@ -53,6 +52,8 @@ func NewRouter(d Deps) http.Handler {
 	mux.HandleFunc("GET /api/topics/{id}", getTopic(d.Topics))
 	mux.HandleFunc("GET /api/topics/{id}/questions/{qid}/audio", questionAudio(d))
 	mux.HandleFunc("POST /api/topics/{id}/answers", answerHandler(d))
+	mux.HandleFunc("GET /api/followups", listFollowUps)
+	mux.HandleFunc("GET /api/followups/{n}/audio", followUpAudio(d))
 	mux.HandleFunc("POST /api/topics/{id}/score", scoreHandler(d))
 	mux.HandleFunc("GET /api/sessions", listSessions(d))
 	mux.HandleFunc("GET /api/sessions/{id}", getSession(d))

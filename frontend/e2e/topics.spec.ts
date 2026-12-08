@@ -16,7 +16,7 @@ test('topics ui: list shows, opening a topic shows its questions', async ({ page
   await page.goto('/')
   await page.getByRole('button', { name: 'Topics' }).click()
   await expect(page.getByTestId('topic-list').getByRole('listitem')).toHaveCount(10)
-  await page.getByRole('button', { name: /Hometown/ }).click()
+  await page.getByTestId('topic-list').getByRole('button', { name: /Hometown/ }).click()
   await expect(page.getByTestId('topic-detail')).toContainText('Where is your hometown?')
   await page.getByRole('button', { name: '← All topics' }).click()
   await expect(page.getByTestId('topic-list')).toBeVisible()
@@ -45,7 +45,7 @@ test('question audio: wav, second call cached, unknown -> 404', async ({ request
 test('question audio ui: play button plays the question', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Topics' }).click()
-  await page.getByRole('button', { name: /Hometown/ }).click()
+  await page.getByTestId('topic-list').getByRole('button', { name: /Hometown/ }).click()
   await page.getByRole('button', { name: 'Play question q1' }).click()
   const audio = page.getByTestId('question-audio')
   await expect(audio).toHaveJSProperty('paused', false)
@@ -72,51 +72,50 @@ test('answer api: wav -> transcript and features; unknown question -> 404', asyn
   expect(body.features.words).toBeGreaterThan(5)
   expect(body.features.wpm).toBeGreaterThan(60)
   expect(body.features.meanConfidence).toBeGreaterThan(0.5)
-  // 11-word fixture is a short answer -> one examiner follow-up with audio
-  expect(body.followUp.text).toMatch(/\?$/)
-  expect(Buffer.from(body.followUp.audio, 'base64').subarray(0, 4).toString()).toBe('RIFF')
+  expect(body.followUp).toBeUndefined() // follow-ups are scripted in the browser now
   test.info().annotations.push({ type: 'timingsMs', description: JSON.stringify(body.timingsMs) })
-  test.info().annotations.push({ type: 'followUp', description: body.followUp.text })
   const bad = await request.post('/api/topics/hometown/answers', { multipart: { qid: 'q99', audio } })
   expect(bad.status()).toBe(404)
 })
 
-test('session ui: examiner asks every question + follow-up on short answers, repeat works, transcripts at end', async ({ page }) => {
-  test.setTimeout(720_000) // 5 questions x (answer + follow-up answer), ASR on CPU, then Claude scoring
+// async-answers + scripted follow-up: no waiting between questions; uploads finish in the background.
+test('session ui: no wait between questions, scripted follow-up on short answers, report, history', async ({ page }) => {
+  test.setTimeout(600_000)
   await page.goto('/')
   await page.getByRole('button', { name: 'Topics' }).click()
-  await page.getByRole('button', { name: /Weather/ }).click()
+  await page.getByTestId('topic-list').getByRole('button', { name: /Weather/ }).click()
   await page.getByTestId('open-test').click()
+  const started = Date.now()
   await page.getByTestId('start-test').click()
   const session = page.getByTestId('session')
   const questions = 5
-  const answerNow = async () => {
+  const answerFor = async (ms: number) => {
     await expect(session).toHaveAttribute('data-phase', 'answering') // examiner audio played, recording started
     await expect(page.getByTestId('timer')).toContainText('s left')
-    await page.waitForTimeout(5_000) // fake mic plays the fixture sentence (11 words: a "short" answer)
+    await page.waitForTimeout(ms) // fake mic plays the fixture sentence
     await page.getByTestId('done-button').click()
   }
   for (let i = 1; i <= questions; i++) {
-    await expect(page.getByText(`Question ${i} of ${questions}`)).toBeVisible()
+    await expect(page.getByText(`Question ${i} of ${questions}`)).toBeVisible({ timeout: 3_000 }) // no transcription wait
     await expect(page.getByTestId('follow-up-label')).toBeHidden()
     if (i === 1) {
       await expect(session).toHaveAttribute('data-phase', 'answering')
       await page.getByTestId('repeat-question').click() // discards the partial answer and asks again
     }
-    await answerNow()
-    if (i === 1) await expect(page.getByTestId('session-status')).toContainText(/Listening back to your answer… \d+ s \(usually about \d+ s\)/)
-    // Short answer -> one Claude follow-up, spoken, then answered; no second follow-up.
-    await expect(page.getByTestId('follow-up-label')).toBeVisible()
-    await expect(page.getByTestId('question-text')).toContainText('?')
-    await answerNow()
+    await answerFor(5_000) // under 8 s -> the examiner asks one scripted follow-up straight away
+    await expect(page.getByTestId('follow-up-label')).toBeVisible({ timeout: 3_000 })
+    await expect(page.getByTestId('question-text')).toHaveText(/^(Why is that\?|Can you tell me a bit more about that\?|Why do you think so\?)$/)
+    await answerFor(5_000)
   }
-  // Claude (sonnet) scores the whole test -> report with 4 criteria, overall band and one entry per answer.
-  await expect(page.getByTestId('scoring-status')).toContainText('scoring your test')
-  await expect(session).toHaveAttribute('data-phase', 'report', { timeout: 240_000 })
+  // Remaining background transcriptions finish, then Claude scores the whole test.
+  await expect(session).toHaveAttribute('data-phase', /finishing|scoring|report/, { timeout: 5_000 })
+  await expect(session).toHaveAttribute('data-phase', 'report', { timeout: 300_000 })
+  test.info().annotations.push({ type: 'sessionMs', description: String(Date.now() - started) })
   await expect(page.getByTestId('overall-band')).toHaveText(/^\d\.[05]$/)
   for (const key of ['fc', 'lr', 'gra', 'p']) await expect(page.getByTestId(`criterion-${key}`)).toBeVisible()
   await expect(page.getByTestId('report-answer')).toHaveCount(questions * 2)
   await expect(page.getByTestId('report-answer').first()).toContainText(/how are you/i)
+  await expect(page.getByTestId('report-answer').nth(1)).toContainText('Follow-up: ')
   await expect(page.getByTestId('report')).toContainText('not an official IELTS score')
   const overall = await page.getByTestId('overall-band').textContent()
 
@@ -130,6 +129,47 @@ test('session ui: examiner asks every question + follow-up on short answers, rep
   await page.getByTestId('past-test').first().click()
   await expect(page.getByTestId('overall-band')).toHaveText(overall!)
   await expect(page.getByTestId('report-answer')).toHaveCount(questions * 2)
+})
+
+test('session ui: a background answer that fails is re-asked at the end', async ({ page }) => {
+  test.setTimeout(600_000)
+  let calls = 0
+  await page.route('**/api/topics/*/answers', (route) =>
+    ++calls === 2 // the second answer "could not be heard"
+      ? route.fulfill({ status: 422, contentType: 'application/json', body: '{"error":"no speech detected, please try again"}' })
+      : route.continue(),
+  )
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Topics' }).click()
+  await page.getByTestId('topic-list').getByRole('button', { name: /Hometown/ }).click()
+  await page.getByTestId('open-test').click()
+  await page.getByTestId('start-test').click()
+  const session = page.getByTestId('session')
+  for (let i = 1; i <= 5; i++) {
+    await expect(page.getByText(`Question ${i} of 5`)).toBeVisible({ timeout: 3_000 })
+    await expect(session).toHaveAttribute('data-phase', 'answering')
+    await page.waitForTimeout(8_500) // 8 s or longer: no follow-up
+    await page.getByTestId('done-button').click()
+  }
+  await expect(page.getByTestId('review')).toContainText("We couldn't hear 1 answer", { timeout: 300_000 })
+  await expect(page.getByTestId('failed-answer')).toContainText(/no speech detected/)
+  await page.getByTestId('reask').click()
+  await expect(page.getByText('Question 2 of 5')).toBeVisible()
+  await expect(session).toHaveAttribute('data-phase', 'answering')
+  await page.waitForTimeout(8_500)
+  await page.getByTestId('done-button').click()
+  await expect(session).toHaveAttribute('data-phase', 'report', { timeout: 300_000 })
+  await expect(page.getByTestId('report-answer')).toHaveCount(5)
+})
+
+// scripted follow-up lines: list + cached audio; unknown -> 404
+test('follow-up api: scripted lines with audio', async ({ request }) => {
+  const lines = await (await request.get('/api/followups')).json()
+  expect(lines).toEqual(['Why is that?', 'Can you tell me a bit more about that?', 'Why do you think so?'])
+  const audio = await request.get('/api/followups/0/audio')
+  expect(audio.headers()['content-type']).toBe('audio/wav')
+  expect((await audio.body()).subarray(0, 4).toString()).toBe('RIFF')
+  expect((await request.get('/api/followups/9/audio')).status()).toBe(404)
 })
 
 // band-score: [api] authored answers -> 4 criterion bands, IELTS-rounded overall, one note + better answer per answer.

@@ -36,20 +36,3 @@ func TestFromWordsEdgeCases(t *testing.T) {
 		t.Fatalf("overlap: %+v", overlap)
 	}
 }
-
-func TestShort(t *testing.T) {
-	cases := []struct {
-		f    Features
-		want bool
-	}{
-		{Features{Words: 14, SpanS: 10}, true},
-		{Features{Words: 15, SpanS: 5.9}, true},
-		{Features{Words: 15, SpanS: 6}, false},
-		{Features{Words: 40, SpanS: 20}, false},
-	}
-	for _, c := range cases {
-		if got := c.f.Short(); got != c.want {
-			t.Errorf("%+v: got %v", c.f, got)
-		}
-	}
-}

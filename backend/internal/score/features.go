@@ -13,8 +13,6 @@ type Word struct {
 const (
 	LongPauseS    = 1.0 // a gap between words longer than this counts as a hesitation
 	LowConfidence = 0.5 // words below this were probably unclear
-	ShortWords    = 15  // answers under ShortWords words or ShortSpanS seconds get a follow-up
-	ShortSpanS    = 6.0
 )
 
 // Features are the measurable parts of one answer, given to the band scorer.
@@ -57,8 +55,5 @@ func FromWords(words []Word) Features {
 	}
 	return f
 }
-
-// Short reports whether an answer is too brief and deserves one follow-up question.
-func (f Features) Short() bool { return f.Words < ShortWords || f.SpanS < ShortSpanS }
 
 func round2(x float64) float64 { return math.Round(x*100) / 100 }

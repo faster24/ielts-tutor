@@ -67,8 +67,7 @@ func main() {
 	must(err)
 	fixtures, err := loadFixtures(*fixturesDir)
 	must(err)
-	claude := chat.New(cfg.ClaudeBin, cfg.ClaudeModel)
-	claude.ScoreModel = cfg.ScoreModel
+	claude := chat.New(cfg.ClaudeBin, cfg.ClaudeModel, cfg.ScoreModel)
 	h := api.NewRouter(api.Deps{Chat: claude, Topics: topics, Log: slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelWarn}))})
 
 	results := make([]result, len(fixtures))

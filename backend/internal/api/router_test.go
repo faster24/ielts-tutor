@@ -45,25 +45,17 @@ func (f *fakeSpeech) Synthesize(_ context.Context, text string) ([]byte, error) 
 }
 
 type fakeChat struct {
-	reply     string
-	err       error
-	followUp  string
-	followErr error
-	followQ   string
-	scoreIn   []chat.ScoreAnswer
-	scoreErr  error
-	history   []chat.Turn
-	said      string
+	reply    string
+	err      error
+	scoreIn  []chat.ScoreAnswer
+	scoreErr error
+	history  []chat.Turn
+	said     string
 }
 
 func (f *fakeChat) Reply(_ context.Context, h []chat.Turn, said string) (string, error) {
 	f.history, f.said = h, said
 	return f.reply, f.err
-}
-
-func (f *fakeChat) FollowUp(_ context.Context, question, answer string) (string, error) {
-	f.followQ = question
-	return f.followUp, f.followErr
 }
 
 func (f *fakeChat) Score(_ context.Context, in []chat.ScoreAnswer) (chat.Assessment, error) {
@@ -78,7 +70,7 @@ func (f *fakeChat) Score(_ context.Context, in []chat.ScoreAnswer) (chat.Assessm
 
 func newDeps() (*fakeSpeech, *fakeChat, http.Handler) {
 	s := &fakeSpeech{tr: speech.Transcript{Text: "hello how are you", DurationS: 2}}
-	c := &fakeChat{reply: "I am fine, thanks! And you?", followUp: "Why is that?"}
+	c := &fakeChat{reply: "I am fine, thanks! And you?"}
 	return s, c, NewRouter(Deps{Speech: s, Chat: c, Topics: testTopics, Log: slog.New(slog.NewTextHandler(io.Discard, nil))})
 }
 
@@ -329,51 +321,6 @@ func TestAnswerAllowsFortySeconds(t *testing.T) {
 	}
 }
 
-func TestAnswerFollowUp(t *testing.T) {
-	long := speech.Transcript{Text: "long", DurationS: 10}
-	for i := 0; i < 16; i++ {
-		long.Words = append(long.Words, speech.Word{Word: "w", Start: float64(i) * 0.5, End: float64(i)*0.5 + 0.4, Confidence: 0.9})
-	}
-	cases := []struct {
-		name     string
-		tr       *speech.Transcript
-		isFollow string
-		setup    func(*fakeSpeech, *fakeChat)
-		want     bool
-	}{
-		{"short answer gets follow-up", nil, "", nil, true},
-		{"long answer does not", &long, "", nil, false},
-		{"answer to a follow-up does not", nil, "1", nil, false},
-		{"chat failure: answer still ok", nil, "", func(_ *fakeSpeech, c *fakeChat) { c.followErr = errors.New("cli") }, false},
-		{"tts failure: answer still ok", nil, "", func(s *fakeSpeech, _ *fakeChat) { s.ttsErr = errors.New("tts") }, false},
-	}
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			s, c, h := newDeps()
-			if tc.tr != nil {
-				s.tr = *tc.tr
-			}
-			if tc.setup != nil {
-				tc.setup(s, c)
-			}
-			req := multipartRequest(t, "/api/topics/hometown/answers", []byte("x"), "audio/webm", map[string]string{"qid": "q2", "followUp": tc.isFollow})
-			rec := httptest.NewRecorder()
-			h.ServeHTTP(rec, req)
-			if rec.Code != http.StatusOK {
-				t.Fatalf("got %d %s", rec.Code, rec.Body.String())
-			}
-			var res answerResponse
-			_ = json.Unmarshal(rec.Body.Bytes(), &res)
-			if got := res.FollowUp != nil; got != tc.want {
-				t.Fatalf("followUp present=%v, want %v: %s", got, tc.want, rec.Body.String())
-			}
-			if tc.want && (res.FollowUp.Text != "Why is that?" || c.followQ != "Do you like it?" || res.FollowUp.Audio == "") {
-				t.Fatalf("followUp %+v asked about %q", res.FollowUp, c.followQ)
-			}
-		})
-	}
-}
-
 func scoreRequestBody(answers string) *http.Request {
 	return httptest.NewRequest(http.MethodPost, "/api/topics/hometown/score", strings.NewReader(`{"answers":`+answers+`}`))
 }
@@ -496,5 +443,49 @@ func TestScoreStillReturnsReportWhenSaveFails(t *testing.T) {
 	_ = json.Unmarshal(rec.Body.Bytes(), &rep)
 	if rec.Code != http.StatusOK || rep.Overall != 6.5 || rep.SessionID != 0 {
 		t.Fatalf("got %d %s", rec.Code, rec.Body.String())
+	}
+}
+
+func TestFollowUpLines(t *testing.T) {
+	s := &fakeSpeech{}
+	h := NewRouter(Deps{Speech: s, Topics: testTopics, CacheDir: t.TempDir(), Log: slog.New(slog.NewTextHandler(io.Discard, nil))})
+	get := func(path string) *httptest.ResponseRecorder {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
+		return rec
+	}
+	var lines []string
+	if rec := get("/api/followups"); json.Unmarshal(rec.Body.Bytes(), &lines) != nil || len(lines) != len(followUpLines) {
+		t.Fatalf("list: %s", rec.Body.String())
+	}
+	for i := 0; i < 2; i++ {
+		if rec := get("/api/followups/1/audio"); rec.Code != http.StatusOK || rec.Header().Get("Content-Type") != "audio/wav" {
+			t.Fatalf("audio: %d", rec.Code)
+		}
+	}
+	if s.synths != 1 || s.gotText != followUpLines[1] {
+		t.Fatalf("want 1 synth of line 1, got %d %q", s.synths, s.gotText)
+	}
+	for _, p := range []string{"/api/followups/3/audio", "/api/followups/-1/audio", "/api/followups/x/audio"} {
+		if rec := get(p); rec.Code != http.StatusNotFound {
+			t.Fatalf("%s: %d", p, rec.Code)
+		}
+	}
+}
+
+func TestPrewarm(t *testing.T) {
+	s := &fakeSpeech{}
+	d := Deps{Speech: s, Topics: testTopics, CacheDir: t.TempDir()}
+	n, err := Prewarm(context.Background(), d)
+	want := len(followUpLines) + len(testTopics[0].Questions)
+	if err != nil || n != want || s.synths != want {
+		t.Fatalf("first run: n=%d synths=%d err=%v, want %d", n, s.synths, err, want)
+	}
+	if n, err := Prewarm(context.Background(), d); err != nil || n != 0 || s.synths != want {
+		t.Fatalf("second run must be all cache hits: n=%d synths=%d err=%v", n, s.synths, err)
+	}
+	s.ttsErr = errors.New("down")
+	if _, err := Prewarm(context.Background(), Deps{Speech: s, Topics: testTopics, CacheDir: t.TempDir()}); err == nil {
+		t.Fatal("speech down: want error")
 	}
 }

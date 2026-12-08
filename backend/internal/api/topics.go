@@ -3,11 +3,11 @@ package api
 import (
 	"context"
 	"crypto/sha256"
-	"encoding/base64"
 	"encoding/hex"
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 	"time"
 
 	"speak/backend/internal/score"
@@ -48,17 +48,44 @@ func questionAudio(d Deps) http.HandlerFunc {
 			writeError(w, http.StatusNotFound, "question not found")
 			return
 		}
-		wav, hit, err := cachedSynth(r.Context(), d.Speech, d.CacheDir, text)
-		if err != nil {
-			d.Log.Error("question audio failed", "err", err)
-			writeError(w, http.StatusBadGateway, "speech synthesis failed")
-			return
-		}
-		d.Log.Info("question audio", "topic", r.PathValue("id"), "qid", r.PathValue("qid"), "cache_hit", hit)
-		w.Header().Set("Content-Type", "audio/wav")
-		w.Header().Set("Cache-Control", "max-age=86400")
-		_, _ = w.Write(wav)
+		serveSpeech(w, r, d, text)
 	}
+}
+
+// serveSpeech answers with the (cached) TTS audio for text.
+func serveSpeech(w http.ResponseWriter, r *http.Request, d Deps, text string) {
+	wav, hit, err := cachedSynth(r.Context(), d.Speech, d.CacheDir, text)
+	if err != nil {
+		d.Log.Error("speech audio failed", "err", err)
+		writeError(w, http.StatusBadGateway, "speech synthesis failed")
+		return
+	}
+	d.Log.Info("speech audio", "path", r.URL.Path, "cache_hit", hit)
+	w.Header().Set("Content-Type", "audio/wav")
+	w.Header().Set("Cache-Control", "max-age=86400")
+	_, _ = w.Write(wav)
+}
+
+// Prewarm fills the TTS cache with every topic question and follow-up line, so each first play is instant.
+// It returns how many texts it had to synthesize; it stops at the first speech error.
+func Prewarm(ctx context.Context, d Deps) (int, error) {
+	texts := append([]string{}, followUpLines...)
+	for _, t := range d.Topics {
+		for _, q := range t.Questions {
+			texts = append(texts, q.Text)
+		}
+	}
+	synthesized := 0
+	for _, text := range texts {
+		_, hit, err := cachedSynth(ctx, d.Speech, d.CacheDir, text)
+		if err != nil {
+			return synthesized, err
+		}
+		if !hit {
+			synthesized++
+		}
+	}
+	return synthesized, nil
 }
 
 // cachedSynth returns TTS audio for text from dir, synthesizing and storing it on a miss.
@@ -103,19 +130,10 @@ type answerResponse struct {
 	Transcript string           `json:"transcript"`
 	DurationS  float64          `json:"durationS"`
 	Features   score.Features   `json:"features"`
-	FollowUp   *followUp        `json:"followUp,omitempty"`
 	TimingsMS  map[string]int64 `json:"timingsMs"`
 }
 
-// followUp is one examiner question asked after a short answer.
-type followUp struct {
-	Text      string `json:"text"`
-	Audio     string `json:"audio"` // base64 WAV
-	AudioType string `json:"audioType"`
-}
-
 // answerHandler: one spoken answer (multipart qid + audio) -> transcript and speaking features. No feedback here.
-// A short answer to a main question (form followUp != "1") also gets one examiner follow-up question with audio.
 func answerHandler(d Deps) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		audio, ctype, ok := readAudio(w, r)
@@ -124,8 +142,7 @@ func answerHandler(d Deps) http.HandlerFunc {
 		}
 		defer r.MultipartForm.RemoveAll()
 		qid := r.FormValue("qid")
-		question, ok := findQuestion(d.Topics, r.PathValue("id"), qid)
-		if !ok {
+		if _, ok := findQuestion(d.Topics, r.PathValue("id"), qid); !ok {
 			writeError(w, http.StatusNotFound, "question not found")
 			return
 		}
@@ -152,28 +169,31 @@ func answerHandler(d Deps) http.HandlerFunc {
 		f := score.FromWords(words)
 		res := answerResponse{QID: qid, Transcript: tr.Text, DurationS: tr.DurationS, Features: f,
 			TimingsMS: map[string]int64{"asr": asrMS}}
-		if f.Short() && r.FormValue("followUp") != "1" {
-			start = time.Now()
-			res.FollowUp = askFollowUp(ctx, d, question, tr.Text)
-			res.TimingsMS["followUp"] = time.Since(start).Milliseconds()
-		}
 		d.Log.Info("topic answer", "topic", r.PathValue("id"), "qid", qid, "asr_ms", asrMS,
-			"duration_s", tr.DurationS, "words", f.Words, "wpm", f.WPM, "follow_up", res.FollowUp != nil)
+			"duration_s", tr.DurationS, "words", f.Words, "wpm", f.WPM)
 		writeJSON(w, http.StatusOK, res)
 	}
 }
 
-// askFollowUp is best effort: on failure the answer still counts and the test moves on (nil).
-func askFollowUp(ctx context.Context, d Deps, question, answer string) *followUp {
-	text, err := d.Chat.FollowUp(ctx, question, answer)
-	if err != nil {
-		d.Log.Warn("follow-up failed", "err", err)
-		return nil
+// followUpLines are the examiner's scripted follow-ups, asked after a short main answer (the browser decides by
+// recording length, so no transcript is needed). Real IELTS Part 1 examiners use the same kind of fixed prompts.
+var followUpLines = []string{
+	"Why is that?",
+	"Can you tell me a bit more about that?",
+	"Why do you think so?",
+}
+
+func listFollowUps(w http.ResponseWriter, _ *http.Request) {
+	writeJSON(w, http.StatusOK, followUpLines)
+}
+
+func followUpAudio(d Deps) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		n, err := strconv.Atoi(r.PathValue("n"))
+		if err != nil || n < 0 || n >= len(followUpLines) {
+			writeError(w, http.StatusNotFound, "follow-up not found")
+			return
+		}
+		serveSpeech(w, r, d, followUpLines[n])
 	}
-	wav, err := d.Speech.Synthesize(ctx, text)
-	if err != nil {
-		d.Log.Warn("follow-up audio failed", "err", err)
-		return nil
-	}
-	return &followUp{Text: text, Audio: base64.StdEncoding.EncodeToString(wav), AudioType: "audio/wav"}
 }

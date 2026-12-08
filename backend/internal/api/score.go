@@ -17,7 +17,7 @@ const (
 	maxScoreBody      = 256 << 10
 	maxScoreAnswers   = 20 // 5 questions + 5 follow-ups, with room for longer topics
 	maxAnswerChars    = 2000
-	maxQuestionChars  = chat.MaxFollowUpChars
+	maxQuestionChars  = 200             // follow-up line text sent back by the client
 	scoreTimeout      = 3 * time.Minute // sonnet writes reasons and a better answer for each answer
 	disclaimerMessage = "Estimated band, not an official IELTS score."
 )

@@ -2,6 +2,19 @@
 
 Latest verification of the MVP (voice conversation). Raw Playwright report: `frontend/e2e/results/latest.json`.
 
+## 2026-12-08 — `async-answers`, scripted `follow-up`, `tts-prewarm` (Session 3)
+| Check | Result |
+|-------|--------|
+| `go vet`, `go test ./...` | pass (new: follow-up lines + audio, `Prewarm`; removed: Claude follow-up, `score.Short`) |
+| `npm run lint`, `npm run build` | clean / pass |
+| boundaries | ok |
+| `npx playwright test` | full run: everything except the 4 topics UI tests passed (those failed on a selector clash with saved "Past tests", fixed). Then `topics.spec.ts` **9/9 passed** (3.5 min) |
+
+- Session test (5 questions + 5 scripted follow-ups + scoring): **94 s** (was 2.7 min). The next prompt always arrives within 3 s of Done.
+- Failure path: one upload forced to 422 → "We couldn't hear 1 answer" → Answer again → report with 5 answers.
+- **Bug found and fixed:** `cmd/server/main.go` built the chat client without the score model (a text replacement missed a gofmt-aligned line in `band-score`). The app's `/score` therefore ran on **haiku**, not sonnet, since `dca8251`. The earlier E2E band numbers (5.5, 5.0, 3.5) were haiku. `scripts/eval.sh band` was not affected (`evalband` set sonnet itself). `chat.New(bin, model, scoreModel)` now takes the score model as an argument, so a missing wiring fails to compile.
+- One earlier run reused a manually started stack and wrote 2 test sessions (hometown, ids 2–3) to `data/speak.db`.
+
 ## 2026-12-08 — `band-eval` (Session 3)
 `./scripts/eval.sh band` (sonnet, 8 fixtures × 3 runs, 4 in parallel, about 1 min). Report: `eval/reports/2026-12-08-band.json`.
 

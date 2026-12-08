@@ -1,62 +1,106 @@
 import { useEffect, useRef, useState } from 'react'
-import { audioUrl } from '../api/talk'
-import { questionAudioUrl, scoreSession, sendAnswer, type Answer, type Report, type Topic } from '../api/topics'
+import {
+  followUpAudioUrl,
+  listFollowUps,
+  questionAudioUrl,
+  scoreSession,
+  sendAnswer,
+  type Answer,
+  type Report,
+  type Topic,
+} from '../api/topics'
 import ReportPage from './ReportPage'
 import { useRecorder } from '../hooks/useRecorder'
 
 export const MAX_ANSWER_MS = 40_000
+/** A main answer recorded for less than this gets one scripted follow-up (no transcript needed, so no wait). */
+export const FOLLOW_UP_UNDER_MS = 8_000
 
-const secondsSince = (t: number) => Math.round((Date.now() - t) / 1000)
+/** One answer the examiner collects: a main question or its scripted follow-up. */
+interface Slot {
+  key: string
+  qIndex: number
+  question: string
+  followUp: number | null // index into the follow-up lines, null for the main question
+}
 
-/** An answer plus the question it answered (main question or examiner follow-up). */
+/** An answer plus the question it answered, as sent for scoring. */
 export interface SessionAnswer extends Answer {
   question: string
   isFollowUp: boolean
 }
 
-// ready → asking (examiner speaks) → answering (recording) → sending → next question … → done.
-// retry: the answer could not be used (e.g. no speech); learner answers again or hears the question again.
-// done → scoring (Claude rates the whole test) → report; a scoring failure goes back to done with "Score again".
-type Phase = 'ready' | 'asking' | 'answering' | 'sending' | 'retry' | 'done' | 'scoring' | 'report'
+// One background upload per slot. Keys are like "q1" / "q1-follow-up" (non-numeric), so the object keeps answer order.
+type Upload = { slot: Slot } & ({ status: 'pending' } | { status: 'ok'; answer: SessionAnswer } | { status: 'failed'; error: string })
+
+const elapsedMs = (since: number) => Date.now() - since
+
+// ready → asking (examiner speaks) → answering (recording) → next question/follow-up … (uploads run in the background)
+// → finishing (wait for uploads) → review (re-ask failed answers, if any) → scoring → report.
+// done: scoring failed or nothing to score.
+type Phase = 'ready' | 'asking' | 'answering' | 'finishing' | 'review' | 'scoring' | 'report' | 'done'
 
 export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onExit: () => void }) {
   const [phase, setPhase] = useState<Phase>('ready')
-  const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState<SessionAnswer[]>([])
-  const [followText, setFollowText] = useState<string | null>(null)
+  const [slot, setSlot] = useState<Slot | null>(null)
+  const [uploads, setUploads] = useState<Record<string, Upload>>({})
   const [error, setError] = useState('')
   const [secondsLeft, setSecondsLeft] = useState(MAX_ANSWER_MS / 1000)
-  const player = useRef<HTMLAudioElement>(null)
-  const indexRef = useRef(0) // the recorder callback outlives renders; read the current question from a ref
-  const followRef = useRef<{ text: string; url: string } | null>(null) // set while the follow-up is being asked/answered
-  const answersRef = useRef<SessionAnswer[]>([])
-  const recordStart = useRef(0)
-  const [answerSecs, setAnswerSecs] = useState(0) // length of the answer being transcribed
-  const [sendingSecs, setSendingSecs] = useState(0)
   const [report, setReport] = useState<Report | null>(null)
   const [scoringSecs, setScoringSecs] = useState(0)
+  const [followLines, setFollowLines] = useState<string[]>([])
+  const player = useRef<HTMLAudioElement>(null)
+  // The recorder callback and upload promises outlive renders: keep the live state in refs.
+  const slotRef = useRef<Slot | null>(null)
+  const pending = useRef<Record<string, Promise<unknown>>>({})
+  const uploadsRef = useRef<Record<string, Upload>>({})
+  const reasking = useRef(false)
+  const followCount = useRef(0)
+  const recordStart = useRef(0)
 
-  const question = topic.questions[index]
+  useEffect(() => {
+    listFollowUps().then(setFollowLines, () => setFollowLines([])) // no follow-ups if unavailable; the test still works
+  }, [])
 
-  const { recording, start, stop, cancel } = useRecorder(async (blob) => {
-    const i = indexRef.current
-    setAnswerSecs(secondsSince(recordStart.current))
-    setSendingSecs(0)
-    setPhase('sending')
-    const follow = followRef.current
-    try {
-      const answer = await sendAnswer(topic.id, topic.questions[i].id, blob, follow !== null)
-      const all = [...answersRef.current, { ...answer, question: follow?.text ?? topic.questions[i].text, isFollowUp: follow !== null }]
-      answersRef.current = all
-      setAnswers(all)
-      if (!follow && answer.followUp) askFollowUp(answer.followUp.text, audioUrl(answer.followUp.audio, answer.followUp.audioType))
-      else if (i + 1 < topic.questions.length) ask(i + 1)
-      else score(all)
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e))
-      setPhase('retry')
-    }
+  const { recording, start, stop, cancel } = useRecorder((blob) => {
+    const current = slotRef.current
+    if (!current) return
+    const short = elapsedMs(recordStart.current) < FOLLOW_UP_UNDER_MS
+    upload(current, blob) // background: the examiner moves on immediately
+    if (reasking.current) finish()
+    else if (current.followUp === null && short && followLines.length > 0) askFollowUp(current.qIndex)
+    else if (current.qIndex + 1 < topic.questions.length) ask(current.qIndex + 1)
+    else finish()
   }, MAX_ANSWER_MS)
+
+  function setUpload(key: string, u: Upload) {
+    uploadsRef.current = { ...uploadsRef.current, [key]: u }
+    setUploads(uploadsRef.current)
+  }
+
+  function upload(slot: Slot, blob: Blob) {
+    setUpload(slot.key, { slot, status: 'pending' })
+    pending.current[slot.key] = sendAnswer(topic.id, topic.questions[slot.qIndex].id, blob).then(
+      (answer) => setUpload(slot.key, { slot, status: 'ok', answer: { ...answer, question: slot.question, isFollowUp: slot.followUp !== null } }),
+      (e: unknown) => setUpload(slot.key, { slot, status: 'failed', error: e instanceof Error ? e.message : String(e) }),
+    )
+  }
+
+  /** Wait for every background upload, then re-ask failures or score. */
+  async function finish() {
+    reasking.current = false
+    setSlot(null)
+    setPhase('finishing')
+    await Promise.all(Object.values(pending.current))
+    const all = Object.values(uploadsRef.current)
+    if (all.some((u) => u.status === 'failed')) return setPhase('review')
+    const ok = all.flatMap((u) => (u.status === 'ok' ? [u.answer] : []))
+    if (ok.length === 0) {
+      setError('No answers could be heard, so there is nothing to score. Check your microphone and start again.')
+      return setPhase('done')
+    }
+    score(ok)
+  }
 
   useEffect(() => {
     if (!recording) return
@@ -64,14 +108,6 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
     const id = window.setInterval(() => setSecondsLeft(Math.max(0, Math.ceil((deadline - Date.now()) / 1000))), 250)
     return () => window.clearInterval(id)
   }, [recording])
-
-  // Transcription on CPU takes about as long as the answer itself, so show elapsed time and an estimate.
-  useEffect(() => {
-    if (phase !== 'sending') return
-    const started = Date.now()
-    const id = window.setInterval(() => setSendingSecs(Math.floor((Date.now() - started) / 1000)), 500)
-    return () => window.clearInterval(id)
-  }, [phase])
 
   useEffect(() => {
     if (phase !== 'scoring') return
@@ -102,41 +138,53 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
       recordStart.current = Date.now()
       setPhase('answering')
     } catch {
-      setError('Microphone not available. Please allow microphone access.')
-      setPhase('retry')
+      setError('Microphone not available. Please allow microphone access, then press Repeat question.')
     }
   }
 
-  function speak(src: string) {
+  function speak(s: Slot) {
+    slotRef.current = s
+    setSlot(s)
     setError('')
     setPhase('asking')
     const a = player.current
     if (!a) return
     a.onended = () => answer()
-    a.src = src
+    a.src = s.followUp === null ? questionAudioUrl(topic.id, topic.questions[s.qIndex].id) : followUpAudioUrl(s.followUp)
     a.play().catch(() => answer()) // audio blocked or failed: the question is on screen, so let them answer
   }
 
   function ask(i: number) {
-    indexRef.current = i
-    followRef.current = null
-    setIndex(i)
-    setFollowText(null)
-    speak(questionAudioUrl(topic.id, topic.questions[i].id))
+    const q = topic.questions[i]
+    speak({ key: q.id, qIndex: i, question: q.text, followUp: null })
   }
 
-  function askFollowUp(text: string, url: string) {
-    followRef.current = { text, url }
-    setFollowText(text)
-    speak(url)
+  function askFollowUp(qIndex: number) {
+    const n = followCount.current++ % followLines.length // rotate the lines so they don't repeat back to back
+    speak({ key: `${topic.questions[qIndex].id}-follow-up`, qIndex, question: followLines[n], followUp: n })
   }
 
   function repeatQuestion() {
     if (recording) cancel() // discard the partial answer; it would also capture the examiner's voice
-    const follow = followRef.current
-    if (follow) speak(follow.url)
-    else ask(indexRef.current)
+    if (slotRef.current) speak(slotRef.current)
   }
+
+  function reask(slot: Slot) {
+    reasking.current = true
+    speak(slot)
+  }
+
+  function skip(key: string) {
+    delete pending.current[key]
+    const rest = { ...uploadsRef.current }
+    delete rest[key]
+    uploadsRef.current = rest
+    setUploads(rest)
+    finish()
+  }
+
+  const left = Object.values(uploads).filter((u) => u.status === 'pending').length
+  const failed = Object.values(uploads).flatMap((u) => (u.status === 'failed' ? [u] : []))
 
   return (
     <main className="conversation" data-testid="session" data-phase={phase}>
@@ -157,20 +205,18 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
         </>
       )}
 
-      {(phase === 'asking' || phase === 'answering' || phase === 'sending' || phase === 'retry') && (
+      {(phase === 'asking' || phase === 'answering') && slot && (
         <section aria-live="polite">
           <p className="who">
-            Question {index + 1} of {topic.questions.length}
-            {followText !== null && <span data-testid="follow-up-label"> · follow-up</span>}
+            Question {slot.qIndex + 1} of {topic.questions.length}
+            {slot.followUp !== null && <span data-testid="follow-up-label"> · follow-up</span>}
           </p>
           <p className="question" data-testid="question-text">
-            {followText ?? question.text}
+            {slot.question}
           </p>
           <p className="hint" data-testid="session-status">
-            {{ asking: 'Listen to the question…', answering: 'Answering…', sending: `Listening back to your answer… ${sendingSecs} s (usually about ${Math.max(3, answerSecs)} s)`, retry: '' }[phase]}
-            {phase === 'answering' && (
-              <span data-testid="timer"> {secondsLeft} s left</span>
-            )}
+            {phase === 'asking' ? 'Listen to the question…' : 'Answering…'}
+            {phase === 'answering' && <span data-testid="timer"> {secondsLeft} s left</span>}
           </p>
           {error && (
             <p role="alert" className="error" data-testid="error">
@@ -183,17 +229,40 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
                 Done
               </button>
             )}
-            {phase === 'retry' && (
-              <button type="button" className="talk" onClick={answer} data-testid="answer-again">
-                Answer again
-              </button>
-            )}
-            {(phase === 'asking' || phase === 'answering' || phase === 'retry') && (
-              <button type="button" className="secondary" onClick={repeatQuestion} data-testid="repeat-question">
-                Repeat question
-              </button>
-            )}
+            <button type="button" className="secondary" onClick={repeatQuestion} data-testid="repeat-question">
+              Repeat question
+            </button>
           </div>
+        </section>
+      )}
+
+      {phase === 'finishing' && (
+        <p className="hint" data-testid="finishing-status" aria-live="polite">
+          Listening back to your answers… {left} left
+        </p>
+      )}
+
+      {phase === 'review' && (
+        <section data-testid="review" aria-live="polite">
+          <h2>
+            We couldn&apos;t hear {failed.length} {failed.length === 1 ? 'answer' : 'answers'}
+          </h2>
+          <ul className="topics">
+            {failed.map((u) => (
+              <li key={u.slot.key} data-testid="failed-answer">
+                <span className="who">{u.slot.question}</span>
+                <span className="error">{u.error}</span>
+                <div className="actions">
+                  <button type="button" className="secondary" onClick={() => reask(u.slot)} data-testid="reask">
+                    Answer again
+                  </button>
+                  <button type="button" className="replay" onClick={() => skip(u.slot.key)} data-testid="skip">
+                    Skip
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
@@ -213,18 +282,11 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
               {error}
             </p>
           )}
-          <button type="button" className="talk" onClick={() => score(answersRef.current)} data-testid="score-again">
-            Score again
-          </button>
-          <p className="hint">Here is what the examiner heard:</p>
-          <ol className="answers">
-            {answers.map((a) => (
-              <li key={`${a.qid}-${a.isFollowUp}`} data-testid="answer">
-                <span className="who">{a.question}</span>
-                <span>{a.transcript}</span>
-              </li>
-            ))}
-          </ol>
+          {Object.keys(uploads).length > 0 && (
+            <button type="button" className="talk" onClick={() => finish()} data-testid="score-again">
+              Score again
+            </button>
+          )}
         </section>
       )}
       <audio ref={player} data-testid="examiner-audio" />

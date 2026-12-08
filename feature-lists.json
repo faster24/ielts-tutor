@@ -169,7 +169,7 @@
     "steps": [
       "[api] unit: score.FromWords + Short boundaries; answer happy path; 400/404/413/415/422/502",
       "[api] e2e: wav fixture -> transcript + features; unknown question -> 404",
-      "[ui] session page: question plays, recording auto-starts, timer, Done stops early, Repeat question replays and discards the partial answer, transcripts listed at the end (e2e + user check)"
+      "[ui] session page: question plays, recording auto-starts, timer, Done stops early, Repeat question replays and discards the partial answer (e2e + user check)"
     ],
     "blocked_by": [
       "question-audio"
@@ -179,11 +179,11 @@
   {
     "id": "follow-up",
     "category": "topics",
-    "description": "Short answer to a main question (score.Short: <15 words or <6 s) -> chat.FollowUp (haiku, one line <=200 chars, no tools) + Kokoro audio inline in the answer response (followUp {text,audio,audioType}); best effort (Claude/TTS failure -> no follow-up, answer still saved); answers to a follow-up (form followUp=1) never get another",
+    "description": "Scripted examiner follow-up (changed 2026-12-08, was a Claude line): a main answer recorded for < 8 s (browser-measured) gets one fixed line ('Why is that?', 'Can you tell me a bit more about that?', 'Why do you think so?', rotating). GET /api/followups lists them; GET /api/followups/{n}/audio serves cached Kokoro audio. No transcript or Claude call, so no wait",
     "steps": [
-      "[api] unit: chat.FollowUp args/prompt/trim/limits; answer API: short -> followUp, long -> none, follow-up answer -> none, chat or TTS failure -> 200 without followUp",
-      "[api] e2e: short fixture answer returns a follow-up question + RIFF audio",
-      "[ui] short answer -> follow-up spoken and shown with a 'follow-up' label, answered, then next question; Repeat replays the follow-up (e2e + user check)"
+      "[api] unit: follow-up lines list, audio cached (1 synth for 2 calls), unknown/negative/non-numeric n -> 404",
+      "[api] e2e: lines + RIFF audio; unknown -> 404; /answers no longer returns followUp",
+      "[ui] 5 s answers get a scripted follow-up within 3 s, labelled '· follow-up'; Repeat replays it (e2e + user check)"
     ],
     "blocked_by": [
       "topic-answer"
@@ -229,6 +229,33 @@
     ],
     "blocked_by": [
       "band-score"
+    ],
+    "passes": false
+  },
+  {
+    "id": "async-answers",
+    "category": "topics",
+    "description": "Answer uploads (ASR) run in the background in the browser: after Done the examiner asks the next question or follow-up at once. After the last question: 'Listening back to your answers… N left' until all uploads finish; failed uploads are listed with Answer again (re-asks just that question) / Skip; then scoring. Nothing to score -> message instead of a report",
+    "steps": [
+      "[ui] e2e: 10 answers with no transcription wait between questions (next prompt within 3 s); session incl. scoring 94 s (was 2.7 min)",
+      "[ui] e2e: a forced 422 on one upload -> review step -> Answer again -> report with all 5 answers",
+      "[ui] user check with a real microphone"
+    ],
+    "blocked_by": [
+      "topic-answer"
+    ],
+    "passes": false
+  },
+  {
+    "id": "tts-prewarm",
+    "category": "topics",
+    "description": "api.Prewarm runs in the background at API startup: synthesizes and caches every topic question and follow-up line (stops at the first speech error, logs 'tts prewarm done'), so no first-play delay",
+    "steps": [
+      "[api] unit: every text synthesized once, second run all cache hits, speech error -> error",
+      "[api] runtime: log 'tts prewarm done' after startup"
+    ],
+    "blocked_by": [
+      "question-audio"
     ],
     "passes": false
   }
