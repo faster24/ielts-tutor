@@ -14,10 +14,10 @@ Design: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/TEST.md`; latest result
 | `resources/topics/` | Speaking-test topics we author (`{id,title,questions}`), loaded by `internal/topic` |
 | `resources/voices/` | Our own voice packs (gitignored) |
 | `data/` | runtime (gitignored): `speak.db` (SQLite, saved tests), `e2e.db` (Playwright runs), `cache/` TTS audio |
-| `eval/` | scorer eval: `dataset/` (clips gitignored, `labels.json` committed), `thresholds.json`, `reports/` (planned) |
+| `eval/` | `topic-fixtures/` + `reports/<date>-band.json` (band scorer eval); word scorer eval `dataset/`, `thresholds.json` (planned) |
 | `docs/` | `PRODUCT.md`, `ARCHITECTURE.md`, `BOUNDARIES.md`, `TEST.md`, `TEST-RESULTS.md`, `ORCHESTRATION.md` |
 | `frontend/e2e/` | Playwright specs, fake-mic fixture, `results/latest.json` |
-| `scripts/` | `check-boundaries.sh` |
+| `scripts/` | `check-boundaries.sh`, `eval.sh` (`band`) |
 | `.claude/agents/` | Haiku subagents: `handoff-writer`, `doc-scribe` (see `docs/ORCHESTRATION.md`) |
 
 ## Commands
@@ -27,6 +27,7 @@ Design: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/TEST.md`; latest result
 - Speech: `speech/.venv/bin/python speech/server.py` · test `cd speech && python3 -m unittest -q` · lint `uvx ruff check --target-version py39 speech --exclude speech/.venv`
 - E2E: `cd frontend && npx playwright test` (starts `init.sh`; needs models + logged-in `claude` CLI) → update `docs/TEST-RESULTS.md`
 - Boundaries: `./scripts/check-boundaries.sh`
+- Band scorer eval: `./scripts/eval.sh band` (Claude CLI, ~1 min; gates ordering + consistency, see `docs/TEST.md`)
 
 ## Rules
 - Respect `docs/BOUNDARIES.md` (enforced by `scripts/check-boundaries.sh`). Frontend → `/api/*` only; only Go calls speech and Claude.

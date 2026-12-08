@@ -1,0 +1,96 @@
+{
+  "topicId": "hometown",
+  "targetBand": 4.0,
+  "answers": [
+    {
+      "qid": "q1",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "My hometown is Bago. It small city.",
+      "features": {
+        "words": 7,
+        "spanS": 6.0,
+        "wpm": 70,
+        "longPauses": 3,
+        "meanPauseS": 1.15,
+        "meanConfidence": 0.62,
+        "lowConfidence": [
+          "hometown",
+          "is"
+        ]
+      }
+    },
+    {
+      "qid": "q2",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "I like... the food. Food is good, cheap.",
+      "features": {
+        "words": 8,
+        "spanS": 6.86,
+        "wpm": 70,
+        "longPauses": 3,
+        "meanPauseS": 1.15,
+        "meanConfidence": 0.62,
+        "lowConfidence": [
+          "like",
+          "the"
+        ]
+      }
+    },
+    {
+      "qid": "q3",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Yes change. Now more car, more people.",
+      "features": {
+        "words": 7,
+        "spanS": 6.0,
+        "wpm": 70,
+        "longPauses": 3,
+        "meanPauseS": 1.15,
+        "meanConfidence": 0.62,
+        "lowConfidence": [
+          "change",
+          "Now"
+        ]
+      }
+    },
+    {
+      "qid": "q4",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Young people... not so good. No job there.",
+      "features": {
+        "words": 8,
+        "spanS": 6.86,
+        "wpm": 70,
+        "longPauses": 3,
+        "meanPauseS": 1.15,
+        "meanConfidence": 0.62,
+        "lowConfidence": [
+          "people",
+          "not"
+        ]
+      }
+    },
+    {
+      "qid": "q5",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Maybe yes. I don't know.",
+      "features": {
+        "words": 5,
+        "spanS": 4.29,
+        "wpm": 70,
+        "longPauses": 3,
+        "meanPauseS": 1.15,
+        "meanConfidence": 0.62,
+        "lowConfidence": [
+          "yes",
+          "I"
+        ]
+      }
+    }
+  ]
+}

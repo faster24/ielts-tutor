@@ -1,0 +1,96 @@
+{
+  "topicId": "daily-routine",
+  "targetBand": 4.0,
+  "answers": [
+    {
+      "qid": "q1",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Morning I wake up, eat, go work.",
+      "features": {
+        "words": 7,
+        "spanS": 6.0,
+        "wpm": 70,
+        "longPauses": 3,
+        "meanPauseS": 1.15,
+        "meanConfidence": 0.62,
+        "lowConfidence": [
+          "I",
+          "wake"
+        ]
+      }
+    },
+    {
+      "qid": "q2",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Morning. Evening I tired.",
+      "features": {
+        "words": 4,
+        "spanS": 3.43,
+        "wpm": 70,
+        "longPauses": 3,
+        "meanPauseS": 1.15,
+        "meanConfidence": 0.62,
+        "lowConfidence": [
+          "Evening",
+          "I"
+        ]
+      }
+    },
+    {
+      "qid": "q3",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "No... same. Always same.",
+      "features": {
+        "words": 4,
+        "spanS": 3.43,
+        "wpm": 70,
+        "longPauses": 3,
+        "meanPauseS": 1.15,
+        "meanConfidence": 0.62,
+        "lowConfidence": [
+          "same",
+          "Always"
+        ]
+      }
+    },
+    {
+      "qid": "q4",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Evening. I watch TV.",
+      "features": {
+        "words": 4,
+        "spanS": 3.43,
+        "wpm": 70,
+        "longPauses": 3,
+        "meanPauseS": 1.15,
+        "meanConfidence": 0.62,
+        "lowConfidence": [
+          "I",
+          "watch"
+        ]
+      }
+    },
+    {
+      "qid": "q5",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Yes I like. Easy.",
+      "features": {
+        "words": 4,
+        "spanS": 3.43,
+        "wpm": 70,
+        "longPauses": 3,
+        "meanPauseS": 1.15,
+        "meanConfidence": 0.62,
+        "lowConfidence": [
+          "I",
+          "like"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-08",
+  "scoreModel": "sonnet",
+  "runs": 3,
+  "maxSpread": 0.5,
+  "results": [
+    {
+      "file": "daily-routine-band4.json",
+      "topicId": "daily-routine",
+      "targetBand": 4,
+      "overalls": [
+        3,
+        3.5,
+        3.5
+      ],
+      "mean": 3.3333333333333335,
+      "spread": 0.5
+    },
+    {
+      "file": "daily-routine-band5.5.json",
+      "topicId": "daily-routine",
+      "targetBand": 5.5,
+      "overalls": [
+        5,
+        5,
+        5.5
+      ],
+      "mean": 5.166666666666667,
+      "spread": 0.5
+    },
+    {
+      "file": "daily-routine-band7.json",
+      "topicId": "daily-routine",
+      "targetBand": 7,
+      "overalls": [
+        7,
+        7,
+        7.5
+      ],
+      "mean": 7.166666666666667,
+      "spread": 0.5
+    },
+    {
+      "file": "daily-routine-band8.5.json",
+      "topicId": "daily-routine",
+      "targetBand": 8.5,
+      "overalls": [
+        8,
+        8,
+        8
+      ],
+      "mean": 8,
+      "spread": 0
+    },
+    {
+      "file": "hometown-band4.json",
+      "topicId": "hometown",
+      "targetBand": 4,
+      "overalls": [
+        3.5,
+        3.5,
+        3.5
+      ],
+      "mean": 3.5,
+      "spread": 0
+    },
+    {
+      "file": "hometown-band5.5.json",
+      "topicId": "hometown",
+      "targetBand": 5.5,
+      "overalls": [
+        5,
+        5,
+        5
+      ],
+      "mean": 5,
+      "spread": 0
+    },
+    {
+      "file": "hometown-band7.json",
+      "topicId": "hometown",
+      "targetBand": 7,
+      "overalls": [
+        7,
+        7,
+        7
+      ],
+      "mean": 7,
+      "spread": 0
+    },
+    {
+      "file": "hometown-band8.5.json",
+      "topicId": "hometown",
+      "targetBand": 8.5,
+      "overalls": [
+        8,
+        8,
+        8
+      ],
+      "mean": 8,
+      "spread": 0
+    }
+  ],
+  "orderingOk": true,
+  "consistencyOk": true,
+  "meanAbsErrorVsTarget": 0.3958333333333333,
+  "failures": []
+}

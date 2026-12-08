@@ -51,7 +51,8 @@ Bands are whole numbers 0-9. Each reason is 1-2 sentences quoting the candidate 
 "answers" has one entry per answer, in order: notes = 1-2 sentences on what to improve; better = the candidate's own answer rewritten
 as a natural band 7-8 answer (2-4 sentences), keeping their ideas and facts.`
 
-// Score rates a whole test. A malformed or out-of-range reply is retried once.
+// Score rates a whole test. A failed call or a malformed/out-of-range reply is retried once
+// (a transient CLI failure was seen in the band eval; a learner should not lose a finished test to it).
 func (c *Client) Score(ctx context.Context, answers []ScoreAnswer) (Assessment, error) {
 	var b strings.Builder
 	for i, a := range answers {
@@ -65,14 +66,16 @@ func (c *Client) Score(ctx context.Context, answers []ScoreAnswer) (Assessment, 
 	var lastErr error
 	for attempt := 0; attempt < 2; attempt++ {
 		out, err := c.ask(ctx, model, scorePrompt, b.String())
-		if err != nil {
-			return Assessment{}, err // CLI failure: retrying will not help
-		}
-		a, err := ParseAssessment(out, len(answers))
 		if err == nil {
-			return a, nil
+			var a Assessment
+			if a, err = ParseAssessment(out, len(answers)); err == nil {
+				return a, nil
+			}
 		}
 		lastErr = err
+		if ctx.Err() != nil {
+			break // timed out or cancelled: no time for a retry
+		}
 	}
 	return Assessment{}, lastErr
 }

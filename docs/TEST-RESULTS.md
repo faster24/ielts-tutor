@@ -2,6 +2,24 @@
 
 Latest verification of the MVP (voice conversation). Raw Playwright report: `frontend/e2e/results/latest.json`.
 
+## 2026-12-08 — `band-eval` (Session 3)
+`./scripts/eval.sh band` (sonnet, 8 fixtures × 3 runs, 4 in parallel, about 1 min). Report: `eval/reports/2026-12-08-band.json`.
+
+| Fixture | Target | Runs | Mean |
+|---------|--------|------|------|
+| daily-routine | 4.0 | 3, 3.5, 3.5 | 3.33 |
+| daily-routine | 5.5 | 5, 5, 5.5 | 5.17 |
+| daily-routine | 7.0 | 7, 7, 7.5 | 7.17 |
+| daily-routine | 8.5 | 8, 8, 8 | 8.00 |
+| hometown | 4.0 | 3.5 ×3 | 3.50 |
+| hometown | 5.5 | 5 ×3 | 5.00 |
+| hometown | 7.0 | 7 ×3 | 7.00 |
+| hometown | 8.5 | 8 ×3 | 8.00 |
+
+**Ordering PASS, consistency PASS** (max spread 0.5). The mean |error| against our target bands is 0.40. The scorer is a little harsh at both ends (4 → about 3.4, 8.5 → 8.0) and close in the middle.
+The second run (before the fix) failed consistency: one of 24 scoring calls returned 502 after two attempts. It did not happen again in 8 more runs of that fixture. `chat.Score` now also retries a failed CLI call once (unit-tested), and the eval logs scorer warnings to stderr. The final run above was made after the fix.
+`go vet`, `go test ./...` pass (new: evalband gate logic; Score retries a flaky CLI call).
+
 ## 2026-12-08 — `session-history` (Session 3)
 | Check | Result |
 |-------|--------|

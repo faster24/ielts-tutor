@@ -1,0 +1,81 @@
+{
+  "topicId": "hometown",
+  "targetBand": 7.0,
+  "answers": [
+    {
+      "qid": "q1",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "I'm from Bago, which is a fairly small city about two hours north of Yangon. It's well known for its ancient pagodas.",
+      "features": {
+        "words": 22,
+        "spanS": 10.56,
+        "wpm": 125,
+        "longPauses": 1,
+        "meanPauseS": 0.55,
+        "meanConfidence": 0.86,
+        "lowConfidence": []
+      }
+    },
+    {
+      "qid": "q2",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "What I like most is how relaxed the pace of life is. People know their neighbours, and you can always find a tea shop to chat with friends.",
+      "features": {
+        "words": 28,
+        "spanS": 13.44,
+        "wpm": 125,
+        "longPauses": 1,
+        "meanPauseS": 0.55,
+        "meanConfidence": 0.86,
+        "lowConfidence": []
+      }
+    },
+    {
+      "qid": "q3",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "It's changed quite a lot, actually. When I was a child there were hardly any shops, but now there are supermarkets and the roads have been improved.",
+      "features": {
+        "words": 27,
+        "spanS": 12.96,
+        "wpm": 125,
+        "longPauses": 1,
+        "meanPauseS": 0.55,
+        "meanConfidence": 0.86,
+        "lowConfidence": []
+      }
+    },
+    {
+      "qid": "q4",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "To be honest, it has its pros and cons. It's a safe place to grow up, but there aren't many job opportunities, so a lot of young people move away.",
+      "features": {
+        "words": 30,
+        "spanS": 14.4,
+        "wpm": 125,
+        "longPauses": 1,
+        "meanPauseS": 0.55,
+        "meanConfidence": 0.86,
+        "lowConfidence": []
+      }
+    },
+    {
+      "qid": "q5",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Possibly, yes. I'd like to work in a bigger city for a few years first, but eventually I could see myself settling down there, near my parents.",
+      "features": {
+        "words": 27,
+        "spanS": 12.96,
+        "wpm": 125,
+        "longPauses": 1,
+        "meanPauseS": 0.55,
+        "meanConfidence": 0.86,
+        "lowConfidence": []
+      }
+    }
+  ]
+}

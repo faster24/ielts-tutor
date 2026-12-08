@@ -42,6 +42,14 @@ Run `./init.sh`, open http://localhost:5173, then:
 5. After an attempt, progress on the home page updates.
 The agent marks `[ui]` steps done only after the user confirms these in the session.
 
+## Tier 2a — band scorer eval (`band-eval`)
+`./scripts/eval.sh band` (needs a logged-in `claude` CLI; no servers; ~1 min). Runs `backend/cmd/evalband`.
+- **Fixtures:** `eval/topic-fixtures/*.json` — authored answer sets `{topicId, targetBand, answers}` at bands 4 / 5.5 / 7 / 8.5
+  for two topics, with speaking measures that match the level.
+- **Gates:** ordering (per topic, mean overall over 3 runs rises with the target band) and consistency (each fixture's 3 overall
+  bands spread ≤ 0.5). Mean |error| against the target is reported for information only: the targets are our own estimates.
+- **Report:** `eval/reports/<date>-band.json`. Run it after any change to the scoring prompt, `CLAUDE_SCORE_MODEL` or `internal/score`.
+
 ## Tier 2 — scorer eval (before any speech feature reaches `passes: true`)
 `./scripts/eval.sh` (needs the speech service and models).
 - **Dataset:** `eval/dataset/` — 30 real clips recorded by the user + 1–2 helpers over the sample lessons:

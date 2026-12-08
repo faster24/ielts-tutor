@@ -1,0 +1,81 @@
+{
+  "topicId": "daily-routine",
+  "targetBand": 7.0,
+  "answers": [
+    {
+      "qid": "q1",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "I usually get up at around six, have a quick shower and grab some breakfast, and then I catch the bus to work, which takes about forty minutes.",
+      "features": {
+        "words": 28,
+        "spanS": 13.44,
+        "wpm": 125,
+        "longPauses": 1,
+        "meanPauseS": 0.55,
+        "meanConfidence": 0.86,
+        "lowConfidence": []
+      }
+    },
+    {
+      "qid": "q2",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Definitely in the morning. My mind feels much clearer, so I try to do the most demanding tasks before lunch, whereas by the evening I tend to run out of energy.",
+      "features": {
+        "words": 31,
+        "spanS": 14.88,
+        "wpm": 125,
+        "longPauses": 1,
+        "meanPauseS": 0.55,
+        "meanConfidence": 0.86,
+        "lowConfidence": []
+      }
+    },
+    {
+      "qid": "q3",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Yes, it has. Since I started my new job a few months ago, I've had to get up earlier, but I've also started going to the gym after work, which I'd never done before.",
+      "features": {
+        "words": 34,
+        "spanS": 16.32,
+        "wpm": 125,
+        "longPauses": 1,
+        "meanPauseS": 0.55,
+        "meanConfidence": 0.86,
+        "lowConfidence": []
+      }
+    },
+    {
+      "qid": "q4",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "I'd say the evening, because that's when I can finally unwind. I often cook dinner with my sister and we chat about our day.",
+      "features": {
+        "words": 24,
+        "spanS": 11.52,
+        "wpm": 125,
+        "longPauses": 1,
+        "meanPauseS": 0.55,
+        "meanConfidence": 0.86,
+        "lowConfidence": []
+      }
+    },
+    {
+      "qid": "q5",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "On the whole, yes, because it helps me stay organised. That said, if every day were exactly the same I'd probably get bored, so I try to vary my weekends.",
+      "features": {
+        "words": 30,
+        "spanS": 14.4,
+        "wpm": 125,
+        "longPauses": 1,
+        "meanPauseS": 0.55,
+        "meanConfidence": 0.86,
+        "lowConfidence": []
+      }
+    }
+  ]
+}

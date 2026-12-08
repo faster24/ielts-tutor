@@ -1,0 +1,81 @@
+{
+  "topicId": "daily-routine",
+  "targetBand": 8.5,
+  "answers": [
+    {
+      "qid": "q1",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "I'm a creature of habit, so my mornings are pretty predictable: I'm up at six, I squeeze in a short run, and then I have a leisurely breakfast before heading off to the office.",
+      "features": {
+        "words": 34,
+        "spanS": 13.6,
+        "wpm": 150,
+        "longPauses": 0,
+        "meanPauseS": 0.25,
+        "meanConfidence": 0.93,
+        "lowConfidence": []
+      }
+    },
+    {
+      "qid": "q2",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Without a doubt, the morning. I find I'm far more focused before midday, so I tackle anything that requires real concentration first thing and leave routine admin for the afternoon.",
+      "features": {
+        "words": 30,
+        "spanS": 12.0,
+        "wpm": 150,
+        "longPauses": 0,
+        "meanPauseS": 0.25,
+        "meanConfidence": 0.93,
+        "lowConfidence": []
+      }
+    },
+    {
+      "qid": "q3",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "It has, quite significantly. Since switching to a hybrid working arrangement, I've reclaimed the time I used to waste commuting, and I've been able to fit in things like language classes.",
+      "features": {
+        "words": 31,
+        "spanS": 12.4,
+        "wpm": 150,
+        "longPauses": 0,
+        "meanPauseS": 0.25,
+        "meanConfidence": 0.93,
+        "lowConfidence": []
+      }
+    },
+    {
+      "qid": "q4",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "I'd have to say the early evening. There's something about that window, once work is done and the city starts to cool down, that makes it the perfect time to unwind or catch up with friends.",
+      "features": {
+        "words": 36,
+        "spanS": 14.4,
+        "wpm": 150,
+        "longPauses": 0,
+        "meanPauseS": 0.25,
+        "meanConfidence": 0.93,
+        "lowConfidence": []
+      }
+    },
+    {
+      "qid": "q5",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Broadly speaking, yes. A routine gives my week some structure, which keeps me productive, but I make a point of breaking it now and then, otherwise life would become rather monotonous.",
+      "features": {
+        "words": 31,
+        "spanS": 12.4,
+        "wpm": 150,
+        "longPauses": 0,
+        "meanPauseS": 0.25,
+        "meanConfidence": 0.93,
+        "lowConfidence": []
+      }
+    }
+  ]
+}

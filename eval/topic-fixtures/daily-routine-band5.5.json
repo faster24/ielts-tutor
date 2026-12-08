@@ -1,0 +1,91 @@
+{
+  "topicId": "daily-routine",
+  "targetBand": 5.5,
+  "answers": [
+    {
+      "qid": "q1",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "In the morning I wake up at six, I take shower and eat breakfast, then I go to office by bus.",
+      "features": {
+        "words": 21,
+        "spanS": 13.26,
+        "wpm": 95,
+        "longPauses": 2,
+        "meanPauseS": 0.85,
+        "meanConfidence": 0.74,
+        "lowConfidence": [
+          "the"
+        ]
+      }
+    },
+    {
+      "qid": "q2",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "I think morning is better for me because my brain is fresh, in the evening I am always very tired after work.",
+      "features": {
+        "words": 22,
+        "spanS": 13.89,
+        "wpm": 95,
+        "longPauses": 2,
+        "meanPauseS": 0.85,
+        "meanConfidence": 0.74,
+        "lowConfidence": [
+          "think"
+        ]
+      }
+    },
+    {
+      "qid": "q3",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Yes, a little bit. Before I go to university, now I am working, so I have to wake up more early than before.",
+      "features": {
+        "words": 23,
+        "spanS": 14.53,
+        "wpm": 95,
+        "longPauses": 2,
+        "meanPauseS": 0.85,
+        "meanConfidence": 0.74,
+        "lowConfidence": [
+          "a"
+        ]
+      }
+    },
+    {
+      "qid": "q4",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "I enjoy the evening most because I can relax, cook dinner with my family and watch some movie.",
+      "features": {
+        "words": 18,
+        "spanS": 11.37,
+        "wpm": 95,
+        "longPauses": 2,
+        "meanPauseS": 0.85,
+        "meanConfidence": 0.74,
+        "lowConfidence": [
+          "enjoy"
+        ]
+      }
+    },
+    {
+      "qid": "q5",
+      "isFollowUp": false,
+      "question": "",
+      "transcript": "Not really, sometimes it is boring when every day is same, so on weekend I like to do something different.",
+      "features": {
+        "words": 20,
+        "spanS": 12.63,
+        "wpm": 95,
+        "longPauses": 2,
+        "meanPauseS": 0.85,
+        "meanConfidence": 0.74,
+        "lowConfidence": [
+          "really"
+        ]
+      }
+    }
+  ]
+}

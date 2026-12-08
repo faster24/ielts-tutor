@@ -82,7 +82,18 @@ Skeleton only. No features done. See `feature-lists.json`.
 - `session-history` stays `passes: false` until the user checks it by hand (like `question-audio`, `topic-answer`, `follow-up`, `band-score`).
 - Committed: `feat: save topic tests and show past bands`.
 
+### 2026-12-08 — Session 3: band-eval
+- Built `band-eval`. `eval/topic-fixtures`: 8 authored answer sets (hometown and daily-routine × target bands 4/5.5/7/8.5, 5 answers each, speaking measures matching the level).
+- `backend/cmd/evalband`: scores each fixture 3x through the real score handler and Claude scorer in-process (no servers, nothing saved; 4 in parallel). Gates: ordering (per topic, mean overall rises with the target) and consistency (spread ≤ 0.5). Report: `eval/reports/<date>-band.json`. `scripts/eval.sh band` wraps it and exits non-zero on failure. Gate logic is unit-tested.
+- Result (`eval/reports/2026-12-08-band.json`): ordering PASS, consistency PASS, mean |error| vs target 0.40. The scorer is slightly harsh at the ends (4 → ~3.4, 8.5 → 8.0) and close in the middle. About 1 min per run.
+- Issue: one run had a single 502 (one of 24 calls failed twice). Not reproduced in 8 retries. Fix: `chat.Score` now also retries a failed CLI call once (unit test); evalband logs scorer warnings to stderr.
+- Docs: `docs/TEST.md` has "Tier 2a — band scorer eval"; `CLAUDE.md` = `AGENTS.md` list `eval.sh band` and `eval/topic-fixtures`; `docs/TEST-RESULTS.md` has the table.
+- New gotcha: `scripts/eval.sh band` calls the real Claude CLI (sonnet), about 24 calls per run. Run it after changing the scoring prompt, `CLAUDE_SCORE_MODEL` or `internal/score`.
+- `band-eval`'s [eval] steps all pass, but it stays `passes: false` because `blocked_by` band-score is not passing yet (waits for the user's UI check).
+- Feature status: `topic-list` true; `question-audio`, `topic-answer`, `follow-up`, `band-score`, `session-history` false (each waits ONLY for the user's manual UI check; all automated steps pass); `band-eval` false (blocked by band-score).
+- Committed: `feat: band scorer eval gate`.
+
 ## Next
-- Topic practice (Phase 2), in order: `follow-up` → `band-score` → `session-history` → `band-eval` (plan: `docs/plans/topic-practice.md`).
-- User checks by hand: `question-audio` play buttons, `topic-answer` session UI.
-- Later: Phase 3 phrase practice (`lesson-list`, `tts-synthesize`, …); user records 30 eval clips for `eval-dataset`.
+1. User manual UI check: `./init.sh`, Topics → Start test, answer everything, see the report, return to the list (last band + Past tests). Then set `passes: true` for `question-audio`, `topic-answer`, `follow-up`, `band-score`, `session-history`, and `band-eval` (after band-score).
+2. Test with a real microphone and real speech (only the fake mic so far).
+3. Later: more topics (19 remaining from the PDF list, our own wording); human-labelled band accuracy; Phase 3 phrase practice (`lesson-list`, …); user records 30 clips for `eval-dataset`.

@@ -2,6 +2,7 @@ package chat
 
 import (
 	"context"
+	"errors"
 	"slices"
 	"strings"
 	"testing"
@@ -57,5 +58,18 @@ func TestScoreRetriesOnceAndUsesScoreModel(t *testing.T) {
 	calls, replies = 0, []string{"bad", "still bad"}
 	if _, err := c.Score(context.Background(), in); err == nil || calls != 2 {
 		t.Fatalf("want error after 2 calls, got %v after %d", err, calls)
+	}
+
+	// A failed CLI call is retried once too.
+	calls = 0
+	flaky := &Client{ScoreModel: "sonnet", Run: func(ctx context.Context, bin string, args []string, stdin string) ([]byte, error) {
+		calls++
+		if calls == 1 {
+			return nil, errors.New("overloaded")
+		}
+		return cliResult(goodScore)(ctx, bin, args, stdin)
+	}}
+	if _, err := flaky.Score(context.Background(), in); err != nil || calls != 2 {
+		t.Fatalf("flaky cli: %v after %d calls", err, calls)
 	}
 }

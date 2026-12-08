@@ -221,11 +221,11 @@
   {
     "id": "band-eval",
     "category": "eval",
-    "description": "eval/topic-fixtures: authored answer sets at ~band 4/5.5/7/8.5 x 2 topics; scripts/eval.sh band checks ordering and 3x consistency (<=0.5 band spread), writes eval/reports/<date>.json",
+    "description": "eval/topic-fixtures: 8 authored answer sets (hometown, daily-routine x target bands 4/5.5/7/8.5, 5 answers each with matching speaking measures). scripts/eval.sh band runs backend/cmd/evalband: each fixture is scored 3x through the real score handler and Claude scorer in-process (no servers, nothing saved); gates: ordering (per topic, mean overall rises with target) and consistency (spread <= 0.5 band); report eval/reports/<date>-band.json; exit non-zero on a gate failure",
     "steps": [
-      "[eval] overall bands strictly ordered by fixture level",
+      "[eval] overall bands strictly ordered by fixture level (both topics)",
       "[eval] each fixture scored 3x spreads <= 0.5 band",
-      "[eval] exits non-zero on gate failure"
+      "[eval] exits non-zero on gate failure (unit test of the gates; missing fixtures -> exit 1)"
     ],
     "blocked_by": [
       "band-score"
