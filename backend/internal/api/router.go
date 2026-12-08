@@ -22,6 +22,7 @@ type Speech interface {
 type Chat interface {
 	Reply(ctx context.Context, history []chat.Turn, said string) (string, error)
 	FollowUp(ctx context.Context, question, answer string) (string, error)
+	Score(ctx context.Context, answers []chat.ScoreAnswer) (chat.Assessment, error)
 }
 
 type Deps struct {
@@ -43,6 +44,7 @@ func NewRouter(d Deps) http.Handler {
 	mux.HandleFunc("GET /api/topics/{id}", getTopic(d.Topics))
 	mux.HandleFunc("GET /api/topics/{id}/questions/{qid}/audio", questionAudio(d))
 	mux.HandleFunc("POST /api/topics/{id}/answers", answerHandler(d))
+	mux.HandleFunc("POST /api/topics/{id}/score", scoreHandler(d))
 	return mux
 }
 

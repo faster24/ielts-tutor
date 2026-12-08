@@ -8,7 +8,8 @@ type Config struct {
 	ResourcesDir string // root of our prepared lessons and voice packs
 	SpeechURL    string // base URL of the speech service (TTS + ASR)
 	ClaudeBin    string // Claude Code CLI used for tutor replies
-	ClaudeModel  string // model alias passed to the CLI
+	ClaudeModel  string // model alias passed to the CLI (tutor replies, follow-ups)
+	ScoreModel   string // model alias for band scoring
 	LogLevel     string // debug|info|warn|error
 	CacheDir     string // TTS audio cache
 }
@@ -20,6 +21,7 @@ func Load() Config {
 		SpeechURL:    env("SPEECH_URL", "http://127.0.0.1:8001"),
 		ClaudeBin:    env("CLAUDE_BIN", "claude"),
 		ClaudeModel:  env("CLAUDE_MODEL", "haiku"),
+		ScoreModel:   env("CLAUDE_SCORE_MODEL", "sonnet"),
 		LogLevel:     env("LOG_LEVEL", "info"),
 		CacheDir:     env("CACHE_DIR", "../data/cache"),
 	}

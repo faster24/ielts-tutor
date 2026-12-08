@@ -24,6 +24,8 @@ func main() {
 		log.Error("load topics", "err", err)
 		os.Exit(1)
 	}
+	claude := chat.New(cfg.ClaudeBin, cfg.ClaudeModel)
+	claude.ScoreModel = cfg.ScoreModel
 	router := api.NewRouter(api.Deps{
 		Speech:   speech.New(cfg.SpeechURL),
 		Chat:     chat.New(cfg.ClaudeBin, cfg.ClaudeModel),
@@ -32,7 +34,7 @@ func main() {
 		Log:      log,
 	})
 	addr := ":" + cfg.Port
-	log.Info("api listening", "addr", addr, "speech_url", cfg.SpeechURL, "claude_model", cfg.ClaudeModel)
+	log.Info("api listening", "addr", addr, "speech_url", cfg.SpeechURL, "claude_model", cfg.ClaudeModel, "score_model", cfg.ScoreModel)
 	if err := http.ListenAndServe(addr, logging.Middleware(log, router)); err != nil {
 		log.Error("server stopped", "err", err)
 		os.Exit(1)

@@ -30,11 +30,9 @@ func listTopics(topics []topic.Topic) http.HandlerFunc {
 
 func getTopic(topics []topic.Topic) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		for _, t := range topics {
-			if t.ID == r.PathValue("id") {
-				writeJSON(w, http.StatusOK, t)
-				return
-			}
+		if t, ok := findTopic(topics, r.PathValue("id")); ok {
+			writeJSON(w, http.StatusOK, t)
+			return
 		}
 		writeError(w, http.StatusNotFound, "topic not found")
 	}
@@ -88,14 +86,10 @@ func cachedSynth(ctx context.Context, s Speech, dir, text string) (wav []byte, h
 }
 
 func findQuestion(topics []topic.Topic, id, qid string) (string, bool) {
-	for _, t := range topics {
-		if t.ID != id {
-			continue
-		}
-		for _, q := range t.Questions {
-			if q.ID == qid {
-				return q.Text, true
-			}
+	t, _ := findTopic(topics, id)
+	for _, q := range t.Questions {
+		if q.ID == qid {
+			return q.Text, true
 		}
 	}
 	return "", false

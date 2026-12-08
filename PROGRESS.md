@@ -59,6 +59,16 @@ Skeleton only. No features done. See `feature-lists.json`.
 - `follow-up` stays `passes: false` until the user checks the UI by hand (like `question-audio` and `topic-answer`).
 - Committed: `feat: examiner follow-up on short answers`.
 
+### 2026-12-08 — Session 3: band-score
+- Built `band-score`. `backend/internal/score/band.go`: `Overall(fc, lr, gra, p)` uses IELTS rounding (mean truncated to a quarter; .25 → .5, .75 → next whole); `ValidBand`.
+- `backend/internal/chat/score.go`: `Score(ctx, answers)` with ScoreModel (`CLAUDE_SCORE_MODEL`, default sonnet; config and main wiring), examiner prompt with band descriptors, Pronunciation judged only from the measures. Reply must be strict JSON; `ParseAssessment` validates whole bands 0–9, non-empty reasons and the answer count. A bad reply is retried once.
+- `backend/internal/api/score.go`: `POST /api/topics/{id}/score`. Validates 1–20 answers, known qids, transcripts of 1–2000 chars and follow-up question ≤200 chars; main question text comes from the topic file. Returns Report {topicId, topicTitle, overall, criteria[{key, name, band, reason}], answers[{…, notes, better}], disclaimer}. 400/404/502.
+- Frontend: `scoreSession` in `api/topics.ts`; `pages/ReportPage.tsx` (overall band, 4 criteria with reasons, every answer with a tip and a stronger answer, "Estimated band, not an official IELTS score"). `TopicSessionPage`: after the last answer, a scoring step ("The examiner is scoring your test… N s"), then the report. On failure it shows "Score again".
+- Decision (`docs/plans/topic-practice.md`): criterion bands are whole numbers, as IELTS examiners give them, replacing the 0.5 steps first planned.
+- Verification: go vet and go test pass; lint and build clean; boundaries ok; Playwright 12/12 passed (3.9 min). Example: 3 authored B1 answers → FC 5, LR 5, GRA 5, P 6, overall 5.5, in 7–9 s with sonnet.
+- `band-score` stays `passes: false` until the user checks the report UI by hand (like `question-audio`, `topic-answer`, `follow-up`).
+- Committed: `feat: band score report for topic tests`.
+
 ## Next
 - Topic practice (Phase 2), in order: `follow-up` → `band-score` → `session-history` → `band-eval` (plan: `docs/plans/topic-practice.md`).
 - User checks by hand: `question-audio` play buttons, `topic-answer` session UI.

@@ -11,7 +11,7 @@ Source of topics: `resources/lessons/Speaking part 1.pdf` (IELTS Part 1: 29 topi
 | Questions | Scripted, from `resources/topics/<id>.json`, 4–5 per topic. One session = one topic |
 | Follow-up | Only when an answer is short (< 15 words or < 6 s), at most 1 per question. Go makes the decision; Claude (haiku) writes the line |
 | Feedback timing | None during the session. One report at the end |
-| Scoring | Hybrid. Go `internal/score` computes features; Claude **sonnet** (`CLAUDE_SCORE_MODEL`) returns the 4 criterion bands with reasons. Go rounds the overall band |
+| Scoring | Hybrid. Go `internal/score` computes features; Claude **sonnet** (`CLAUDE_SCORE_MODEL`) returns the 4 criterion bands with reasons. Go rounds the overall band. Criterion bands are whole numbers 0–9, as IELTS examiners give them (built 2026-12-08; this replaces the 0.5 steps first planned) |
 | Answer cap | 40 s with a timer and a "Done" button. Conversation mode keeps 15 s |
 | Wait after answer | ASR on CPU takes about as long as the answer (small.en). The user chose (2026-12-08) to keep waiting and show progress with an estimate, not to upload in the background |
 | ASR | `small.en` everywhere through the `ASR_MODEL` env setting (default changes from base.en) |

@@ -82,7 +82,7 @@ test('answer api: wav -> transcript and features; unknown question -> 404', asyn
 })
 
 test('session ui: examiner asks every question + follow-up on short answers, repeat works, transcripts at end', async ({ page }) => {
-  test.setTimeout(480_000) // 5 questions x (answer + follow-up answer), ASR on CPU
+  test.setTimeout(720_000) // 5 questions x (answer + follow-up answer), ASR on CPU, then Claude scoring
   await page.goto('/')
   await page.getByRole('button', { name: 'Topics' }).click()
   await page.getByRole('button', { name: /Weather/ }).click()
@@ -110,7 +110,39 @@ test('session ui: examiner asks every question + follow-up on short answers, rep
     await expect(page.getByTestId('question-text')).toContainText('?')
     await answerNow()
   }
-  await expect(session).toHaveAttribute('data-phase', 'done')
-  await expect(page.getByTestId('answer')).toHaveCount(questions * 2)
-  await expect(page.getByTestId('answer').first()).toContainText(/how are you/i)
+  // Claude (sonnet) scores the whole test -> report with 4 criteria, overall band and one entry per answer.
+  await expect(page.getByTestId('scoring-status')).toContainText('scoring your test')
+  await expect(session).toHaveAttribute('data-phase', 'report', { timeout: 240_000 })
+  await expect(page.getByTestId('overall-band')).toHaveText(/^\d\.[05]$/)
+  for (const key of ['fc', 'lr', 'gra', 'p']) await expect(page.getByTestId(`criterion-${key}`)).toBeVisible()
+  await expect(page.getByTestId('report-answer')).toHaveCount(questions * 2)
+  await expect(page.getByTestId('report-answer').first()).toContainText(/how are you/i)
+  await expect(page.getByTestId('report')).toContainText('not an official IELTS score')
+})
+
+// band-score: [api] authored answers -> 4 criterion bands, IELTS-rounded overall, one note + better answer per answer.
+test('score api: answers -> bands, overall, notes; bad input -> 400', async ({ request }) => {
+  test.setTimeout(300_000)
+  const f = (words: number, wpm: number) => ({ words, spanS: (words / wpm) * 60, wpm, longPauses: 1, meanPauseS: 0.3, meanConfidence: 0.85, lowConfidence: [] })
+  const answers = [
+    { qid: 'q1', isFollowUp: false, question: '', transcript: 'I am from Mandalay, it is a big city in the middle of Myanmar, very hot in summer but the people are friendly.', features: f(24, 110) },
+    { qid: 'q2', isFollowUp: false, question: '', transcript: 'I like the food most. There are many tea shops and you can eat mohinga every morning with friends.', features: f(20, 105) },
+    { qid: 'q3', isFollowUp: false, question: '', transcript: 'Yes, it changed a lot. Before there was few buildings, now many new shopping mall.', features: f(15, 90) },
+  ]
+  const res = await request.post('/api/topics/hometown/score', { data: { answers } })
+  expect(res.status()).toBe(200)
+  const rep = await res.json()
+  expect(rep.criteria.map((c: { key: string }) => c.key)).toEqual(['fc', 'lr', 'gra', 'p'])
+  for (const c of rep.criteria) {
+    expect(Number.isInteger(c.band) && c.band >= 0 && c.band <= 9).toBeTruthy()
+    expect(c.reason.length).toBeGreaterThan(5)
+  }
+  const bands = rep.criteria.map((c: { band: number }) => c.band)
+  const mean = bands.reduce((a: number, b: number) => a + b, 0) / 4
+  expect(Math.abs(rep.overall - mean)).toBeLessThanOrEqual(0.25)
+  expect(rep.answers).toHaveLength(3)
+  expect(rep.answers[0].question).toBe('Where is your hometown?')
+  for (const a of rep.answers) expect(a.better.length).toBeGreaterThan(20)
+  test.info().annotations.push({ type: 'report', description: JSON.stringify({ overall: rep.overall, bands }) })
+  expect((await request.post('/api/topics/hometown/score', { data: { answers: [] } })).status()).toBe(400)
 })

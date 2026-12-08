@@ -48,6 +48,8 @@ type fakeChat struct {
 	followUp  string
 	followErr error
 	followQ   string
+	scoreIn   []chat.ScoreAnswer
+	scoreErr  error
 	history   []chat.Turn
 	said      string
 }
@@ -60,6 +62,16 @@ func (f *fakeChat) Reply(_ context.Context, h []chat.Turn, said string) (string,
 func (f *fakeChat) FollowUp(_ context.Context, question, answer string) (string, error) {
 	f.followQ = question
 	return f.followUp, f.followErr
+}
+
+func (f *fakeChat) Score(_ context.Context, in []chat.ScoreAnswer) (chat.Assessment, error) {
+	f.scoreIn = in
+	a := chat.Assessment{FC: chat.Criterion{Band: 6, Reason: "fc"}, LR: chat.Criterion{Band: 6, Reason: "lr"},
+		GRA: chat.Criterion{Band: 7, Reason: "gra"}, P: chat.Criterion{Band: 6, Reason: "p"}}
+	for range in {
+		a.Answers = append(a.Answers, chat.AnswerNote{Notes: "note", Better: "better"})
+	}
+	return a, f.scoreErr
 }
 
 func newDeps() (*fakeSpeech, *fakeChat, http.Handler) {
@@ -357,5 +369,71 @@ func TestAnswerFollowUp(t *testing.T) {
 				t.Fatalf("followUp %+v asked about %q", res.FollowUp, c.followQ)
 			}
 		})
+	}
+}
+
+func scoreRequestBody(answers string) *http.Request {
+	return httptest.NewRequest(http.MethodPost, "/api/topics/hometown/score", strings.NewReader(`{"answers":`+answers+`}`))
+}
+
+func TestScoreHappyPath(t *testing.T) {
+	_, c, h := newDeps()
+	body := `[{"qid":"q1","transcript":"I am from Yangon","features":{"words":4,"wpm":90,"meanConfidence":0.9,"lowConfidence":["Yangon"]}},
+		{"qid":"q1","isFollowUp":true,"question":"Why do you like it?","transcript":"Because the food is great"}]`
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, scoreRequestBody(body))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("got %d %s", rec.Code, rec.Body.String())
+	}
+	var rep Report
+	if err := json.Unmarshal(rec.Body.Bytes(), &rep); err != nil {
+		t.Fatal(err)
+	}
+	if rep.Overall != 6.5 || len(rep.Criteria) != 4 || rep.Criteria[2].Key != "gra" || rep.Criteria[2].Band != 7 {
+		t.Fatalf("bands: %+v", rep)
+	}
+	if len(rep.Answers) != 2 || rep.Answers[0].Question != "Where is your hometown?" || rep.Answers[1].Question != "Why do you like it?" ||
+		rep.Answers[1].Better != "better" || rep.Disclaimer == "" || rep.TopicTitle != "Hometown" {
+		t.Fatalf("answers: %+v", rep)
+	}
+	// Main question text comes from the topic file; measures reach the scorer.
+	if c.scoreIn[0].Question != "Where is your hometown?" || !strings.Contains(c.scoreIn[0].Measures, "words=4") ||
+		!strings.Contains(c.scoreIn[0].Measures, `"Yangon"`) {
+		t.Fatalf("scorer input: %+v", c.scoreIn)
+	}
+}
+
+func TestScoreRejections(t *testing.T) {
+	many := "[" + strings.Repeat(`{"qid":"q1","transcript":"x"},`, maxScoreAnswers) + `{"qid":"q1","transcript":"x"}]`
+	cases := map[string]struct {
+		req    *http.Request
+		status int
+	}{
+		"unknown topic":     {httptest.NewRequest(http.MethodPost, "/api/topics/nope/score", strings.NewReader(`{"answers":[]}`)), 404},
+		"bad json":          {httptest.NewRequest(http.MethodPost, "/api/topics/hometown/score", strings.NewReader(`{`)), 400},
+		"no answers":        {scoreRequestBody(`[]`), 400},
+		"too many":          {scoreRequestBody(many), 400},
+		"unknown question":  {scoreRequestBody(`[{"qid":"q9","transcript":"x"}]`), 400},
+		"empty transcript":  {scoreRequestBody(`[{"qid":"q1","transcript":"  "}]`), 400},
+		"long transcript":   {scoreRequestBody(`[{"qid":"q1","transcript":"` + strings.Repeat("a", maxAnswerChars+1) + `"}]`), 400},
+		"follow-up no text": {scoreRequestBody(`[{"qid":"q1","isFollowUp":true,"transcript":"x"}]`), 400},
+		"too big body":      {httptest.NewRequest(http.MethodPost, "/api/topics/hometown/score", strings.NewReader(strings.Repeat(" ", maxScoreBody+1)+"{}")), 400},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			_, _, h := newDeps()
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, tc.req)
+			if rec.Code != tc.status || !strings.Contains(rec.Body.String(), `"error"`) {
+				t.Fatalf("got %d %s, want %d", rec.Code, rec.Body.String(), tc.status)
+			}
+		})
+	}
+	_, c, h := newDeps()
+	c.scoreErr = errors.New("cli")
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, scoreRequestBody(`[{"qid":"q1","transcript":"x"}]`))
+	if rec.Code != http.StatusBadGateway {
+		t.Fatalf("scorer failure: %d", rec.Code)
 	}
 }

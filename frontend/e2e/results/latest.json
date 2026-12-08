@@ -3,10 +3,7 @@
     "argv": [
       "/usr/bin/node",
       "/home/nyiyenaing/Projects/Speak/frontend/node_modules/.bin/playwright",
-      "test",
-      "e2e/topics.spec.ts",
-      "-g",
-      "answer api"
+      "test"
     ],
     "configFile": "/home/nyiyenaing/Projects/Speak/frontend/playwright.config.ts",
     "rootDir": "/home/nyiyenaing/Projects/Speak/frontend/e2e",
@@ -129,13 +126,47 @@
   },
   "suites": [
     {
-      "title": "topics.spec.ts",
-      "file": "topics.spec.ts",
+      "title": "api.spec.ts",
+      "file": "api.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "answer api: wav -> transcript and features; unknown question -> 404",
+          "title": "health is ok through the proxy",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 55,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:09:43.312Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1ea1b1599cbc08f16936-36978ee418bec64fc6ad",
+          "file": "api.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "talk: wav in -> transcript, Claude reply, wav out",
           "ok": true,
           "tags": [],
           "tests": [
@@ -144,11 +175,7 @@
               "annotations": [
                 {
                   "type": "timingsMs",
-                  "description": "{\"asr\":6592,\"followUp\":5776}"
-                },
-                {
-                  "type": "followUp",
-                  "description": "Where did you grow up in your hometown?"
+                  "description": "{\"asr\":5104,\"chat\":2550,\"tts\":5178}"
                 }
               ],
               "expectedStatus": "passed",
@@ -159,20 +186,342 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 12459,
+                  "duration": 12877,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T06:06:27.134Z",
+                  "startTime": "2026-12-08T06:09:43.406Z",
                   "annotations": [
                     {
                       "type": "timingsMs",
-                      "description": "{\"asr\":6592,\"followUp\":5776}"
+                      "description": "{\"asr\":5104,\"chat\":2550,\"tts\":5178}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1ea1b1599cbc08f16936-145c69a7fcecfd3b1190",
+          "file": "api.spec.ts",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "talk rejects wrong content type (415) and oversize upload (413)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 48,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:09:56.298Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1ea1b1599cbc08f16936-2145c6074287f07b1114",
+          "file": "api.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "talk rejects undecodable audio with 422 and keeps serving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:09:56.361Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1ea1b1599cbc08f16936-31869c8ac526debe34ea",
+          "file": "api.spec.ts",
+          "line": 40,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "conversation.spec.ts",
+      "file": "conversation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "speak -> transcript -> Claude reply -> reply audio, twice (history kept)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "conversation",
+                  "description": "You: Hello, how are you today? I like to play football.\nTutor: I am doing well, thank you for asking! Football is a fun sport, and I think it is great exercise. Do you play football with friends or on a team?\nYou: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you! It's nice to hear you enjoy football. Which position do you like to play, or do you prefer watching it?"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 37899,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:09:56.396Z",
+                  "annotations": [
+                    {
+                      "type": "conversation",
+                      "description": "You: Hello, how are you today? I like to play football.\nTutor: I am doing well, thank you for asking! Football is a fun sport, and I think it is great exercise. Do you play football with friends or on a team?\nYou: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you! It's nice to hear you enjoy football. Which position do you like to play, or do you prefer watching it?"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e7085d83df82ab600126-badeefa1f2c95e5f5e55",
+          "file": "conversation.spec.ts",
+          "line": 26,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "topics.spec.ts",
+      "file": "topics.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "topics api: list, detail, unknown -> 404",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 38,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:10:34.424Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "263213824407c9428e81-a900593a75628e4d4f23",
+          "file": "topics.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "topics ui: list shows, opening a topic shows its questions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 530,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:10:34.476Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "263213824407c9428e81-9d2f7130fe3e3c85096f",
+          "file": "topics.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "question audio: wav, second call cached, unknown -> 404",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "timingsMs",
+                  "description": "{\"coldMs\":7,\"cachedMs\":6}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 128,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:10:35.017Z",
+                  "annotations": [
+                    {
+                      "type": "timingsMs",
+                      "description": "{\"coldMs\":7,\"cachedMs\":6}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "263213824407c9428e81-6d4f93196f5bcbeaae9f",
+          "file": "topics.spec.ts",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "question audio ui: play button plays the question",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 509,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:10:35.155Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "263213824407c9428e81-bb735583aef5b07926de",
+          "file": "topics.spec.ts",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "answer api: wav -> transcript and features; unknown question -> 404",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "timingsMs",
+                  "description": "{\"asr\":3235,\"followUp\":5804}"
+                },
+                {
+                  "type": "followUp",
+                  "description": "Could you tell me a bit more about where you grew up?"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9068,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:10:35.675Z",
+                  "annotations": [
+                    {
+                      "type": "timingsMs",
+                      "description": "{\"asr\":3235,\"followUp\":5804}"
                     },
                     {
                       "type": "followUp",
-                      "description": "Where did you grow up in your hometown?"
+                      "description": "Could you tell me a bit more about where you grew up?"
                     }
                   ],
                   "attachments": []
@@ -185,15 +534,93 @@
           "file": "topics.spec.ts",
           "line": 64,
           "column": 1
+        },
+        {
+          "title": "session ui: examiner asks every question + follow-up on short answers, repeat works, transcripts at end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 720000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 164046,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:10:44.753Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "263213824407c9428e81-fa248d6c0d9ca8cd6c75",
+          "file": "topics.spec.ts",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "score api: answers -> bands, overall, notes; bad input -> 400",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "report",
+                  "description": "{\"overall\":5.5,\"bands\":[5,5,5,6]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6793,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:13:28.814Z",
+                  "annotations": [
+                    {
+                      "type": "report",
+                      "description": "{\"overall\":5.5,\"bands\":[5,5,5,6]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "263213824407c9428e81-d11fb512c2b00ddcea8a",
+          "file": "topics.spec.ts",
+          "line": 124,
+          "column": 1
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-08T06:06:25.555Z",
-    "duration": 14239.898,
-    "expected": 1,
+    "startTime": "2026-12-08T06:09:41.833Z",
+    "duration": 234033.78,
+    "expected": 12,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

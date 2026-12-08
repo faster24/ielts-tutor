@@ -193,11 +193,11 @@
   {
     "id": "band-score",
     "category": "topics",
-    "description": "POST /api/topics/{id}/score: all answers -> Claude sonnet (CLAUDE_SCORE_MODEL) strict JSON bands FC/LR/GRA/P + reasons + per-answer notes and betterAnswer; Go validates (0-9, .5 steps, retry once) and computes overall with IELTS rounding; report page labelled 'Estimated band, not an official IELTS score'",
+    "description": "POST /api/topics/{id}/score: all answers (qid, isFollowUp, follow-up question, transcript, features; validated: 1-20 answers, known qids, transcript 1-2000 chars, main question text from the topic file) -> chat.Score with CLAUDE_SCORE_MODEL (default sonnet): strict JSON, whole bands 0-9 for FC/LR/GRA/P with reasons + per-answer notes and a better answer, retried once if malformed; Go computes overall with IELTS rounding (score.Overall); ReportPage shows overall, criteria, answers, 'Estimated band, not an official IELTS score'",
     "steps": [
-      "[api] unit: Overall rounding; Score JSON parse/validate/retry; 502 on bad output",
-      "[api] e2e: fixture answers -> 4 bands + overall",
-      "[ui] report page shows bands, reasons, better answers"
+      "[api] unit: score.Overall rounding table; chat.ParseAssessment validation (range, whole bands, reasons, answer count); Score retries once and uses the score model; API happy path + 9 rejections + 502 on scorer failure",
+      "[api] e2e: authored answers -> 4 criteria with whole bands, overall within 0.25 of the mean, a better answer per answer; empty -> 400",
+      "[ui] session ends with a scoring progress message, then the report: overall band, 4 criteria with reasons, every answer with tip and stronger answer, disclaimer (e2e + user check)"
     ],
     "blocked_by": [
       "topic-answer"

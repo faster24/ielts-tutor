@@ -50,3 +50,42 @@ export async function sendAnswer(topicId: string, qid: string, audio: Blob, isFo
   if (!res.ok) throw new Error(body.error ?? `Request failed (${res.status})`)
   return body as Answer
 }
+
+export interface Criterion {
+  key: 'fc' | 'lr' | 'gra' | 'p'
+  name: string
+  band: number
+  reason: string
+}
+export interface ReportAnswer {
+  qid: string
+  question: string
+  isFollowUp: boolean
+  transcript: string
+  features: Features
+  notes: string
+  better: string
+}
+export interface Report {
+  topicId: string
+  topicTitle: string
+  overall: number
+  criteria: Criterion[]
+  answers: ReportAnswer[]
+  disclaimer: string
+}
+
+/** Score a finished test: every answer with its question and speaking features. Takes ~20-60 s (Claude). */
+export async function scoreSession(
+  topicId: string,
+  answers: { qid: string; isFollowUp: boolean; question: string; transcript: string; features: Features }[],
+): Promise<Report> {
+  const res = await fetch(`/api/topics/${encodeURIComponent(topicId)}/score`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ answers }),
+  })
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(body.error ?? `Request failed (${res.status})`)
+  return body as Report
+}

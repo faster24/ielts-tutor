@@ -2,6 +2,17 @@
 
 Latest verification of the MVP (voice conversation). Raw Playwright report: `frontend/e2e/results/latest.json`.
 
+## 2026-12-08 — `band-score` (Session 3)
+| Check | Result |
+|-------|--------|
+| `go vet`, `go test ./...` | pass (new: `score.Overall` table, `chat.ParseAssessment` + Score retry, score API happy path + 9 rejections + 502) |
+| `npm run lint`, `npm run build` | clean / pass |
+| boundaries | ok |
+| `npx playwright test` | **12/12 passed** (3.9 min), full suite |
+
+Score API (sonnet, 3 authored answers from a B1 speaker with some errors): bands FC 5, LR 5, GRA 5, P 6 → overall 5.5, in 6.8–8.7 s.
+The session test (10 answers) now ends with scoring and the report page: 2.7 min in total.
+
 ## 2026-12-08 — `follow-up` (Session 3)
 | Check | Result |
 |-------|--------|
