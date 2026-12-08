@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"net/http"
 	"os"
@@ -108,10 +109,19 @@ type answerResponse struct {
 	Transcript string           `json:"transcript"`
 	DurationS  float64          `json:"durationS"`
 	Features   score.Features   `json:"features"`
+	FollowUp   *followUp        `json:"followUp,omitempty"`
 	TimingsMS  map[string]int64 `json:"timingsMs"`
 }
 
+// followUp is one examiner question asked after a short answer.
+type followUp struct {
+	Text      string `json:"text"`
+	Audio     string `json:"audio"` // base64 WAV
+	AudioType string `json:"audioType"`
+}
+
 // answerHandler: one spoken answer (multipart qid + audio) -> transcript and speaking features. No feedback here.
+// A short answer to a main question (form followUp != "1") also gets one examiner follow-up question with audio.
 func answerHandler(d Deps) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		audio, ctype, ok := readAudio(w, r)
@@ -120,7 +130,8 @@ func answerHandler(d Deps) http.HandlerFunc {
 		}
 		defer r.MultipartForm.RemoveAll()
 		qid := r.FormValue("qid")
-		if _, ok := findQuestion(d.Topics, r.PathValue("id"), qid); !ok {
+		question, ok := findQuestion(d.Topics, r.PathValue("id"), qid)
+		if !ok {
 			writeError(w, http.StatusNotFound, "question not found")
 			return
 		}
@@ -145,11 +156,30 @@ func answerHandler(d Deps) http.HandlerFunc {
 			words[i] = score.Word{Text: w.Word, Start: w.Start, End: w.End, Confidence: w.Confidence}
 		}
 		f := score.FromWords(words)
+		res := answerResponse{QID: qid, Transcript: tr.Text, DurationS: tr.DurationS, Features: f,
+			TimingsMS: map[string]int64{"asr": asrMS}}
+		if f.Short() && r.FormValue("followUp") != "1" {
+			start = time.Now()
+			res.FollowUp = askFollowUp(ctx, d, question, tr.Text)
+			res.TimingsMS["followUp"] = time.Since(start).Milliseconds()
+		}
 		d.Log.Info("topic answer", "topic", r.PathValue("id"), "qid", qid, "asr_ms", asrMS,
-			"duration_s", tr.DurationS, "words", f.Words, "wpm", f.WPM)
-		writeJSON(w, http.StatusOK, answerResponse{
-			QID: qid, Transcript: tr.Text, DurationS: tr.DurationS, Features: f,
-			TimingsMS: map[string]int64{"asr": asrMS},
-		})
+			"duration_s", tr.DurationS, "words", f.Words, "wpm", f.WPM, "follow_up", res.FollowUp != nil)
+		writeJSON(w, http.StatusOK, res)
 	}
+}
+
+// askFollowUp is best effort: on failure the answer still counts and the test moves on (nil).
+func askFollowUp(ctx context.Context, d Deps, question, answer string) *followUp {
+	text, err := d.Chat.FollowUp(ctx, question, answer)
+	if err != nil {
+		d.Log.Warn("follow-up failed", "err", err)
+		return nil
+	}
+	wav, err := d.Speech.Synthesize(ctx, text)
+	if err != nil {
+		d.Log.Warn("follow-up audio failed", "err", err)
+		return nil
+	}
+	return &followUp{Text: text, Audio: base64.StdEncoding.EncodeToString(wav), AudioType: "audio/wav"}
 }

@@ -3,7 +3,7 @@
 > Overwrite this file at the end of every session. It is a snapshot for the next agent, not a log
 > (history goes in `PROGRESS.md`). Keep it short.
 
-**Last updated:** 2026-12-08 — Session 3, continued (topic-answer built, not committed)
+**Last updated:** 2026-12-08 — Session 3, continued (follow-up built, waits for user check)
 
 ## State right now
 - MVP voice conversation still works (session 2): `/api/talk`, `ConversationPage`, `speech/` service.
@@ -17,18 +17,22 @@
   - Eval gate: ordering + 3x consistency.
 - `topic-list`: passes:true (user checked the Topics page by hand).
 - `question-audio`: built and committed (`dfc5ffc`), passes:false. Waits for the user's play-button check. `GET /api/topics/{id}/questions/{qid}/audio`, disk cache in `CACHE_DIR`.
-- `topic-answer` built, passes:false (waits for the user's manual session-UI check). Committed (`feat: topic test session with answer transcription`).
+- `topic-answer`: built and committed (`641dc38`), passes:false. Waits for the user's manual session-UI check.
   - Speech: `speech/engines.py` reads `ASR_MODEL` (default `small.en`). The server logs `asr_model` at startup.
-  - Go: new pure leaf `backend/internal/score`. `FromWords` gives words, spanS, wpm, longPauses (>1 s), meanPauseS, meanConfidence, lowConfidence (<0.5). `Short()` is true for <15 words or <6 s. Boundary rule added to `scripts/check-boundaries.sh` and `docs/BOUNDARIES.md`.
-  - Go: `POST /api/topics/{id}/answers` in `backend/internal/api/topics.go`. Multipart `qid` + `audio`, 2 MB cap, up to 42 s server-side for a 40 s recorder. Returns 400/404/413/415/422/502.
-  - `talk.go` upload validation moved into shared `readAudio` and `transcribe` helpers.
-  - Frontend: `useRecorder(onDone, maxMs)` + `cancel()`. New `pages/TopicSessionPage.tsx` (examiner flow: Start test → question audio → auto-record with 40 s timer → Done / Repeat question → upload → next; transcripts listed at the end). "Start test" button on the topic detail.
-- Verification (this round): go vet and go test, Python tests and ruff, lint, build, boundaries all green. Playwright 11/11 passed (2.0 min).
+  - Go: pure leaf `backend/internal/score`. `FromWords` gives words, spanS, wpm, longPauses (>1 s), meanPauseS, meanConfidence, lowConfidence (<0.5). `Short()` is true for <15 words or <6 s.
+  - Go: `POST /api/topics/{id}/answers` in `backend/internal/api/topics.go`. Multipart `qid` + `audio`, 2 MB cap. Returns 400/404/413/415/422/502.
+  - Frontend: `useRecorder(onDone, maxMs)` + `cancel()`. `pages/TopicSessionPage.tsx` (examiner flow, transcripts listed at the end).
+- `follow-up`: built, passes:false. Waits for the user's UI check. Reported commit: `feat: examiner follow-up on short answers` (see Blockers).
+  - Go: `backend/internal/chat` has a shared `ask()` helper with the same locked-down flags (no tools, `--setting-sources ""`, `--strict-mcp-config`, no session persistence). Reply and the new `FollowUp(ctx, question, answer)` both use it. FollowUp: IELTS examiner prompt, `<candidate>` tags, first line only, quotes trimmed, ≤200 chars.
+  - Go: `POST /api/topics/{id}/answers` returns `followUp {text, audio (base64 WAV), audioType}` for a short answer to a main question. Best effort: a Claude or TTS failure is logged as a warning and the answer still returns 200 without a follow-up. Answers sent with form `followUp=1` never get another one.
+  - Frontend: `TopicSessionPage` speaks the follow-up, shows a "· follow-up" label, records the answer with followUp=1, then moves on. Repeat question replays the follow-up. The end list shows each answer with its question (main or follow-up).
+  - Example follow-up: "Where did you grow up in your hometown?"
+- Verification (follow-up): go vet and go test pass (`TestAnswerFollowUp` 5 cases, chat `TestFollowUp`). Lint and build clean. Boundaries ok. Playwright `topics.spec.ts` 6/6 (2.6 min). The session test now runs 5 questions + 5 follow-ups, because the 11-word fixture is "short".
 - ASR speed problem: on this machine `small.en` takes 15–18 s for an 18.5 s answer. `base.en` takes ~8 s. Beam size and threads barely matter. Details in `docs/TEST-RESULTS.md`.
 
 ## In progress
-- Nothing half-done. User decided: keep waiting after each answer with a progress message (no background upload), keep `small.en`. The follow-up rule keeps both checks.
-- `topic-answer` and `question-audio` each stay `passes: false` until the user checks them by hand.
+- Nothing half-done in code.
+- `follow-up`, `topic-answer` and `question-audio` each stay `passes: false` until the user checks them by hand.
 
 ## Blockers / environment
 - ASR on CPU ≈ answer length with `small.en` (accepted by the user; shown as progress in the UI).
@@ -37,9 +41,10 @@
 - Not verified: real microphone and human speech (fake mic fixture only). Conda env path (Python 3.9 spec) untested.
 
 ## Next session: start here
-1. User checks by hand: `./init.sh`, open http://localhost:5173. Topics page play buttons (`question-audio`), then "Start test" session flow (`topic-answer`). Set `passes: true` only after the user confirms.
-2. Record progress and commit after each feature.
-3. Then `follow-up`, `band-score`, `session-history`, `band-eval` (per `feature-lists.json` and `docs/plans/topic-practice.md`).
+1. Build `band-score` (in progress; `internal/score/band.go` Overall rounding started).
+2. User checks by hand: `./init.sh`, open http://localhost:5173. Topics page play buttons (`question-audio`), "Start test" session flow (`topic-answer`), and short-answer follow-up (`follow-up`). Set `passes: true` only after the user confirms.
+3. Record progress and commit after each feature.
+4. Then `band-score`, `session-history`, `band-eval` (per `feature-lists.json` and `docs/plans/topic-practice.md`).
 
 ## Gotchas
 - First `./init.sh` run downloads torch and models (several minutes; HF cache).

@@ -2,6 +2,16 @@
 
 Latest verification of the MVP (voice conversation). Raw Playwright report: `frontend/e2e/results/latest.json`.
 
+## 2026-12-08 — `follow-up` (Session 3)
+| Check | Result |
+|-------|--------|
+| `go vet`, `go test ./...` | pass (new: `chat.FollowUp`, `TestAnswerFollowUp` 5 cases incl. Claude/TTS failure → answer still 200) |
+| `npm run lint`, `npm run build` | clean / pass |
+| `npx playwright test e2e/topics.spec.ts` | **6/6 passed** (2.6 min); the session test answers 5 questions + 5 follow-ups (2.3 min) |
+
+Example follow-up (haiku) to "Where is your hometown?" → fixture answer "Hello, how are you today? I like to play football.": *"Where did you grow up in your hometown?"*
+Per short answer: ASR + follow-up (haiku + TTS) adds about 3–5 s of waiting.
+
 ## 2026-12-08 — `topic-answer` (Session 3)
 | Check | Result |
 |-------|--------|

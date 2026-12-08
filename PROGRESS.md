@@ -50,6 +50,15 @@ Skeleton only. No features done. See `feature-lists.json`.
 - `topic-answer` stays `passes: false` until the user checks the session UI by hand. `question-audio` also still waits for the user's play-button check.
 - Committed: `feat: topic test session with answer transcription`. Topics spec 6/6 re-run after the progress message was added.
 
+### 2026-12-08 — Session 3: follow-up
+- Built `follow-up`. `backend/internal/chat`: shared `ask()` helper (same locked-down flags: no tools, `--setting-sources ""`, `--strict-mcp-config`, no session persistence) now serves Reply and the new `FollowUp(ctx, question, answer)`. FollowUp: IELTS examiner prompt, `<candidate>` tags, first line only, quotes trimmed, ≤200 chars.
+- `backend/internal/api/topics.go`: a short answer (`score.Short`) to a main question gets `followUp {text, audio (base64 WAV), audioType}` in the answer response. Best effort: a Claude or TTS failure is logged as a warning and the answer still returns 200 without a follow-up. Answers sent with form `followUp=1` never get another one.
+- Frontend: `TopicSessionPage` speaks the follow-up, shows a "· follow-up" label, records the answer with followUp=1, then moves to the next question. Repeat question replays the follow-up. The end list shows each answer with its question (main or follow-up).
+- Verification: go vet and go test pass (`TestAnswerFollowUp` 5 cases, chat `TestFollowUp`); lint and build clean; boundaries ok; Playwright `topics.spec.ts` 6/6 (2.6 min). The session test now runs 5 questions + 5 follow-ups because the 11-word fixture is "short".
+- Example follow-up: "Where did you grow up in your hometown?"
+- `follow-up` stays `passes: false` until the user checks the UI by hand (like `question-audio` and `topic-answer`).
+- Committed: `feat: examiner follow-up on short answers`.
+
 ## Next
 - Topic practice (Phase 2), in order: `follow-up` → `band-score` → `session-history` → `band-eval` (plan: `docs/plans/topic-practice.md`).
 - User checks by hand: `question-audio` play buttons, `topic-answer` session UI.

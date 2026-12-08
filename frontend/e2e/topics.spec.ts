@@ -72,12 +72,17 @@ test('answer api: wav -> transcript and features; unknown question -> 404', asyn
   expect(body.features.words).toBeGreaterThan(5)
   expect(body.features.wpm).toBeGreaterThan(60)
   expect(body.features.meanConfidence).toBeGreaterThan(0.5)
+  // 11-word fixture is a short answer -> one examiner follow-up with audio
+  expect(body.followUp.text).toMatch(/\?$/)
+  expect(Buffer.from(body.followUp.audio, 'base64').subarray(0, 4).toString()).toBe('RIFF')
   test.info().annotations.push({ type: 'timingsMs', description: JSON.stringify(body.timingsMs) })
+  test.info().annotations.push({ type: 'followUp', description: body.followUp.text })
   const bad = await request.post('/api/topics/hometown/answers', { multipart: { qid: 'q99', audio } })
   expect(bad.status()).toBe(404)
 })
 
-test('session ui: examiner asks every question, learner answers, repeat works, transcripts at end', async ({ page }) => {
+test('session ui: examiner asks every question + follow-up on short answers, repeat works, transcripts at end', async ({ page }) => {
+  test.setTimeout(480_000) // 5 questions x (answer + follow-up answer), ASR on CPU
   await page.goto('/')
   await page.getByRole('button', { name: 'Topics' }).click()
   await page.getByRole('button', { name: /Weather/ }).click()
@@ -85,19 +90,27 @@ test('session ui: examiner asks every question, learner answers, repeat works, t
   await page.getByTestId('start-test').click()
   const session = page.getByTestId('session')
   const questions = 5
+  const answerNow = async () => {
+    await expect(session).toHaveAttribute('data-phase', 'answering') // examiner audio played, recording started
+    await expect(page.getByTestId('timer')).toContainText('s left')
+    await page.waitForTimeout(5_000) // fake mic plays the fixture sentence (11 words: a "short" answer)
+    await page.getByTestId('done-button').click()
+  }
   for (let i = 1; i <= questions; i++) {
     await expect(page.getByText(`Question ${i} of ${questions}`)).toBeVisible()
-    await expect(session).toHaveAttribute('data-phase', 'answering') // question audio played, recording started
-    await expect(page.getByTestId('timer')).toContainText('s left')
+    await expect(page.getByTestId('follow-up-label')).toBeHidden()
     if (i === 1) {
-      await page.getByTestId('repeat-question').click() // discards the partial answer and asks again
       await expect(session).toHaveAttribute('data-phase', 'answering')
+      await page.getByTestId('repeat-question').click() // discards the partial answer and asks again
     }
-    await page.waitForTimeout(5_000) // fake mic plays the fixture sentence
-    await page.getByTestId('done-button').click()
+    await answerNow()
     if (i === 1) await expect(page.getByTestId('session-status')).toContainText(/Listening back to your answer… \d+ s \(usually about \d+ s\)/)
+    // Short answer -> one Claude follow-up, spoken, then answered; no second follow-up.
+    await expect(page.getByTestId('follow-up-label')).toBeVisible()
+    await expect(page.getByTestId('question-text')).toContainText('?')
+    await answerNow()
   }
   await expect(session).toHaveAttribute('data-phase', 'done')
-  await expect(page.getByTestId('answer')).toHaveCount(questions)
+  await expect(page.getByTestId('answer')).toHaveCount(questions * 2)
   await expect(page.getByTestId('answer').first()).toContainText(/how are you/i)
 })

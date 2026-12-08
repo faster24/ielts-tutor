@@ -21,6 +21,7 @@ type Speech interface {
 // Chat produces the tutor's reply.
 type Chat interface {
 	Reply(ctx context.Context, history []chat.Turn, said string) (string, error)
+	FollowUp(ctx context.Context, question, answer string) (string, error)
 }
 
 type Deps struct {

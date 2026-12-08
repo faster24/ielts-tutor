@@ -2,6 +2,7 @@ package chat
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"slices"
 	"strings"
@@ -64,5 +65,39 @@ func TestPromptKeepsLastTurns(t *testing.T) {
 	}
 	if got := strings.Count(p, "\n<learner>") + strings.Count(p, "You:"); got > MaxHistory+1 {
 		t.Errorf("too many turns: %d", got)
+	}
+}
+
+func cliResult(text string) Runner {
+	return func(context.Context, string, []string, string) ([]byte, error) {
+		b, _ := json.Marshal(map[string]any{"is_error": false, "result": text})
+		return b, nil
+	}
+}
+
+func TestFollowUp(t *testing.T) {
+	var gotArgs []string
+	var gotStdin string
+	c := &Client{Bin: "claude", Model: "haiku", Run: func(ctx context.Context, bin string, args []string, stdin string) ([]byte, error) {
+		gotArgs, gotStdin = args, stdin
+		return cliResult("  \"Why do you like it there?\"\nExtra line  ")(ctx, bin, args, stdin)
+	}}
+	q, err := c.FollowUp(context.Background(), "Where is your hometown?", "Yangon")
+	if err != nil || q != "Why do you like it there?" {
+		t.Fatalf("got %q %v", q, err)
+	}
+	for _, want := range []string{"--tools", "--setting-sources", "--strict-mcp-config", "haiku"} {
+		if !slices.Contains(gotArgs, want) {
+			t.Errorf("args missing %q", want)
+		}
+	}
+	if !strings.Contains(gotStdin, "<candidate>Yangon</candidate>") || !strings.Contains(gotStdin, "Where is your hometown?") {
+		t.Errorf("stdin %q", gotStdin)
+	}
+	if _, err := (&Client{Run: cliResult(strings.Repeat("a", MaxFollowUpChars+1))}).FollowUp(context.Background(), "q", "a"); err == nil {
+		t.Error("too long: want error")
+	}
+	if _, err := (&Client{Run: cliResult(`""`)}).FollowUp(context.Background(), "q", "a"); err == nil {
+		t.Error("empty after trim: want error")
 	}
 }

@@ -4,7 +4,9 @@
       "/usr/bin/node",
       "/home/nyiyenaing/Projects/Speak/frontend/node_modules/.bin/playwright",
       "test",
-      "e2e/topics.spec.ts"
+      "e2e/topics.spec.ts",
+      "-g",
+      "answer api"
     ],
     "configFile": "/home/nyiyenaing/Projects/Speak/frontend/playwright.config.ts",
     "rootDir": "/home/nyiyenaing/Projects/Speak/frontend/e2e",
@@ -133,152 +135,6 @@
       "line": 0,
       "specs": [
         {
-          "title": "topics api: list, detail, unknown -> 404",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 180000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium-fake-mic",
-              "projectName": "chromium-fake-mic",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 77,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-08T06:00:56.134Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "263213824407c9428e81-a900593a75628e4d4f23",
-          "file": "topics.spec.ts",
-          "line": 6,
-          "column": 1
-        },
-        {
-          "title": "topics ui: list shows, opening a topic shows its questions",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 180000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium-fake-mic",
-              "projectName": "chromium-fake-mic",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 725,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-08T06:00:56.242Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "263213824407c9428e81-9d2f7130fe3e3c85096f",
-          "file": "topics.spec.ts",
-          "line": 15,
-          "column": 1
-        },
-        {
-          "title": "question audio: wav, second call cached, unknown -> 404",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 180000,
-              "annotations": [
-                {
-                  "type": "timingsMs",
-                  "description": "{\"coldMs\":9,\"cachedMs\":7}"
-                }
-              ],
-              "expectedStatus": "passed",
-              "projectId": "chromium-fake-mic",
-              "projectName": "chromium-fake-mic",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 138,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-08T06:00:57.080Z",
-                  "annotations": [
-                    {
-                      "type": "timingsMs",
-                      "description": "{\"coldMs\":9,\"cachedMs\":7}"
-                    }
-                  ],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "263213824407c9428e81-6d4f93196f5bcbeaae9f",
-          "file": "topics.spec.ts",
-          "line": 26,
-          "column": 1
-        },
-        {
-          "title": "question audio ui: play button plays the question",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 180000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium-fake-mic",
-              "projectName": "chromium-fake-mic",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 534,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-08T06:00:57.231Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "263213824407c9428e81-bb735583aef5b07926de",
-          "file": "topics.spec.ts",
-          "line": 45,
-          "column": 1
-        },
-        {
           "title": "answer api: wav -> transcript and features; unknown question -> 404",
           "ok": true,
           "tags": [],
@@ -288,7 +144,11 @@
               "annotations": [
                 {
                   "type": "timingsMs",
-                  "description": "{\"asr\":7230}"
+                  "description": "{\"asr\":6592,\"followUp\":5776}"
+                },
+                {
+                  "type": "followUp",
+                  "description": "Where did you grow up in your hometown?"
                 }
               ],
               "expectedStatus": "passed",
@@ -299,16 +159,20 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7262,
+                  "duration": 12459,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T06:00:57.779Z",
+                  "startTime": "2026-12-08T06:06:27.134Z",
                   "annotations": [
                     {
                       "type": "timingsMs",
-                      "description": "{\"asr\":7230}"
+                      "description": "{\"asr\":6592,\"followUp\":5776}"
+                    },
+                    {
+                      "type": "followUp",
+                      "description": "Where did you grow up in your hometown?"
                     }
                   ],
                   "attachments": []
@@ -321,49 +185,15 @@
           "file": "topics.spec.ts",
           "line": 64,
           "column": 1
-        },
-        {
-          "title": "session ui: examiner asks every question, learner answers, repeat works, transcripts at end",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 180000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium-fake-mic",
-              "projectName": "chromium-fake-mic",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 59488,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-08T06:01:05.057Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "263213824407c9428e81-4e06bea93ae930305f74",
-          "file": "topics.spec.ts",
-          "line": 80,
-          "column": 1
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-08T06:00:53.512Z",
-    "duration": 71281.217,
-    "expected": 6,
+    "startTime": "2026-12-08T06:06:25.555Z",
+    "duration": 14239.898,
+    "expected": 1,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

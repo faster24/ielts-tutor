@@ -1,10 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
+import { audioUrl } from '../api/talk'
 import { questionAudioUrl, sendAnswer, type Answer, type Topic } from '../api/topics'
 import { useRecorder } from '../hooks/useRecorder'
 
 export const MAX_ANSWER_MS = 40_000
 
 const secondsSince = (t: number) => Math.round((Date.now() - t) / 1000)
+
+/** An answer plus the question it answered (main question or examiner follow-up). */
+export interface SessionAnswer extends Answer {
+  question: string
+  isFollowUp: boolean
+}
 
 // ready → asking (examiner speaks) → answering (recording) → sending → next question … → done.
 // retry: the answer could not be used (e.g. no speech); learner answers again or hears the question again.
@@ -13,11 +20,13 @@ type Phase = 'ready' | 'asking' | 'answering' | 'sending' | 'retry' | 'done'
 export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onExit: () => void }) {
   const [phase, setPhase] = useState<Phase>('ready')
   const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState<Answer[]>([])
+  const [answers, setAnswers] = useState<SessionAnswer[]>([])
+  const [followText, setFollowText] = useState<string | null>(null)
   const [error, setError] = useState('')
   const [secondsLeft, setSecondsLeft] = useState(MAX_ANSWER_MS / 1000)
   const player = useRef<HTMLAudioElement>(null)
   const indexRef = useRef(0) // the recorder callback outlives renders; read the current question from a ref
+  const followRef = useRef<{ text: string; url: string } | null>(null) // set while the follow-up is being asked/answered
   const recordStart = useRef(0)
   const [answerSecs, setAnswerSecs] = useState(0) // length of the answer being transcribed
   const [sendingSecs, setSendingSecs] = useState(0)
@@ -29,10 +38,12 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
     setAnswerSecs(secondsSince(recordStart.current))
     setSendingSecs(0)
     setPhase('sending')
+    const follow = followRef.current
     try {
-      const answer = await sendAnswer(topic.id, topic.questions[i].id, blob)
-      setAnswers((a) => [...a, answer])
-      if (i + 1 < topic.questions.length) ask(i + 1)
+      const answer = await sendAnswer(topic.id, topic.questions[i].id, blob, follow !== null)
+      setAnswers((a) => [...a, { ...answer, question: follow?.text ?? topic.questions[i].text, isFollowUp: follow !== null }])
+      if (!follow && answer.followUp) askFollowUp(answer.followUp.text, audioUrl(answer.followUp.audio, answer.followUp.audioType))
+      else if (i + 1 < topic.questions.length) ask(i + 1)
       else setPhase('done')
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
@@ -68,21 +79,35 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
     }
   }
 
-  function ask(i: number) {
-    indexRef.current = i
-    setIndex(i)
+  function speak(src: string) {
     setError('')
     setPhase('asking')
     const a = player.current
     if (!a) return
     a.onended = () => answer()
-    a.src = questionAudioUrl(topic.id, topic.questions[i].id)
+    a.src = src
     a.play().catch(() => answer()) // audio blocked or failed: the question is on screen, so let them answer
+  }
+
+  function ask(i: number) {
+    indexRef.current = i
+    followRef.current = null
+    setIndex(i)
+    setFollowText(null)
+    speak(questionAudioUrl(topic.id, topic.questions[i].id))
+  }
+
+  function askFollowUp(text: string, url: string) {
+    followRef.current = { text, url }
+    setFollowText(text)
+    speak(url)
   }
 
   function repeatQuestion() {
     if (recording) cancel() // discard the partial answer; it would also capture the examiner's voice
-    ask(indexRef.current)
+    const follow = followRef.current
+    if (follow) speak(follow.url)
+    else ask(indexRef.current)
   }
 
   return (
@@ -108,9 +133,10 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
         <section aria-live="polite">
           <p className="who">
             Question {index + 1} of {topic.questions.length}
+            {followText !== null && <span data-testid="follow-up-label"> · follow-up</span>}
           </p>
           <p className="question" data-testid="question-text">
-            {question.text}
+            {followText ?? question.text}
           </p>
           <p className="hint" data-testid="session-status">
             {{ asking: 'Listen to the question…', answering: 'Answering…', sending: `Listening back to your answer… ${sendingSecs} s (usually about ${Math.max(3, answerSecs)} s)`, retry: '' }[phase]}
@@ -149,8 +175,8 @@ export default function TopicSessionPage({ topic, onExit }: { topic: Topic; onEx
           <p className="hint">Your band report comes next. Here is what the examiner heard:</p>
           <ol className="answers">
             {answers.map((a) => (
-              <li key={a.qid} data-testid="answer">
-                <span className="who">{topic.questions.find((q) => q.id === a.qid)?.text}</span>
+              <li key={`${a.qid}-${a.isFollowUp}`} data-testid="answer">
+                <span className="who">{a.question}</span>
                 <span>{a.transcript}</span>
               </li>
             ))}
