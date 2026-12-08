@@ -7,7 +7,9 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"time"
 
+	"speak/backend/internal/score"
 	"speak/backend/internal/topic"
 )
 
@@ -42,18 +44,8 @@ const ttsCacheVersion = "kokoro-v1|af_heart"
 
 func questionAudio(d Deps) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		var text string
-		for _, t := range d.Topics {
-			if t.ID != r.PathValue("id") {
-				continue
-			}
-			for _, q := range t.Questions {
-				if q.ID == r.PathValue("qid") {
-					text = q.Text
-				}
-			}
-		}
-		if text == "" {
+		text, ok := findQuestion(d.Topics, r.PathValue("id"), r.PathValue("qid"))
+		if !ok {
 			writeError(w, http.StatusNotFound, "question not found")
 			return
 		}
@@ -92,4 +84,72 @@ func cachedSynth(ctx context.Context, s Speech, dir, text string) (wav []byte, h
 		}
 	}
 	return wav, false, nil
+}
+
+func findQuestion(topics []topic.Topic, id, qid string) (string, bool) {
+	for _, t := range topics {
+		if t.ID != id {
+			continue
+		}
+		for _, q := range t.Questions {
+			if q.ID == qid {
+				return q.Text, true
+			}
+		}
+	}
+	return "", false
+}
+
+// MaxAnswerS is the longest topic answer: the recorder stops at 40 s, plus slack for container timing.
+const MaxAnswerS = 42.0
+
+type answerResponse struct {
+	QID        string           `json:"qid"`
+	Transcript string           `json:"transcript"`
+	DurationS  float64          `json:"durationS"`
+	Features   score.Features   `json:"features"`
+	TimingsMS  map[string]int64 `json:"timingsMs"`
+}
+
+// answerHandler: one spoken answer (multipart qid + audio) -> transcript and speaking features. No feedback here.
+func answerHandler(d Deps) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		audio, ctype, ok := readAudio(w, r)
+		if !ok {
+			return
+		}
+		defer r.MultipartForm.RemoveAll()
+		qid := r.FormValue("qid")
+		if _, ok := findQuestion(d.Topics, r.PathValue("id"), qid); !ok {
+			writeError(w, http.StatusNotFound, "question not found")
+			return
+		}
+		ctx, cancel := context.WithTimeout(r.Context(), talkTimeout)
+		defer cancel()
+		start := time.Now()
+		tr, ok := transcribe(ctx, d, w, audio, ctype)
+		asrMS := time.Since(start).Milliseconds()
+		if !ok {
+			return
+		}
+		if tr.DurationS > MaxAnswerS {
+			writeError(w, http.StatusUnprocessableEntity, "answer longer than 40 seconds")
+			return
+		}
+		if tr.Text == "" {
+			writeError(w, http.StatusUnprocessableEntity, "no speech detected, please try again")
+			return
+		}
+		words := make([]score.Word, len(tr.Words))
+		for i, w := range tr.Words {
+			words[i] = score.Word{Text: w.Word, Start: w.Start, End: w.End, Confidence: w.Confidence}
+		}
+		f := score.FromWords(words)
+		d.Log.Info("topic answer", "topic", r.PathValue("id"), "qid", qid, "asr_ms", asrMS,
+			"duration_s", tr.DurationS, "words", f.Words, "wpm", f.WPM)
+		writeJSON(w, http.StatusOK, answerResponse{
+			QID: qid, Transcript: tr.Text, DurationS: tr.DurationS, Features: f,
+			TimingsMS: map[string]int64{"asr": asrMS},
+		})
+	}
 }

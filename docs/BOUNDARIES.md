@@ -19,16 +19,17 @@ frontend ──/api/*──▶ backend ──HTTP──▶ speech (Kokoro TTS + 
 ## Go package rules (`backend/internal/`)
 | Package | May import (internal) | Role |
 |---------|-----------------------|------|
-| `api` | `speech`, `chat`, `lesson`, `topic`, `config`, `logging` | HTTP handlers, routing, upload validation |
+| `api` | `speech`, `chat`, `lesson`, `topic`, `score`, `config`, `logging` | HTTP handlers, routing, upload validation |
 | `speech` | — | HTTP client to speech service (TTS + ASR) |
 | `chat` | — | tutor reply via Claude Code CLI; only package allowed to `os/exec` |
 | `lesson` | — | load lesson JSON |
 | `topic` | — | load and validate speaking-test topic JSON |
+| `score` | — | **pure** speaking measures from word timings (no I/O, no `net/http`, no `os`) |
 | `config` | — | env config |
 | `logging` | — | slog JSON logger + middleware |
 | `cmd/server` | anything | wiring only |
 
-Leaf packages (`speech`, `chat`, `lesson`, `topic`, `config`, `logging`) get dependencies passed in, never import siblings.
+Leaf packages (`speech`, `chat`, `lesson`, `topic`, `score`, `config`, `logging`) get dependencies passed in, never import siblings.
 A new `internal/` package fails the check until it has a rule here and in the script.
 
 ## Speech service (Python) allowlist
@@ -40,7 +41,7 @@ No web frameworks: stdlib `http.server` only.
 |---------|-----------------|
 | `lesson-list` | add `lesson` rule (leaf) |
 | `tts-synthesize` | done differently by `question-audio`: Go `api` owns the TTS cache in `CACHE_DIR` (`data/cache/`); `speech` writes nothing |
-| `pronunciation-feedback` | add `score` — leaf, **pure**: no I/O, no `net/http`, no `os` |
+| `pronunciation-feedback` | `score` exists since `topic-answer`; add word alignment there, still pure |
 | `progress-tracking` | add `store` — leaf; only package allowed to import `database/sql` / `modernc.org/sqlite` |
 | all | `api` may also import `score`, `store` |
 | all | speech service returns model output only; it never computes scores or reads lessons |

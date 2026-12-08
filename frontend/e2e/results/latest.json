@@ -3,7 +3,8 @@
     "argv": [
       "/usr/bin/node",
       "/home/nyiyenaing/Projects/Speak/frontend/node_modules/.bin/playwright",
-      "test"
+      "test",
+      "e2e/topics.spec.ts"
     ],
     "configFile": "/home/nyiyenaing/Projects/Speak/frontend/playwright.config.ts",
     "rootDir": "/home/nyiyenaing/Projects/Speak/frontend/e2e",
@@ -126,212 +127,6 @@
   },
   "suites": [
     {
-      "title": "api.spec.ts",
-      "file": "api.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "health is ok through the proxy",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 180000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium-fake-mic",
-              "projectName": "chromium-fake-mic",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 53,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-08T05:22:57.869Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "1ea1b1599cbc08f16936-36978ee418bec64fc6ad",
-          "file": "api.spec.ts",
-          "line": 8,
-          "column": 1
-        },
-        {
-          "title": "talk: wav in -> transcript, Claude reply, wav out",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 180000,
-              "annotations": [
-                {
-                  "type": "timingsMs",
-                  "description": "{\"asr\":2602,\"chat\":5253,\"tts\":5372}"
-                }
-              ],
-              "expectedStatus": "passed",
-              "projectId": "chromium-fake-mic",
-              "projectName": "chromium-fake-mic",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 13261,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-08T05:22:57.954Z",
-                  "annotations": [
-                    {
-                      "type": "timingsMs",
-                      "description": "{\"asr\":2602,\"chat\":5253,\"tts\":5372}"
-                    }
-                  ],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "1ea1b1599cbc08f16936-145c69a7fcecfd3b1190",
-          "file": "api.spec.ts",
-          "line": 14,
-          "column": 1
-        },
-        {
-          "title": "talk rejects wrong content type (415) and oversize upload (413)",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 180000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium-fake-mic",
-              "projectName": "chromium-fake-mic",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 44,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-08T05:23:11.232Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "1ea1b1599cbc08f16936-2145c6074287f07b1114",
-          "file": "api.spec.ts",
-          "line": 28,
-          "column": 1
-        },
-        {
-          "title": "talk rejects undecodable audio with 422 and keeps serving",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 180000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium-fake-mic",
-              "projectName": "chromium-fake-mic",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 19,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-08T05:23:11.286Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "1ea1b1599cbc08f16936-31869c8ac526debe34ea",
-          "file": "api.spec.ts",
-          "line": 40,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "conversation.spec.ts",
-      "file": "conversation.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "speak -> transcript -> Claude reply -> reply audio, twice (history kept)",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 180000,
-              "annotations": [
-                {
-                  "type": "conversation",
-                  "description": "You: Hello, how are you today? I like to play football.\nTutor: I am doing well, thank you for asking! Football is a fun sport, and I think you play it very well. What position do you like to play?\nYou: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! Football is a great sport, and I like hearing that you enjoy it. Do you play in a team or with friends?"
-                }
-              ],
-              "expectedStatus": "passed",
-              "projectId": "chromium-fake-mic",
-              "projectName": "chromium-fake-mic",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 31706,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-08T05:23:11.319Z",
-                  "annotations": [
-                    {
-                      "type": "conversation",
-                      "description": "You: Hello, how are you today? I like to play football.\nTutor: I am doing well, thank you for asking! Football is a fun sport, and I think you play it very well. What position do you like to play?\nYou: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! Football is a great sport, and I like hearing that you enjoy it. Do you play in a team or with friends?"
-                    }
-                  ],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "e7085d83df82ab600126-badeefa1f2c95e5f5e55",
-          "file": "conversation.spec.ts",
-          "line": 26,
-          "column": 1
-        }
-      ]
-    },
-    {
       "title": "topics.spec.ts",
       "file": "topics.spec.ts",
       "column": 0,
@@ -353,12 +148,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 27,
+                  "duration": 77,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T05:23:43.138Z",
+                  "startTime": "2026-12-08T06:00:56.134Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -368,7 +163,7 @@
           ],
           "id": "263213824407c9428e81-a900593a75628e4d4f23",
           "file": "topics.spec.ts",
-          "line": 4,
+          "line": 6,
           "column": 1
         },
         {
@@ -387,12 +182,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 507,
+                  "duration": 725,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T05:23:43.173Z",
+                  "startTime": "2026-12-08T06:00:56.242Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -402,7 +197,7 @@
           ],
           "id": "263213824407c9428e81-9d2f7130fe3e3c85096f",
           "file": "topics.spec.ts",
-          "line": 13,
+          "line": 15,
           "column": 1
         },
         {
@@ -415,7 +210,7 @@
               "annotations": [
                 {
                   "type": "timingsMs",
-                  "description": "{\"coldMs\":8,\"cachedMs\":12}"
+                  "description": "{\"coldMs\":9,\"cachedMs\":7}"
                 }
               ],
               "expectedStatus": "passed",
@@ -426,16 +221,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 122,
+                  "duration": 138,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T05:23:43.692Z",
+                  "startTime": "2026-12-08T06:00:57.080Z",
                   "annotations": [
                     {
                       "type": "timingsMs",
-                      "description": "{\"coldMs\":8,\"cachedMs\":12}"
+                      "description": "{\"coldMs\":9,\"cachedMs\":7}"
                     }
                   ],
                   "attachments": []
@@ -446,7 +241,7 @@
           ],
           "id": "263213824407c9428e81-6d4f93196f5bcbeaae9f",
           "file": "topics.spec.ts",
-          "line": 24,
+          "line": 26,
           "column": 1
         },
         {
@@ -465,12 +260,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1470,
+                  "duration": 534,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T05:23:43.825Z",
+                  "startTime": "2026-12-08T06:00:57.231Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -480,7 +275,85 @@
           ],
           "id": "263213824407c9428e81-bb735583aef5b07926de",
           "file": "topics.spec.ts",
-          "line": 43,
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "answer api: wav -> transcript and features; unknown question -> 404",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "timingsMs",
+                  "description": "{\"asr\":7230}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7262,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:00:57.779Z",
+                  "annotations": [
+                    {
+                      "type": "timingsMs",
+                      "description": "{\"asr\":7230}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "263213824407c9428e81-3cdd9f801f0e4f6440df",
+          "file": "topics.spec.ts",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "session ui: examiner asks every question, learner answers, repeat works, transcripts at end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 59488,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:01:05.057Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "263213824407c9428e81-4e06bea93ae930305f74",
+          "file": "topics.spec.ts",
+          "line": 80,
           "column": 1
         }
       ]
@@ -488,9 +361,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-08T05:22:55.208Z",
-    "duration": 50359.856999999996,
-    "expected": 9,
+    "startTime": "2026-12-08T06:00:53.512Z",
+    "duration": 71281.217,
+    "expected": 6,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

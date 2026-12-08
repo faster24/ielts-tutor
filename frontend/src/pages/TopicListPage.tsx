@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import TopicSessionPage from './TopicSessionPage'
 import { getTopic, listTopics, questionAudioUrl, type Topic, type TopicSummary } from '../api/topics'
 
 export default function TopicListPage() {
   const [topics, setTopics] = useState<TopicSummary[]>([])
   const [open, setOpen] = useState<Topic | null>(null)
   const [error, setError] = useState('')
+  const [testing, setTesting] = useState(false)
   const player = useRef<HTMLAudioElement>(null)
 
   function play(topicId: string, qid: string) {
@@ -27,6 +29,8 @@ export default function TopicListPage() {
     }
   }
 
+  if (open && testing) return <TopicSessionPage topic={open} onExit={() => setTesting(false)} />
+
   return (
     <main className="conversation">
       <h1>Speaking topics</h1>
@@ -42,6 +46,9 @@ export default function TopicListPage() {
             ← All topics
           </button>
           <h2>{open.title}</h2>
+          <button type="button" className="talk" onClick={() => setTesting(true)} data-testid="open-test">
+            Start test
+          </button>
           <ol>
             {open.questions.map((q) => (
               <li key={q.id}>

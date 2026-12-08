@@ -41,6 +41,7 @@ func NewRouter(d Deps) http.Handler {
 	mux.HandleFunc("GET /api/topics", listTopics(d.Topics))
 	mux.HandleFunc("GET /api/topics/{id}", getTopic(d.Topics))
 	mux.HandleFunc("GET /api/topics/{id}/questions/{qid}/audio", questionAudio(d))
+	mux.HandleFunc("POST /api/topics/{id}/answers", answerHandler(d))
 	return mux
 }
 

@@ -21,3 +21,30 @@ export const getTopic = (id: string) => getJSON<Topic>(`/api/topics/${encodeURIC
 
 export const questionAudioUrl = (topicId: string, qid: string) =>
   `/api/topics/${encodeURIComponent(topicId)}/questions/${encodeURIComponent(qid)}/audio`
+
+export interface Features {
+  words: number
+  spanS: number
+  wpm: number
+  longPauses: number
+  meanPauseS: number
+  meanConfidence: number
+  lowConfidence: string[]
+}
+export interface Answer {
+  qid: string
+  transcript: string
+  durationS: number
+  features: Features
+}
+
+/** Upload one spoken answer; returns its transcript and speaking features (no feedback). */
+export async function sendAnswer(topicId: string, qid: string, audio: Blob): Promise<Answer> {
+  const form = new FormData()
+  form.append('qid', qid)
+  form.append('audio', audio, 'answer.webm')
+  const res = await fetch(`/api/topics/${encodeURIComponent(topicId)}/answers`, { method: 'POST', body: form })
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(body.error ?? `Request failed (${res.status})`)
+  return body as Answer
+}

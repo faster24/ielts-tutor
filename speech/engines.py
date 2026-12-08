@@ -4,13 +4,14 @@ Heavy imports happen on first use, so the HTTP layer and its tests run without t
 Each engine serialises inference with a lock (models are not thread-safe).
 """
 import io
+import os
 import threading
 
 from chunking import chunk_text
 
 SAMPLE_RATE = 24000  # Kokoro output rate
 DEFAULT_VOICE = "af_heart"
-ASR_MODEL = "base.en"
+ASR_MODEL = os.environ.get("ASR_MODEL", "small.en")  # base.en is faster but mis-hears accented speech
 ASR_RATE = 16000
 
 

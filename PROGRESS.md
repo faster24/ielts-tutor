@@ -40,8 +40,17 @@ Skeleton only. No features done. See `feature-lists.json`.
 - `question-audio` stays `passes: false` until the user clicks the play buttons by hand. Committed: `feat: cached question audio for topics`.
 - New gotcha: Playwright reuses running servers (`reuseExistingServer: true`). Stop a manual `./init.sh` before E2E. `go run` leaves a child binary (`~/.cache/go-build/.../server`) holding :8080; kill it too.
 
+### 2026-12-08 — Session 3: topic-answer
+- Built `topic-answer`. Speech: `speech/engines.py` reads `ASR_MODEL` (default `small.en`); the server logs `asr_model` at startup.
+- Go: new pure leaf `backend/internal/score` (`FromWords`: words, spanS, wpm, longPauses >1 s, meanPauseS, meanConfidence, lowConfidence <0.5; `Short()`: <15 words or <6 s). Boundary rule added to `scripts/check-boundaries.sh` and `docs/BOUNDARIES.md`.
+- Go: `POST /api/topics/{id}/answers` in `backend/internal/api/topics.go` (multipart `qid` + `audio`, 2 MB cap, up to 42 s server-side for a 40 s recorder; 400/404/413/415/422/502). Upload validation in `talk.go` moved into shared `readAudio` and `transcribe` helpers.
+- Frontend: `useRecorder(onDone, maxMs)` + `cancel()`. New `pages/TopicSessionPage.tsx` (examiner flow: Start test → question audio → auto-record with 40 s timer → Done / Repeat question → upload → next; transcripts listed at the end). "Start test" on the topic detail.
+- Verification: go vet and go test, Python tests + ruff, lint, build, boundaries all green. Playwright 11/11 passed (2.0 min).
+- ASR speed problem: on this machine `small.en` takes 15–18 s for an 18.5 s answer (`base.en` ~8 s; beam size and threads barely matter). Details in `docs/TEST-RESULTS.md`. User decided (2026-12-08): keep waiting between questions and show progress ("Listening back to your answer… N s (usually about M s)", estimate = answer length); keep `small.en`. The follow-up rule keeps both checks (<15 words or <6 s).
+- `topic-answer` stays `passes: false` until the user checks the session UI by hand. `question-audio` also still waits for the user's play-button check.
+- Committed: `feat: topic test session with answer transcription`. Topics spec 6/6 re-run after the progress message was added.
+
 ## Next
-- User tries the demo with a real mic: `./init.sh`, open http://localhost:5173.
-- Speed up turn time: cap reply length in the tutor prompt first; streaming only if needed.
-- Phase 2: `lesson-list`, then `tts-synthesize` (lesson phrase audio + cache).
-- User records 30 eval clips for `eval-dataset`.
+- Topic practice (Phase 2), in order: `follow-up` → `band-score` → `session-history` → `band-eval` (plan: `docs/plans/topic-practice.md`).
+- User checks by hand: `question-audio` play buttons, `topic-answer` session UI.
+- Later: Phase 3 phrase practice (`lesson-list`, `tts-synthesize`, …); user records 30 eval clips for `eval-dataset`.

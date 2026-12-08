@@ -61,6 +61,10 @@ func newDeps() (*fakeSpeech, *fakeChat, http.Handler) {
 }
 
 func talkRequest(t *testing.T, audio []byte, ctype, history string) *http.Request {
+	return multipartRequest(t, "/api/talk", audio, ctype, map[string]string{"history": history})
+}
+
+func multipartRequest(t *testing.T, path string, audio []byte, ctype string, fields map[string]string) *http.Request {
 	t.Helper()
 	var body bytes.Buffer
 	mw := multipart.NewWriter(&body)
@@ -71,11 +75,13 @@ func talkRequest(t *testing.T, audio []byte, ctype, history string) *http.Reques
 		part, _ := mw.CreatePart(h)
 		part.Write(audio)
 	}
-	if history != "" {
-		mw.WriteField("history", history)
+	for k, v := range fields {
+		if v != "" {
+			mw.WriteField(k, v)
+		}
 	}
 	mw.Close()
-	req := httptest.NewRequest(http.MethodPost, "/api/talk", &body)
+	req := httptest.NewRequest(http.MethodPost, path, &body)
 	req.Header.Set("Content-Type", mw.FormDataContentType())
 	return req
 }
@@ -219,5 +225,84 @@ func TestQuestionAudioCaches(t *testing.T) {
 	}
 	if files, _ := filepath.Glob(filepath.Join(dir, "*")); len(files) != 1 {
 		t.Fatalf("want 1 cache file, no temp leftovers: %v", files)
+	}
+}
+
+func answerRequest(t *testing.T, topicID, qid string, audio []byte) *http.Request {
+	return multipartRequest(t, "/api/topics/"+topicID+"/answers", audio, "audio/webm", map[string]string{"qid": qid})
+}
+
+func TestAnswerHappyPath(t *testing.T) {
+	s, _, h := newDeps()
+	s.tr = speech.Transcript{Text: "I come from Yangon", DurationS: 3, Words: []speech.Word{
+		{Word: "I", Start: 0.5, End: 0.6, Confidence: 0.9}, {Word: "come", Start: 0.7, End: 0.9, Confidence: 0.9},
+		{Word: "from", Start: 1.0, End: 1.2, Confidence: 0.9}, {Word: "Yangon", Start: 2.5, End: 3.0, Confidence: 0.4},
+	}}
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, answerRequest(t, "hometown", "q1", []byte("webm")))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("got %d %s", rec.Code, rec.Body.String())
+	}
+	var res answerResponse
+	if err := json.Unmarshal(rec.Body.Bytes(), &res); err != nil {
+		t.Fatal(err)
+	}
+	if res.QID != "q1" || res.Transcript != "I come from Yangon" || res.Features.Words != 4 ||
+		res.Features.LongPauses != 1 || len(res.Features.LowConfidence) != 1 {
+		t.Fatalf("got %+v", res)
+	}
+	if string(s.gotAudio) != "webm" || s.gotType != "audio/webm" {
+		t.Fatalf("speech got %q %q", s.gotAudio, s.gotType)
+	}
+}
+
+func TestAnswerRejections(t *testing.T) {
+	cases := []struct {
+		name   string
+		req    func(t *testing.T) *http.Request
+		setup  func(*fakeSpeech)
+		status int
+	}{
+		{"unknown topic", func(t *testing.T) *http.Request { return answerRequest(t, "nope", "q1", []byte("x")) }, nil, 404},
+		{"unknown question", func(t *testing.T) *http.Request { return answerRequest(t, "hometown", "q9", []byte("x")) }, nil, 404},
+		{"missing qid", func(t *testing.T) *http.Request { return answerRequest(t, "hometown", "", []byte("x")) }, nil, 404},
+		{"missing audio", func(t *testing.T) *http.Request { return answerRequest(t, "hometown", "q1", nil) }, nil, 400},
+		{"too big", func(t *testing.T) *http.Request {
+			return answerRequest(t, "hometown", "q1", bytes.Repeat([]byte("x"), MaxUploadBytes+1))
+		}, nil, 413},
+		{"wrong type", func(t *testing.T) *http.Request {
+			return multipartRequest(t, "/api/topics/hometown/answers", []byte("x"), "text/plain", map[string]string{"qid": "q1"})
+		}, nil, 415},
+		{"too long", func(t *testing.T) *http.Request { return answerRequest(t, "hometown", "q1", []byte("x")) },
+			func(s *fakeSpeech) { s.tr.DurationS = 42.5 }, 422},
+		{"no speech", func(t *testing.T) *http.Request { return answerRequest(t, "hometown", "q1", []byte("x")) },
+			func(s *fakeSpeech) { s.tr.Text = "" }, 422},
+		{"undecodable", func(t *testing.T) *http.Request { return answerRequest(t, "hometown", "q1", []byte("x")) },
+			func(s *fakeSpeech) { s.trErr = &speech.StatusError{Code: 400} }, 422},
+		{"asr down", func(t *testing.T) *http.Request { return answerRequest(t, "hometown", "q1", []byte("x")) },
+			func(s *fakeSpeech) { s.trErr = errors.New("down") }, 502},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			s, _, h := newDeps()
+			if tc.setup != nil {
+				tc.setup(s)
+			}
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, tc.req(t))
+			if rec.Code != tc.status || !strings.Contains(rec.Body.String(), `"error"`) {
+				t.Fatalf("got %d %s, want %d", rec.Code, rec.Body.String(), tc.status)
+			}
+		})
+	}
+}
+
+func TestAnswerAllowsFortySeconds(t *testing.T) {
+	s, _, h := newDeps()
+	s.tr.DurationS = 40
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, answerRequest(t, "hometown", "q1", []byte("x")))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("got %d %s", rec.Code, rec.Body.String())
 	}
 }

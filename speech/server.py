@@ -11,7 +11,7 @@ import os
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from engines import DEFAULT_VOICE, Kokoro, Whisper
+from engines import ASR_MODEL, DEFAULT_VOICE, Kokoro, Whisper
 from log import get_logger, info
 
 log = get_logger()
@@ -97,5 +97,5 @@ def warmup():
 
 if __name__ == "__main__":
     threading.Thread(target=warmup, daemon=True).start()
-    info(log, "speech listening", addr=f"{HOST}:{PORT}")
+    info(log, "speech listening", addr=f"{HOST}:{PORT}", asr_model=ASR_MODEL)
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()

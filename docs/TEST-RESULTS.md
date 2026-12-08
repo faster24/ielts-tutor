@@ -2,6 +2,22 @@
 
 Latest verification of the MVP (voice conversation). Raw Playwright report: `frontend/e2e/results/latest.json`.
 
+## 2026-12-08 — `topic-answer` (Session 3)
+| Check | Result |
+|-------|--------|
+| `go vet`, `go test ./...` | pass (new: `score` FromWords/Short, answer happy path + 10 rejections, 40 s allowed) |
+| Python unittest, ruff | pass / clean |
+| `npm run lint`, `npm run build` | clean / pass |
+| boundaries | ok (new `score` pure leaf) |
+| `npx playwright test` | **11/11 passed** (2.0 min); session UI test answers all 5 questions with one Repeat question (1.1 min) |
+
+ASR speed on this machine (8 CPU, int8; 18.5 s WAV of the repeated fixture, measured directly in Python):
+| Model | beam 5 | beam 1 |
+|-------|--------|--------|
+| small.en | 17.4 s | 14.7 s |
+| base.en | 8.3 s | 7.7 s |
+`cpu_threads=8` made no difference. The 4.5 s fixture through the API took 2.7 s (small.en). A 30 s answer therefore keeps the answer screen waiting for about 25–30 s. The user chose to keep this wait, now shown as "Listening back to your answer… N s (usually about M s)", and to keep small.en. After that change, `topics.spec.ts` re-ran 6/6.
+
 ## 2026-12-08 — `question-audio` (Session 3)
 | Check | Result |
 |-------|--------|

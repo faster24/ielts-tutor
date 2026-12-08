@@ -165,11 +165,11 @@
   {
     "id": "topic-answer",
     "category": "topics",
-    "description": "POST /api/topics/{id}/answers: multipart audio+qid (<=40 s, ~5 MB) -> ASR (ASR_MODEL=small.en) -> transcript, words, internal/score features (wpm, pauses>1s, word count, mean confidence, low-confidence words); useRecorder(maxMs) with 40 s timer + Done",
+    "description": "POST /api/topics/{id}/answers: multipart audio+qid (<= 40 s, 2 MB cap shared with /api/talk and the speech service) -> ASR (ASR_MODEL, default small.en) -> transcript + internal/score features (words, spanS, wpm, longPauses>1s, meanPauseS, meanConfidence, lowConfidence<0.5); TopicSessionPage examiner flow with useRecorder(maxMs=40 s), timer, Done, Repeat question",
     "steps": [
-      "[api] unit: Features from word timings; 400/404/413/415/422/502",
-      "[api] e2e: wav fixture -> transcript + features",
-      "[ui] session page: question plays, Repeat question replays, recording auto-starts, timer, Done stops early"
+      "[api] unit: score.FromWords + Short boundaries; answer happy path; 400/404/413/415/422/502",
+      "[api] e2e: wav fixture -> transcript + features; unknown question -> 404",
+      "[ui] session page: question plays, recording auto-starts, timer, Done stops early, Repeat question replays and discards the partial answer, transcripts listed at the end (e2e + user check)"
     ],
     "blocked_by": [
       "question-audio"

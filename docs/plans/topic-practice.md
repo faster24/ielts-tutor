@@ -13,6 +13,7 @@ Source of topics: `resources/lessons/Speaking part 1.pdf` (IELTS Part 1: 29 topi
 | Feedback timing | None during the session. One report at the end |
 | Scoring | Hybrid. Go `internal/score` computes features; Claude **sonnet** (`CLAUDE_SCORE_MODEL`) returns the 4 criterion bands with reasons. Go rounds the overall band |
 | Answer cap | 40 s with a timer and a "Done" button. Conversation mode keeps 15 s |
+| Wait after answer | ASR on CPU takes about as long as the answer (small.en). The user chose (2026-12-08) to keep waiting and show progress with an estimate, not to upload in the background |
 | ASR | `small.en` everywhere through the `ASR_MODEL` env setting (default changes from base.en) |
 | State | The browser holds the per-answer results and posts them all once at the end. No server session |
 | Persist | SQLite `data/speak.db` (modernc.org/sqlite) stores the report, transcripts and features. No audio |
