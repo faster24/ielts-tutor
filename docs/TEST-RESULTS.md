@@ -2,6 +2,16 @@
 
 Latest verification of the MVP (voice conversation). Raw Playwright report: `frontend/e2e/results/latest.json`.
 
+## 2026-12-08 — `session-history` (Session 3)
+| Check | Result |
+|-------|--------|
+| `go vet`, `go test ./...` | pass (new: `store` survives reopen; sessions API save/list/get/404; report still returned when saving fails) |
+| `npm run lint`, `npm run build` | clean / pass |
+| boundaries | ok (new `store` leaf; only `store` may import `database/sql` / `modernc.org/sqlite`) |
+| `npx playwright test` | **12/12 passed** (3.9 min) |
+
+E2E now writes to `data/e2e.db` (2 sessions this run: session UI with the off-topic fake-mic answers → 3.5; authored B1 answers → 5.0). `data/speak.db` was not touched.
+
 ## 2026-12-08 — `band-score` (Session 3)
 | Check | Result |
 |-------|--------|

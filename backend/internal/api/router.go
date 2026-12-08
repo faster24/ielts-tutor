@@ -9,6 +9,7 @@ import (
 
 	"speak/backend/internal/chat"
 	"speak/backend/internal/speech"
+	"speak/backend/internal/store"
 	"speak/backend/internal/topic"
 )
 
@@ -25,11 +26,19 @@ type Chat interface {
 	Score(ctx context.Context, answers []chat.ScoreAnswer) (chat.Assessment, error)
 }
 
+// Store keeps finished topic tests.
+type Store interface {
+	SaveSession(ctx context.Context, topicID string, overall float64, report []byte) (int64, error)
+	Sessions(ctx context.Context, limit int) ([]store.Session, error)
+	Session(ctx context.Context, id int64) (store.Session, bool, error)
+}
+
 type Deps struct {
 	Speech   Speech
 	Chat     Chat
 	Topics   []topic.Topic
 	CacheDir string // TTS audio cache (data/cache)
+	Store    Store
 	Log      *slog.Logger
 }
 
@@ -45,6 +54,8 @@ func NewRouter(d Deps) http.Handler {
 	mux.HandleFunc("GET /api/topics/{id}/questions/{qid}/audio", questionAudio(d))
 	mux.HandleFunc("POST /api/topics/{id}/answers", answerHandler(d))
 	mux.HandleFunc("POST /api/topics/{id}/score", scoreHandler(d))
+	mux.HandleFunc("GET /api/sessions", listSessions(d))
+	mux.HandleFunc("GET /api/sessions/{id}", getSession(d))
 	return mux
 }
 

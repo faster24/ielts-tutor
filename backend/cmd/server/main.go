@@ -11,6 +11,7 @@ import (
 	"speak/backend/internal/config"
 	"speak/backend/internal/logging"
 	"speak/backend/internal/speech"
+	"speak/backend/internal/store"
 	"speak/backend/internal/topic"
 )
 
@@ -24,6 +25,12 @@ func main() {
 		log.Error("load topics", "err", err)
 		os.Exit(1)
 	}
+	db, err := store.Open(cfg.DBPath)
+	if err != nil {
+		log.Error("open database", "err", err, "path", cfg.DBPath)
+		os.Exit(1)
+	}
+	defer db.Close()
 	claude := chat.New(cfg.ClaudeBin, cfg.ClaudeModel)
 	claude.ScoreModel = cfg.ScoreModel
 	router := api.NewRouter(api.Deps{
@@ -31,6 +38,7 @@ func main() {
 		Chat:     chat.New(cfg.ClaudeBin, cfg.ClaudeModel),
 		Topics:   topics,
 		CacheDir: cfg.CacheDir,
+		Store:    db,
 		Log:      log,
 	})
 	addr := ":" + cfg.Port

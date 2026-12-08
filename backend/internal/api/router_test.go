@@ -13,11 +13,13 @@ import (
 	"net/http/httptest"
 	"net/textproto"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
 	"speak/backend/internal/chat"
 	"speak/backend/internal/speech"
+	"speak/backend/internal/store"
 	"speak/backend/internal/topic"
 )
 
@@ -435,5 +437,64 @@ func TestScoreRejections(t *testing.T) {
 	h.ServeHTTP(rec, scoreRequestBody(`[{"qid":"q1","transcript":"x"}]`))
 	if rec.Code != http.StatusBadGateway {
 		t.Fatalf("scorer failure: %d", rec.Code)
+	}
+}
+
+type failingStore struct{ Store }
+
+func (failingStore) SaveSession(context.Context, string, float64, []byte) (int64, error) {
+	return 0, errors.New("disk full")
+}
+
+func TestSessionsSavedAndListed(t *testing.T) {
+	db, err := store.Open(filepath.Join(t.TempDir(), "speak.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	h := NewRouter(Deps{Speech: &fakeSpeech{}, Chat: &fakeChat{}, Topics: testTopics, Store: db,
+		Log: slog.New(slog.NewTextHandler(io.Discard, nil))})
+	do := func(req *http.Request) *httptest.ResponseRecorder {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		return rec
+	}
+	if rec := do(httptest.NewRequest(http.MethodGet, "/api/sessions", nil)); rec.Body.String() != "[]\n" {
+		t.Fatalf("empty list: %q", rec.Body.String())
+	}
+	rec := do(scoreRequestBody(`[{"qid":"q1","transcript":"I am from Yangon"}]`))
+	var rep Report
+	_ = json.Unmarshal(rec.Body.Bytes(), &rep)
+	if rec.Code != http.StatusOK || rep.SessionID == 0 {
+		t.Fatalf("score: %d %s", rec.Code, rec.Body.String())
+	}
+	rec = do(httptest.NewRequest(http.MethodGet, "/api/sessions", nil))
+	var list []sessionSummary
+	_ = json.Unmarshal(rec.Body.Bytes(), &list)
+	if len(list) != 1 || list[0].TopicTitle != "Hometown" || list[0].Overall != 6.5 || list[0].ID != rep.SessionID {
+		t.Fatalf("list: %s", rec.Body.String())
+	}
+	rec = do(httptest.NewRequest(http.MethodGet, "/api/sessions/"+strconv.FormatInt(rep.SessionID, 10), nil))
+	var saved Report
+	_ = json.Unmarshal(rec.Body.Bytes(), &saved)
+	if rec.Code != http.StatusOK || saved.Overall != 6.5 || len(saved.Answers) != 1 || saved.Answers[0].Transcript != "I am from Yangon" {
+		t.Fatalf("get: %d %s", rec.Code, rec.Body.String())
+	}
+	for _, p := range []string{"/api/sessions/999", "/api/sessions/abc"} {
+		if rec := do(httptest.NewRequest(http.MethodGet, p, nil)); rec.Code != http.StatusNotFound {
+			t.Fatalf("%s: %d", p, rec.Code)
+		}
+	}
+}
+
+func TestScoreStillReturnsReportWhenSaveFails(t *testing.T) {
+	h := NewRouter(Deps{Speech: &fakeSpeech{}, Chat: &fakeChat{}, Topics: testTopics, Store: failingStore{},
+		Log: slog.New(slog.NewTextHandler(io.Discard, nil))})
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, scoreRequestBody(`[{"qid":"q1","transcript":"x"}]`))
+	var rep Report
+	_ = json.Unmarshal(rec.Body.Bytes(), &rep)
+	if rec.Code != http.StatusOK || rep.Overall != 6.5 || rep.SessionID != 0 {
+		t.Fatalf("got %d %s", rec.Code, rec.Body.String())
 	}
 }

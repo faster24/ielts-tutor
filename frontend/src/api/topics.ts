@@ -89,3 +89,14 @@ export async function scoreSession(
   if (!res.ok) throw new Error(body.error ?? `Request failed (${res.status})`)
   return body as Report
 }
+
+export interface SessionSummary {
+  id: number
+  topicId: string
+  topicTitle: string
+  overall: number
+  createdAt: string
+}
+
+export const listSessions = () => getJSON<SessionSummary[]>('/api/sessions')
+export const getSession = (id: number) => getJSON<Report>(`/api/sessions/${id}`)

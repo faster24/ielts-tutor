@@ -96,7 +96,8 @@ Every HTTP request logs `method`, `path`, `status` (+ `duration_ms` in Go). Leve
 | GET | `/api/topics/{id}/questions/{qid}/audio` | `audio/wav`, disk cache `CACHE_DIR` keyed sha256(version\|voice\|text); 404; 502 | done |
 | POST | `/api/topics/{id}/answers` | multipart `qid`, `audio` (webm/ogg/wav ≤ 2 MB, ≤ 40 s) + optional `followUp=1` → `{qid, transcript, durationS, features, followUp?{text, audio, audioType}, timingsMs}`; 400/404/413/415/422/502. Short answer to a main question → one haiku follow-up (best effort) | done |
 | POST | `/api/topics/{id}/score` | JSON `{answers:[{qid, isFollowUp, question, transcript, features}]}` → `{topicId, topicTitle, overall, criteria:[{key,name,band,reason}], answers:[…, notes, better], disclaimer}`; 400/404/502. Scorer: `CLAUDE_SCORE_MODEL` (sonnet) | done |
-| GET | `/api/sessions` | saved session reports | planned |
+| GET | `/api/sessions` | `[{id, topicId, topicTitle, overall, createdAt}]` newest first (max 200) | done |
+| GET | `/api/sessions/{id}` | saved report (as returned by score); 404 | done |
 | GET | `/api/lessons` | `[{id, title, level, phraseCount}]` | planned |
 | GET | `/api/lessons/{id}` | lesson with phrases | planned |
 | GET | `/api/lessons/{id}/phrases/{phraseId}/audio` | `audio/wav` (cached) | planned |

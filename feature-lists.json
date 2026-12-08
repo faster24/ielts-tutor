@@ -207,11 +207,11 @@
   {
     "id": "session-history",
     "category": "topics",
-    "description": "Store sessions(id, topic_id, created_at, report_json) in data/speak.db (modernc.org/sqlite, DB_PATH), no audio; GET /api/sessions; Topics page shows last band per topic",
+    "description": "backend/internal/store (only package with database/sql / modernc.org/sqlite): sessions(id, topic_id, overall, created_at, report_json) in DB_PATH (default ../data/speak.db; E2E uses ../data/e2e.db), no audio. Score saves the report (best effort: failure logged, report still returned with sessionId 0). GET /api/sessions (newest first, with topicTitle), GET /api/sessions/{id} (saved report). Topic list shows 'Last band N' per topic and a 'Past tests' list that reopens reports",
     "steps": [
-      "[api] session persisted and survives API restart",
-      "[api] GET /api/sessions lists sessions newest first",
-      "[ui] topic list shows last band after a session"
+      "[api] unit: store save/list/get survive reopen (restart), invalid JSON rejected, limit; API: score saves + list + get + 404; save failure still returns the report",
+      "[api] e2e: scored session is listed first and served back unchanged; unknown id -> 404",
+      "[ui] after a test the topic list shows its last band (also after reload) and Past tests reopens the report (e2e + user check)"
     ],
     "blocked_by": [
       "band-score"

@@ -3,7 +3,7 @@
 > Overwrite this file at the end of every session. It is a snapshot for the next agent, not a log
 > (history goes in `PROGRESS.md`). Keep it short.
 
-**Last updated:** 2026-12-08 — Session 3, band-score built (waits for user check)
+**Last updated:** 2026-12-08 — Session 3, session-history built (waits for user check)
 
 ## State right now
 - MVP voice conversation still works (session 2): `/api/talk`, `ConversationPage`, `speech/` service.
@@ -27,33 +27,40 @@
   - Go: `POST /api/topics/{id}/answers` returns `followUp {text, audio (base64 WAV), audioType}` for a short answer to a main question. Best effort: a Claude or TTS failure is logged as a warning and the answer still returns 200 without a follow-up. Answers sent with form `followUp=1` never get another one.
   - Frontend: `TopicSessionPage` speaks the follow-up, shows a "· follow-up" label, records the answer with followUp=1, then moves on. Repeat question replays the follow-up. The end list shows each answer with its question (main or follow-up).
   - Example follow-up: "Where did you grow up in your hometown?"
-- `band-score`: built, passes:false. Waits for the user's report UI check. Committed: `feat: band score report for topic tests`.
+- `band-score`: built, passes:false. Waits for the user's report UI check. Committed: `feat: band score report for topic tests` (`dca8251`).
   - Go: `internal/score/band.go` `Overall(fc, lr, gra, p)` (IELTS rounding) and `ValidBand`. `internal/chat/score.go` `Score(ctx, answers)` with ScoreModel (`CLAUDE_SCORE_MODEL`, default sonnet); strict JSON via `ParseAssessment`, one retry on a bad reply.
   - Go: `POST /api/topics/{id}/score` in `backend/internal/api/score.go`. Returns Report {topicId, topicTitle, overall, criteria, answers, disclaimer}. 400/404/502.
   - Frontend: `scoreSession` in `api/topics.ts`; `pages/ReportPage.tsx`; `TopicSessionPage` shows a scoring step, then the report ("Score again" on failure).
   - Example: 3 authored B1 answers → FC 5, LR 5, GRA 5, P 6, overall 5.5, in 7–9 s with sonnet.
-- Verification (band-score): go vet and go test pass. Lint and build clean. Boundaries ok. Playwright 12/12 passed (3.9 min).
+- `session-history`: built, passes:false. Waits for the user's check of the list and reopen flow. Committed: `feat: save topic tests and show past bands`.
+  - New dependency `modernc.org/sqlite`, the only Go dependency planned in CLAUDE.md.
+  - Go: new leaf `backend/internal/store`. `Open(path)` (WAL, busy_timeout, one connection), table `sessions(id, topic_id, overall, created_at, report_json)`. No audio stored.
+  - Go: config `DB_PATH` (default `../data/speak.db`). The score handler saves the report best effort (failure logged, report still returned with sessionId 0).
+  - Go: `GET /api/sessions` (max 200, newest first, with topicTitle) and `GET /api/sessions/{id}` (saved report; 404) in `backend/internal/api/sessions.go`.
+  - Frontend: `TopicListPage` shows "Last band N" per topic and a "Past tests" list (latest 10) that reopens a saved report in `ReportPage`.
+  - E2E: Playwright uses `DB_PATH=../data/e2e.db`.
+- Verification (session-history): go vet and go test pass. Lint and build clean. Boundaries ok. Playwright 12/12 passed (3.9 min). E2E sessions: off-topic fake-mic test → band 3.5; authored B1 answers → 5.0.
 - ASR speed problem: on this machine `small.en` takes 15–18 s for an 18.5 s answer. `base.en` takes ~8 s. Beam size and threads barely matter. Details in `docs/TEST-RESULTS.md`.
 
 ## In progress
 - Nothing half-done in code.
-- `band-score`, `follow-up`, `topic-answer` and `question-audio` each stay `passes: false` until the user checks them by hand.
+- `session-history`, `band-score`, `follow-up`, `topic-answer` and `question-audio` each stay `passes: false` until the user checks them by hand.
 
 ## Blockers / environment
 - ASR on CPU ≈ answer length with `small.en` (accepted by the user; shown as progress in the UI).
 - `resources/lessons/Speaking part 1.pdf` is third-party. It is deliberately NOT committed and is left untracked.
-- Not done yet (each comes with its feature): `DB_PATH` config (`session-history`).
 - Not verified: real microphone and human speech (fake mic fixture only). Conda env path (Python 3.9 spec) untested.
 
 ## Next session: start here
-1. User checks by hand: `./init.sh`, open http://localhost:5173. Topics page play buttons (`question-audio`), "Start test" session flow (`topic-answer`), short-answer follow-up (`follow-up`), and the report after a session (`band-score`). Set `passes: true` only after the user confirms.
+1. User checks by hand: `./init.sh`, open http://localhost:5173. Topics page play buttons (`question-audio`), "Start test" session flow (`topic-answer`), short-answer follow-up (`follow-up`), the report after a session (`band-score`), and "Last band" plus "Past tests" (`session-history`). Set `passes: true` only after the user confirms.
 2. Record progress and commit after each feature.
-3. Build `session-history`: SQLite via modernc.org/sqlite, `DB_PATH`, `internal/store` leaf, save the report after scoring, `GET /api/sessions`, last band on the topic list. Then `band-eval` (per `feature-lists.json` and `docs/plans/topic-practice.md`).
+3. Build `band-eval` next (per `feature-lists.json` and `docs/plans/topic-practice.md`): `eval/topic-fixtures` at about bands 4/5.5/7/8.5 × 2 topics; `scripts/eval.sh band` checks ordering and 3x consistency (≤ 0.5 spread); report in `eval/reports/<date>.json`.
 
 ## Gotchas
 - First `./init.sh` run downloads torch and models (several minutes; HF cache).
 - `pkill -f` with a pattern that appears in your own command kills your shell. Anchor patterns, e.g. `'^\.venv/bin/python server\.py$'`.
 - Playwright `webServer` starts `./init.sh`, and `reuseExistingServer: true` means it reuses servers already running. Stop any manually started `./init.sh` first (ports 8001, 8080, 5173), or E2E tests the old Go build.
+- A manually started `./init.sh` that Playwright reuses still uses `data/speak.db`, not `data/e2e.db`. Stop it before E2E.
 - `go run` leaves a child binary at `~/.cache/go-build/.../server` that keeps holding :8080. Kill that too.
 - faster-whisper's own `decode_audio` is broken with PyAV >= 15. Keep `engines.decode_audio`.
 - ruff must use `--target-version py39` to stay compatible with the conda spec.

@@ -36,7 +36,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'cd .. && ./init.sh',
+    // Own database so test runs never add sessions to the learner's data/speak.db (path is relative to backend/).
+    command: 'cd .. && DB_PATH=../data/e2e.db ./init.sh',
     url: 'http://localhost:5173/api/health',
     reuseExistingServer: true,
     timeout: 600_000,

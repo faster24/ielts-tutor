@@ -118,6 +118,18 @@ test('session ui: examiner asks every question + follow-up on short answers, rep
   await expect(page.getByTestId('report-answer')).toHaveCount(questions * 2)
   await expect(page.getByTestId('report-answer').first()).toContainText(/how are you/i)
   await expect(page.getByTestId('report')).toContainText('not an official IELTS score')
+  const overall = await page.getByTestId('overall-band').textContent()
+
+  // session-history: the test is saved; the topic list shows its band, also after a reload, and reopens the report.
+  await page.getByRole('button', { name: '← Leave test' }).click()
+  await page.getByRole('button', { name: '← All topics' }).click()
+  await expect(page.getByTestId('last-band-weather')).toHaveText(`Last band ${overall} · `)
+  await page.reload()
+  await page.getByRole('button', { name: 'Topics' }).click()
+  await expect(page.getByTestId('last-band-weather')).toContainText(`Last band ${overall}`)
+  await page.getByTestId('past-test').first().click()
+  await expect(page.getByTestId('overall-band')).toHaveText(overall!)
+  await expect(page.getByTestId('report-answer')).toHaveCount(questions * 2)
 })
 
 // band-score: [api] authored answers -> 4 criterion bands, IELTS-rounded overall, one note + better answer per answer.
@@ -144,5 +156,11 @@ test('score api: answers -> bands, overall, notes; bad input -> 400', async ({ r
   expect(rep.answers[0].question).toBe('Where is your hometown?')
   for (const a of rep.answers) expect(a.better.length).toBeGreaterThan(20)
   test.info().annotations.push({ type: 'report', description: JSON.stringify({ overall: rep.overall, bands }) })
+  // session-history: saved, listed newest first, and served back unchanged
+  expect(rep.sessionId).toBeGreaterThan(0)
+  const list = await (await request.get('/api/sessions')).json()
+  expect(list[0]).toMatchObject({ id: rep.sessionId, topicId: 'hometown', topicTitle: 'Hometown', overall: rep.overall })
+  expect(await (await request.get(`/api/sessions/${rep.sessionId}`)).json()).toEqual({ ...rep, sessionId: undefined }) // saved before the id existed
+  expect((await request.get('/api/sessions/999999999')).status()).toBe(404)
   expect((await request.post('/api/topics/hometown/score', { data: { answers: [] } })).status()).toBe(400)
 })

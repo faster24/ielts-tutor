@@ -57,6 +57,7 @@ type Report struct {
 	Criteria   []criterionOut `json:"criteria"`
 	Answers    []reportAnswer `json:"answers"`
 	Disclaimer string         `json:"disclaimer"`
+	SessionID  int64          `json:"sessionId,omitempty"` // 0 if the report could not be saved
 }
 
 // scoreHandler: all answers of one test -> Claude band assessment -> Report with the IELTS-rounded overall band.
@@ -98,6 +99,7 @@ func scoreHandler(d Deps) http.HandlerFunc {
 		}
 		d.Log.Info("topic scored", "topic", t.ID, "answers", len(in), "overall", rep.Overall,
 			"score_ms", time.Since(start).Milliseconds())
+		rep.SessionID = saveReport(r.Context(), d, rep)
 		writeJSON(w, http.StatusOK, rep)
 	}
 }
@@ -143,4 +145,20 @@ func findTopic(topics []topic.Topic, id string) (topic.Topic, bool) {
 		}
 	}
 	return topic.Topic{}, false
+}
+
+// saveReport stores the report; a storage failure is logged and the learner still gets the report (id 0).
+func saveReport(ctx context.Context, d Deps, rep Report) int64 {
+	if d.Store == nil {
+		return 0
+	}
+	body, err := json.Marshal(rep)
+	if err == nil {
+		var id int64
+		if id, err = d.Store.SaveSession(ctx, rep.TopicID, rep.Overall, body); err == nil {
+			return id
+		}
+	}
+	d.Log.Error("save session failed", "err", err)
+	return 0
 }

@@ -43,3 +43,4 @@ h1 { margin: 0 0 0.25rem; }
 .criterion-head { display: flex; justify-content: space-between; font-weight: 600; }
 .band { color: #2a5bd7; }
 .better { background: #eef3ff; border-radius: 8px; padding: 0.5rem 0.75rem; }
+.last-band { color: #2a5bd7; font-weight: 600; }

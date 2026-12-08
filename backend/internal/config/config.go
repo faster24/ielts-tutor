@@ -12,6 +12,7 @@ type Config struct {
 	ScoreModel   string // model alias for band scoring
 	LogLevel     string // debug|info|warn|error
 	CacheDir     string // TTS audio cache
+	DBPath       string // SQLite file for saved topic tests
 }
 
 func Load() Config {
@@ -24,6 +25,7 @@ func Load() Config {
 		ScoreModel:   env("CLAUDE_SCORE_MODEL", "sonnet"),
 		LogLevel:     env("LOG_LEVEL", "info"),
 		CacheDir:     env("CACHE_DIR", "../data/cache"),
+		DBPath:       env("DB_PATH", "../data/speak.db"),
 	}
 }
 

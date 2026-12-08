@@ -9,12 +9,13 @@ violation() { echo "BOUNDARY VIOLATION: $*" >&2; fail=1; }
 # --- Go: internal package import rules -------------------------------------------------
 # allowed internal imports per package (space separated, short names under internal/)
 declare -A allowed=(
-  [api]="speech chat lesson topic score config logging"
+  [api]="speech chat lesson topic score store config logging"
   [speech]=""
   [chat]=""
   [lesson]=""
   [topic]=""
   [score]=""
+  [store]=""
   [config]=""
   [logging]=""
 )
@@ -32,6 +33,11 @@ while read -r pkg imports; do
     [[ " ${allowed[$name]} " == *" $dep "* ]] || violation "internal/$name imports internal/$dep"
   done
 done < <(cd backend && go list -f '{{.ImportPath}} {{join .Imports " "}}' ./...)
+
+# only internal/store may talk SQL
+if sql=$(grep -rlE '"(database/sql|modernc\.org/sqlite)"' backend --include='*.go' | grep -v '^backend/internal/store/'); then
+  violation "only backend/internal/store may import database/sql or modernc.org/sqlite:"$'\n'"$sql"
+fi
 
 # --- Frontend: only talks to same-origin /api ------------------------------------------
 if hits=$(grep -rnE 'localhost|127\.0\.0\.1|:8001|:8080' frontend/src 2>/dev/null); then

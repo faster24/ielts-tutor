@@ -69,6 +69,19 @@ Skeleton only. No features done. See `feature-lists.json`.
 - `band-score` stays `passes: false` until the user checks the report UI by hand (like `question-audio`, `topic-answer`, `follow-up`).
 - Committed: `feat: band score report for topic tests`.
 
+### 2026-12-08 — Session 3: session-history
+- Built `session-history`. New dependency `modernc.org/sqlite` (the only Go dependency planned in CLAUDE.md).
+- `backend/internal/store` (new leaf): `Open(path)` creates the folder, uses WAL and busy_timeout, one connection. Table `sessions(id, topic_id, overall, created_at, report_json)`. `SaveSession` rejects invalid JSON; `Sessions(limit)` is newest first without reports; `Session(id)` returns the full report. No audio is stored.
+- Config `DB_PATH` (default `../data/speak.db`); main opens it and fails fast. The score handler saves the report best effort: a failure is logged and the report is still returned with sessionId 0.
+- `backend/internal/api/sessions.go`: `GET /api/sessions` (`{id, topicId, topicTitle, overall, createdAt}`, max 200) and `GET /api/sessions/{id}` (saved report; 404).
+- Boundaries: store rule added; api may import store; a new check in `scripts/check-boundaries.sh` means only `internal/store` may import `database/sql` or `modernc.org/sqlite` (`docs/BOUNDARIES.md` updated).
+- Frontend: `TopicListPage` shows "Last band N" per topic and a "Past tests" list (latest 10) that reopens a saved report in `ReportPage`. It refreshes after leaving a test.
+- Playwright `webServer` now runs `DB_PATH=../data/e2e.db ./init.sh`, so test runs never write to the learner's `data/speak.db`.
+- New gotcha: a manually started `./init.sh` that Playwright reuses still uses `data/speak.db`.
+- Verification: go vet and go test pass; lint and build clean; boundaries ok; Playwright 12/12 passed (3.9 min). E2E sessions: off-topic fake-mic test → band 3.5; authored B1 answers → 5.0.
+- `session-history` stays `passes: false` until the user checks it by hand (like `question-audio`, `topic-answer`, `follow-up`, `band-score`).
+- Committed: `feat: save topic tests and show past bands`.
+
 ## Next
 - Topic practice (Phase 2), in order: `follow-up` → `band-score` → `session-history` → `band-eval` (plan: `docs/plans/topic-practice.md`).
 - User checks by hand: `question-audio` play buttons, `topic-answer` session UI.
