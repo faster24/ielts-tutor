@@ -19,15 +19,16 @@ frontend ──/api/*──▶ backend ──HTTP──▶ speech (Kokoro TTS + 
 ## Go package rules (`backend/internal/`)
 | Package | May import (internal) | Role |
 |---------|-----------------------|------|
-| `api` | `speech`, `chat`, `lesson`, `config`, `logging` | HTTP handlers, routing, upload validation |
+| `api` | `speech`, `chat`, `lesson`, `topic`, `config`, `logging` | HTTP handlers, routing, upload validation |
 | `speech` | — | HTTP client to speech service (TTS + ASR) |
 | `chat` | — | tutor reply via Claude Code CLI; only package allowed to `os/exec` |
 | `lesson` | — | load lesson JSON |
+| `topic` | — | load and validate speaking-test topic JSON |
 | `config` | — | env config |
 | `logging` | — | slog JSON logger + middleware |
 | `cmd/server` | anything | wiring only |
 
-Leaf packages (`speech`, `chat`, `lesson`, `config`, `logging`) get dependencies passed in, never import siblings.
+Leaf packages (`speech`, `chat`, `lesson`, `topic`, `config`, `logging`) get dependencies passed in, never import siblings.
 A new `internal/` package fails the check until it has a rule here and in the script.
 
 ## Speech service (Python) allowlist

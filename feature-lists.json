@@ -136,5 +136,98 @@
       "[eval] exits non-zero when a gate fails or a metric regresses vs previous report"
     ],
     "passes": false
+  },
+  {
+    "id": "topic-list",
+    "category": "topics",
+    "description": "Load topics {id,title,questions:[{id,text}]} from resources/topics (10 authored IELTS Part 1 topics), validate at startup (fail fast), serve GET /api/topics and /api/topics/{id}; Topics page in nav",
+    "steps": [
+      "[api] unit: duplicate ids, empty text, no questions, bad json -> load error; real topics load",
+      "[api] GET /api/topics lists 10 topics with questionCount; /api/topics/{id} returns questions; unknown -> 404 (e2e/topics.spec.ts)",
+      "[ui] Topics page lists topics; opening one shows its questions (e2e/topics.spec.ts + user check)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "question-audio",
+    "category": "topics",
+    "description": "GET /api/topics/{id}/questions/{qid}/audio: Kokoro WAV with disk cache data/cache keyed sha256(text|voice)",
+    "steps": [
+      "[api] returns audio/wav; second call served from cache; unknown topic/question -> 404",
+      "[ui] question plays; Repeat question button replays"
+    ],
+    "blocked_by": [
+      "topic-list"
+    ],
+    "passes": false
+  },
+  {
+    "id": "topic-answer",
+    "category": "topics",
+    "description": "POST /api/topics/{id}/answers: multipart audio+qid (<=40 s, ~5 MB) -> ASR (ASR_MODEL=small.en) -> transcript, words, internal/score features (wpm, pauses>1s, word count, mean confidence, low-confidence words); useRecorder(maxMs) with 40 s timer + Done",
+    "steps": [
+      "[api] unit: Features from word timings; 400/404/413/415/422/502",
+      "[api] e2e: wav fixture -> transcript + features",
+      "[ui] session page: question plays, recording auto-starts, timer, Done stops early"
+    ],
+    "blocked_by": [
+      "question-audio"
+    ],
+    "passes": false
+  },
+  {
+    "id": "follow-up",
+    "category": "topics",
+    "description": "Short answer (<15 words or <6 s, Go decides) -> one haiku follow-up line + audio in the answer response; max 1 per question",
+    "steps": [
+      "[api] unit: Short() boundaries; chat.FollowUp args (no tools) with fake runner",
+      "[ui] short answer -> follow-up played and answered, then next question"
+    ],
+    "blocked_by": [
+      "topic-answer"
+    ],
+    "passes": false
+  },
+  {
+    "id": "band-score",
+    "category": "topics",
+    "description": "POST /api/topics/{id}/score: all answers -> Claude sonnet (CLAUDE_SCORE_MODEL) strict JSON bands FC/LR/GRA/P + reasons + per-answer notes and betterAnswer; Go validates (0-9, .5 steps, retry once) and computes overall with IELTS rounding; report page labelled 'Estimated band, not an official IELTS score'",
+    "steps": [
+      "[api] unit: Overall rounding; Score JSON parse/validate/retry; 502 on bad output",
+      "[api] e2e: fixture answers -> 4 bands + overall",
+      "[ui] report page shows bands, reasons, better answers"
+    ],
+    "blocked_by": [
+      "topic-answer"
+    ],
+    "passes": false
+  },
+  {
+    "id": "session-history",
+    "category": "topics",
+    "description": "Store sessions(id, topic_id, created_at, report_json) in data/speak.db (modernc.org/sqlite, DB_PATH), no audio; GET /api/sessions; Topics page shows last band per topic",
+    "steps": [
+      "[api] session persisted and survives API restart",
+      "[api] GET /api/sessions lists sessions newest first",
+      "[ui] topic list shows last band after a session"
+    ],
+    "blocked_by": [
+      "band-score"
+    ],
+    "passes": false
+  },
+  {
+    "id": "band-eval",
+    "category": "eval",
+    "description": "eval/topic-fixtures: authored answer sets at ~band 4/5.5/7/8.5 x 2 topics; scripts/eval.sh band checks ordering and 3x consistency (<=0.5 band spread), writes eval/reports/<date>.json",
+    "steps": [
+      "[eval] overall bands strictly ordered by fixture level",
+      "[eval] each fixture scored 3x spreads <= 0.5 band",
+      "[eval] exits non-zero on gate failure"
+    ],
+    "blocked_by": [
+      "band-score"
+    ],
+    "passes": false
   }
 ]

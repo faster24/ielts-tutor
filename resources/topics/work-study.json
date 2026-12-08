@@ -1,0 +1,26 @@
+{
+  "id": "work-study",
+  "title": "Work or Study",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Do you work, or are you a student at the moment?"
+    },
+    {
+      "id": "q2",
+      "text": "Why did you choose that job or subject?"
+    },
+    {
+      "id": "q3",
+      "text": "What do you enjoy most about it?"
+    },
+    {
+      "id": "q4",
+      "text": "What is the hardest part of it for you?"
+    },
+    {
+      "id": "q5",
+      "text": "Would you like to change your job or subject in the future?"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "shopping",
+  "title": "Shopping",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Do you prefer shopping online or in shops?"
+    },
+    {
+      "id": "q2",
+      "text": "What kind of things do you usually buy?"
+    },
+    {
+      "id": "q3",
+      "text": "Do you enjoy shopping with friends?"
+    },
+    {
+      "id": "q4",
+      "text": "Is there anything you would like to buy soon?"
+    },
+    {
+      "id": "q5",
+      "text": "Have your shopping habits changed in recent years?"
+    }
+  ]
+}

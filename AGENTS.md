@@ -1,16 +1,17 @@
 # Speak — English speaking practice app
 
 MVP (built): learner speaks → local ASR (faster-whisper) → Claude (Claude Code CLI, haiku) replies as a tutor → reply spoken by local Kokoro TTS.
-Phase 2: lesson practice with word-level feedback. Local, single user; no cloud TTS/ASR.
+Phase 2: topic speaking practice (IELTS Part 1 style examiner + estimated band, `docs/plans/topic-practice.md`). Phase 3: phrase practice with word-level feedback. Local, single user; no cloud TTS/ASR.
 Design: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/TEST.md`; latest results `docs/TEST-RESULTS.md`.
 
 ## Layout
 | Path | What |
 |------|------|
 | `frontend/` | React + TypeScript + Vite. `/api` proxied to `:8080` in dev |
-| `backend/` | Go 1.27, stdlib `net/http`. Entry `cmd/server`, code in `internal/{api,chat,config,logging,lesson,speech}` |
+| `backend/` | Go 1.27, stdlib `net/http`. Entry `cmd/server`, code in `internal/{api,chat,config,logging,lesson,speech,topic}` |
 | `speech/` | Speech service: Kokoro TTS + faster-whisper ASR, stdlib HTTP on `127.0.0.1:8001`; env `speech/.venv` (uv) or conda `kokoro` |
 | `resources/lessons/` | Lesson JSON we author (see `sample.json`) |
+| `resources/topics/` | Speaking-test topics we author (`{id,title,questions}`), loaded by `internal/topic` |
 | `resources/voices/` | Our own voice packs (gitignored) |
 | `data/` | runtime: `speak.db` (SQLite), `cache/` TTS audio (gitignored, planned) |
 | `eval/` | scorer eval: `dataset/` (clips gitignored, `labels.json` committed), `thresholds.json`, `reports/` (planned) |

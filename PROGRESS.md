@@ -25,6 +25,15 @@ Skeleton only. No features done. See `feature-lists.json`.
 - Blockers: none for MVP. conda still not installed (not needed; uv used).
 - Committed: `feat: voice conversation MVP`.
 
+### 2026-12-08 — Session 3: topic practice plan + topic-list
+- Planned topic speaking practice with the user (grill-me), written to `docs/plans/topic-practice.md`. Decisions: IELTS Part 1-style examiner with estimated band (PRODUCT.md non-goal reversed); questions scripted from `resources/topics/*.json`; short answer (<15 words or <6 s) gets one haiku follow-up; results shown at end only; hybrid scoring (Go `internal/score` features + Claude sonnet `CLAUDE_SCORE_MODEL` bands FC/LR/GRA/P, Go rounds overall); answers up to 40 s; ASR small.en via `ASR_MODEL`; sessions in SQLite without audio; 10 self-written topics; eval gate = ordering + 3x consistency. Topic practice is Phase 2; phrase-repeat moved to Phase 3.
+- Built `topic-list`: `backend/internal/topic` (loader, validation, tests); `GET /api/topics` and `/api/topics/{id}` (`backend/internal/api/topics.go`), wired in `cmd/server/main.go` (fail fast). Frontend: nav in `App.tsx` (Free talk / Topics), `pages/TopicListPage.tsx`, `api/topics.ts`, `e2e/topics.spec.ts`. 10 topic JSONs in `resources/topics/`.
+- `feature-lists.json`: 7 new entries (`topic-list`, `question-audio`, `topic-answer`, `follow-up`, `band-score`, `session-history`, `band-eval`), all `passes: false`. `topic-list` waits for the user's manual Topics page check.
+- Docs: `PRODUCT.md` (Phase 2, Phase 3 rename, non-goal reversed), `ARCHITECTURE.md` API table, `BOUNDARIES.md` + `scripts/check-boundaries.sh` (new `topic` leaf rule; api may import topic), `CLAUDE.md` = `AGENTS.md`, `TEST-RESULTS.md`.
+- Verification: gofmt and go vet clean, go test pass, lint and build clean, boundaries ok, Playwright 7/7 passed (57.8 s).
+- `resources/lessons/Speaking part 1.pdf` is third-party; deliberately not committed (left untracked).
+- Committed: `feat: topic list for speaking practice`. Not done yet: `ASR_MODEL` small.en switch, `CLAUDE_SCORE_MODEL`, `DB_PATH` (each comes with its feature).
+
 ## Next
 - User tries the demo with a real mic: `./init.sh`, open http://localhost:5173.
 - Speed up turn time: cap reply length in the tutor prompt first; streaming only if needed.

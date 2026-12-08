@@ -1,0 +1,26 @@
+{
+  "id": "weather",
+  "title": "Weather and Seasons",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "What kind of weather do you like best?"
+    },
+    {
+      "id": "q2",
+      "text": "What is the weather usually like where you live?"
+    },
+    {
+      "id": "q3",
+      "text": "Which season do you enjoy most, and why?"
+    },
+    {
+      "id": "q4",
+      "text": "Does the weather change your mood?"
+    },
+    {
+      "id": "q5",
+      "text": "Do you check the weather forecast often?"
+    }
+  ]
+}

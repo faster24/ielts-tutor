@@ -17,6 +17,7 @@ import (
 
 	"speak/backend/internal/chat"
 	"speak/backend/internal/speech"
+	"speak/backend/internal/topic"
 )
 
 type fakeSpeech struct {
@@ -53,7 +54,7 @@ func (f *fakeChat) Reply(_ context.Context, h []chat.Turn, said string) (string,
 func newDeps() (*fakeSpeech, *fakeChat, http.Handler) {
 	s := &fakeSpeech{tr: speech.Transcript{Text: "hello how are you", DurationS: 2}}
 	c := &fakeChat{reply: "I am fine, thanks! And you?"}
-	return s, c, NewRouter(Deps{Speech: s, Chat: c, Log: slog.New(slog.NewTextHandler(io.Discard, nil))})
+	return s, c, NewRouter(Deps{Speech: s, Chat: c, Topics: testTopics, Log: slog.New(slog.NewTextHandler(io.Discard, nil))})
 }
 
 func talkRequest(t *testing.T, audio []byte, ctype, history string) *http.Request {
@@ -156,5 +157,32 @@ func TestTalkRejections(t *testing.T) {
 				t.Fatalf("got %d %s, want %d", rec.Code, rec.Body.String(), tc.status)
 			}
 		})
+	}
+}
+
+var testTopics = []topic.Topic{{ID: "hometown", Title: "Hometown", Questions: []topic.Question{{ID: "q1", Text: "Where is your hometown?"}, {ID: "q2", Text: "Do you like it?"}}}}
+
+func TestTopics(t *testing.T) {
+	_, _, h := newDeps()
+	get := func(path string) *httptest.ResponseRecorder {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
+		return rec
+	}
+	rec := get("/api/topics")
+	var list []topicSummary
+	if err := json.Unmarshal(rec.Body.Bytes(), &list); err != nil || rec.Code != http.StatusOK {
+		t.Fatalf("list: %d %s", rec.Code, rec.Body.String())
+	}
+	if len(list) != 1 || list[0] != (topicSummary{"hometown", "Hometown", 2}) {
+		t.Fatalf("list: %+v", list)
+	}
+	rec = get("/api/topics/hometown")
+	var one topic.Topic
+	if err := json.Unmarshal(rec.Body.Bytes(), &one); err != nil || rec.Code != http.StatusOK || len(one.Questions) != 2 {
+		t.Fatalf("detail: %d %s", rec.Code, rec.Body.String())
+	}
+	if rec = get("/api/topics/nope"); rec.Code != http.StatusNotFound {
+		t.Fatalf("unknown: %d", rec.Code)
 	}
 }

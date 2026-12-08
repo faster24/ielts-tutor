@@ -147,12 +147,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 56,
+                  "duration": 95,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T06:56:18.090Z",
+                  "startTime": "2026-12-08T04:52:15.087Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -175,7 +175,7 @@
               "annotations": [
                 {
                   "type": "timingsMs",
-                  "description": "{\"asr\":2440,\"chat\":3146,\"tts\":5902}"
+                  "description": "{\"asr\":5254,\"chat\":4005,\"tts\":12942}"
                 }
               ],
               "expectedStatus": "passed",
@@ -186,16 +186,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 11521,
+                  "duration": 22417,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T06:56:18.176Z",
+                  "startTime": "2026-12-08T04:52:15.250Z",
                   "annotations": [
                     {
                       "type": "timingsMs",
-                      "description": "{\"asr\":2440,\"chat\":3146,\"tts\":5902}"
+                      "description": "{\"asr\":5254,\"chat\":4005,\"tts\":12942}"
                     }
                   ],
                   "attachments": []
@@ -225,12 +225,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 37,
+                  "duration": 203,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T06:56:29.712Z",
+                  "startTime": "2026-12-08T04:52:37.712Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -259,12 +259,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 16,
+                  "duration": 71,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T06:56:29.758Z",
+                  "startTime": "2026-12-08T04:52:37.961Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -295,7 +295,7 @@
               "annotations": [
                 {
                   "type": "conversation",
-                  "description": "You: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! Football is a great sport, and it's fun to play with friends. Do you play on a team or with friends for fun?\nYou: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! Football is a fun sport to play. Do you play with a team or with friends?"
+                  "description": "You: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! I like football too, it is a fun sport. What position do you like to play?\nYou: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! Football is a fun sport, and I can tell you enjoy it. What position do you like to play?"
                 }
               ],
               "expectedStatus": "passed",
@@ -306,16 +306,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 30033,
+                  "duration": 31651,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T06:56:29.788Z",
+                  "startTime": "2026-12-08T04:52:38.083Z",
                   "annotations": [
                     {
                       "type": "conversation",
-                      "description": "You: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! Football is a great sport, and it's fun to play with friends. Do you play on a team or with friends for fun?\nYou: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! Football is a fun sport to play. Do you play with a team or with friends?"
+                      "description": "You: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! I like football too, it is a fun sport. What position do you like to play?\nYou: Hello, how are you today? I like to play football.\nTutor: I'm doing well, thank you for asking! Football is a fun sport, and I can tell you enjoy it. What position do you like to play?"
                     }
                   ],
                   "attachments": []
@@ -330,13 +330,89 @@
           "column": 1
         }
       ]
+    },
+    {
+      "title": "topics.spec.ts",
+      "file": "topics.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "topics api: list, detail, unknown -> 404",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 27,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:53:10.357Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "263213824407c9428e81-a900593a75628e4d4f23",
+          "file": "topics.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "topics ui: list shows, opening a topic shows its questions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 487,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:53:10.392Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "263213824407c9428e81-9d2f7130fe3e3c85096f",
+          "file": "topics.spec.ts",
+          "line": 13,
+          "column": 1
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-07T06:56:16.624Z",
-    "duration": 43470.093,
-    "expected": 5,
+    "startTime": "2026-12-08T04:52:13.432Z",
+    "duration": 57762.954,
+    "expected": 7,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

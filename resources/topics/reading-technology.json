@@ -1,0 +1,26 @@
+{
+  "id": "reading-technology",
+  "title": "Reading and Technology",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Do you like reading?"
+    },
+    {
+      "id": "q2",
+      "text": "What kind of things do you read most often?"
+    },
+    {
+      "id": "q3",
+      "text": "Do you prefer using a phone or a computer?"
+    },
+    {
+      "id": "q4",
+      "text": "Which app do you use the most every day?"
+    },
+    {
+      "id": "q5",
+      "text": "Do you think people spend too much time on their phones?"
+    }
+  ]
+}

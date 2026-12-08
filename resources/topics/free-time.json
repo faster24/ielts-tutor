@@ -1,0 +1,26 @@
+{
+  "id": "free-time",
+  "title": "Free Time and Hobbies",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "What do you like to do in your free time?"
+    },
+    {
+      "id": "q2",
+      "text": "Did you have the same hobbies when you were a child?"
+    },
+    {
+      "id": "q3",
+      "text": "Do you prefer spending free time alone or with other people?"
+    },
+    {
+      "id": "q4",
+      "text": "Is there a new hobby you would like to try?"
+    },
+    {
+      "id": "q5",
+      "text": "How much free time do you have during the week?"
+    }
+  ]
+}

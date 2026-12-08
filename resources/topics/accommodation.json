@@ -1,0 +1,26 @@
+{
+  "id": "accommodation",
+  "title": "Accommodation",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Do you live in a house or an apartment?"
+    },
+    {
+      "id": "q2",
+      "text": "Which room in your home do you like best, and why?"
+    },
+    {
+      "id": "q3",
+      "text": "Who do you live with?"
+    },
+    {
+      "id": "q4",
+      "text": "What would you like to change about your home?"
+    },
+    {
+      "id": "q5",
+      "text": "Do you plan to live there for a long time?"
+    }
+  ]
+}

@@ -4,12 +4,14 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"path/filepath"
 
 	"speak/backend/internal/api"
 	"speak/backend/internal/chat"
 	"speak/backend/internal/config"
 	"speak/backend/internal/logging"
 	"speak/backend/internal/speech"
+	"speak/backend/internal/topic"
 )
 
 func main() {
@@ -17,9 +19,15 @@ func main() {
 	log := logging.New(os.Stdout, cfg.LogLevel)
 	slog.SetDefault(log)
 
+	topics, err := topic.Load(filepath.Join(cfg.ResourcesDir, "topics"))
+	if err != nil {
+		log.Error("load topics", "err", err)
+		os.Exit(1)
+	}
 	router := api.NewRouter(api.Deps{
 		Speech: speech.New(cfg.SpeechURL),
 		Chat:   chat.New(cfg.ClaudeBin, cfg.ClaudeModel),
+		Topics: topics,
 		Log:    log,
 	})
 	addr := ":" + cfg.Port

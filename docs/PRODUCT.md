@@ -11,7 +11,15 @@ One learner on their own machine. No accounts, no cloud services. Runs via `./in
 Learner speaks → speech recognition turns it into text → **Claude (via Claude Code CLI)** answers as a friendly
 tutor → the reply is spoken back with Kokoro. Done = usable demo, verified end-to-end with Playwright.
 
-## Phase 2: practice loop (after MVP)
+## Phase 2: topic speaking practice (decided 2026-12-08, plan: `docs/plans/topic-practice.md`)
+1. **Pick** a topic (IELTS Speaking Part 1 style; 10 topics we write ourselves in `resources/topics/`).
+2. **Examiner** (Kokoro) reads each scripted question and only its own lines. No feedback during the test.
+3. **Answer** freely, max 40 s per question. A short answer (< 15 words or < 6 s) gets one Claude follow-up question.
+4. **Report** at the end: estimated band for Fluency & Coherence, Lexical Resource, Grammar, Pronunciation + overall,
+   with reasons and an improved version of each answer. Labelled "Estimated band, not an official IELTS score".
+5. Sessions are saved (no audio); the topic list shows the last band.
+
+## Phase 3: phrase practice loop
 1. **Pick** a lesson.
 2. **Listen** — phrase spoken by Kokoro TTS.
 3. **Repeat** — learner records themselves (max 15 s).
@@ -45,5 +53,5 @@ Phoneme-level pronunciation scoring, learner-improvement trend metrics, Playwrig
 IPA / translations in lessons.
 
 ## Non-goals
-Cloud TTS/ASR (Claude replies are the one cloud call, by user decision), multi-user or hosted deployment, accounts, mobile apps,
-exam (IELTS/TOEFL) grading.
+Cloud TTS/ASR (Claude calls are the one cloud dependency, by user decision), multi-user or hosted deployment, accounts, mobile apps,
+official exam grading (Phase 2 gives an *estimated* IELTS band only; the user reversed the earlier non-goal on 2026-12-08).

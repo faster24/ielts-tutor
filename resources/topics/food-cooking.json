@@ -1,0 +1,26 @@
+{
+  "id": "food-cooking",
+  "title": "Food and Cooking",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Do you like cooking?"
+    },
+    {
+      "id": "q2",
+      "text": "What is your favourite food?"
+    },
+    {
+      "id": "q3",
+      "text": "Do you prefer eating at home or at restaurants?"
+    },
+    {
+      "id": "q4",
+      "text": "Is there any food you did not like as a child?"
+    },
+    {
+      "id": "q5",
+      "text": "Who usually cooks in your family?"
+    }
+  ]
+}

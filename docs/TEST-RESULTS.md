@@ -2,6 +2,17 @@
 
 Latest verification of the MVP (voice conversation). Raw Playwright report: `frontend/e2e/results/latest.json`.
 
+## 2026-12-08 — `topic-list` (Session 3)
+| Check | Result |
+|-------|--------|
+| `gofmt -l`, `go vet ./...` | clean |
+| `go test ./...` | pass (new: `internal/topic` load + validation, `api` TestTopics) |
+| `npm run lint`, `npm run build` | clean / pass |
+| `./scripts/check-boundaries.sh` | ok (new `topic` leaf rule) |
+| `npx playwright test` | **7/7 passed** (57.8 s): the 5 MVP tests + `topics.spec.ts` api + ui |
+
+Not verified: the user has not yet checked the Topics page by hand.
+
 ## 2026-12-07 — MVP verification (Session 2)
 Machine: Arch Linux, 8 CPU, 7 GB RAM, no GPU. Go 1.27.1, Node 26.10, Python 3.12 (uv venv), Playwright 1.65.2 / Chromium 159,
 Claude Code 2.1.337 (`haiku` → claude-haiku-5-5).

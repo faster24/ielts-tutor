@@ -1,0 +1,26 @@
+{
+  "id": "daily-routine",
+  "title": "Daily Routine",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "What do you usually do in the morning?"
+    },
+    {
+      "id": "q2",
+      "text": "Do you work better in the morning or in the evening?"
+    },
+    {
+      "id": "q3",
+      "text": "Has your daily routine changed recently?"
+    },
+    {
+      "id": "q4",
+      "text": "What part of your day do you enjoy most?"
+    },
+    {
+      "id": "q5",
+      "text": "Do you like having the same routine every day?"
+    }
+  ]
+}

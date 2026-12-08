@@ -23,3 +23,9 @@ h1 { margin: 0 0 0.25rem; }
 .talk.recording { background: #c62828; }
 .talk:disabled { background: #8a93a6; cursor: progress; }
 .talk:focus-visible, .replay:focus-visible { outline: 3px solid #f5b400; outline-offset: 2px; }
+.nav { display: flex; gap: 0.5rem; max-width: 640px; margin: 0 auto; padding: 1rem 1rem 0; }
+.nav button { border: 1px solid #e1e4ec; background: #fff; border-radius: 999px; padding: 0.4rem 1rem; font: inherit; cursor: pointer; }
+.nav button[aria-current='page'] { background: #2a5bd7; color: #fff; border-color: #2a5bd7; }
+.topics { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.topic { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; border: 1px solid #e1e4ec; border-radius: 12px; background: #fff; font: inherit; cursor: pointer; text-align: left; }
+.nav button:focus-visible, .topic:focus-visible { outline: 3px solid #f5b400; outline-offset: 2px; }

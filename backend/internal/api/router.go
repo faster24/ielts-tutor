@@ -9,6 +9,7 @@ import (
 
 	"speak/backend/internal/chat"
 	"speak/backend/internal/speech"
+	"speak/backend/internal/topic"
 )
 
 // Speech is the speech service (TTS + ASR).
@@ -25,6 +26,7 @@ type Chat interface {
 type Deps struct {
 	Speech Speech
 	Chat   Chat
+	Topics []topic.Topic
 	Log    *slog.Logger
 }
 
@@ -35,6 +37,8 @@ func NewRouter(d Deps) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", health)
 	mux.Handle("POST /api/talk", talkHandler(d))
+	mux.HandleFunc("GET /api/topics", listTopics(d.Topics))
+	mux.HandleFunc("GET /api/topics/{id}", getTopic(d.Topics))
 	return mux
 }
 
