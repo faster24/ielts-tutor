@@ -2,14 +2,12 @@
   "config": {
     "argv": [
       "/usr/bin/node",
-      "/home/nyiyenaing/Projects/Speak/frontend/node_modules/.bin/playwright",
+      "/home/nyiyenaing/Projects/IELTS_Tutor/frontend/node_modules/.bin/playwright",
       "test",
-      "e2e/topics.spec.ts",
-      "-g",
-      "session ui"
+      "e2e/reading.spec.ts"
     ],
-    "configFile": "/home/nyiyenaing/Projects/Speak/frontend/playwright.config.ts",
-    "rootDir": "/home/nyiyenaing/Projects/Speak/frontend/e2e",
+    "configFile": "/home/nyiyenaing/Projects/IELTS_Tutor/frontend/playwright.config.ts",
+    "rootDir": "/home/nyiyenaing/Projects/IELTS_Tutor/frontend/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -25,7 +23,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/home/nyiyenaing/Projects/Speak/frontend/test-results",
+        "outputDir": "/home/nyiyenaing/Projects/IELTS_Tutor/frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -33,7 +31,7 @@
         },
         "id": "chromium-fake-mic",
         "name": "chromium-fake-mic",
-        "testDir": "/home/nyiyenaing/Projects/Speak/frontend/e2e",
+        "testDir": "/home/nyiyenaing/Projects/IELTS_Tutor/frontend/e2e",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -45,15 +43,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/home/nyiyenaing/Projects/Speak/frontend/test-results",
+        "outputDir": "/home/nyiyenaing/Projects/IELTS_Tutor/frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "chromium-fake-mic",
-        "testDir": "/home/nyiyenaing/Projects/Speak/frontend/e2e",
-        "snapshotDir": "/home/nyiyenaing/Projects/Speak/frontend/e2e",
+        "testDir": "/home/nyiyenaing/Projects/IELTS_Tutor/frontend/e2e",
+        "snapshotDir": "/home/nyiyenaing/Projects/IELTS_Tutor/frontend/e2e",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 180000,
@@ -80,7 +78,7 @@
             "args": [
               "--use-fake-ui-for-media-stream",
               "--use-fake-device-for-media-stream",
-              "--use-file-for-fake-audio-capture=/home/nyiyenaing/Projects/Speak/frontend/e2e/fixtures/learner-hello.wav",
+              "--use-file-for-fake-audio-capture=/home/nyiyenaing/Projects/IELTS_Tutor/frontend/e2e/fixtures/learner-hello.wav",
               "--autoplay-policy=no-user-gesture-required"
             ]
           }
@@ -129,62 +127,18 @@
   },
   "suites": [
     {
-      "title": "topics.spec.ts",
-      "file": "topics.spec.ts",
+      "title": "reading.spec.ts",
+      "file": "reading.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "session ui: no wait between questions, scripted follow-up on short answers, report, history",
+          "title": "reading api: tests, no answer leak, submit grades and saves",
           "ok": true,
           "tags": [],
           "tests": [
             {
-              "timeout": 600000,
-              "annotations": [
-                {
-                  "type": "sessionMs",
-                  "description": "99491"
-                }
-              ],
-              "expectedStatus": "passed",
-              "projectId": "chromium-fake-mic",
-              "projectName": "chromium-fake-mic",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 102360,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-08T10:18:40.451Z",
-                  "annotations": [
-                    {
-                      "type": "sessionMs",
-                      "description": "99491"
-                    }
-                  ],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "263213824407c9428e81-4df392420c1b42738865",
-          "file": "topics.spec.ts",
-          "line": 82,
-          "column": 1
-        },
-        {
-          "title": "session ui: a background answer that fails is re-asked at the end",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 600000,
+              "timeout": 180000,
               "annotations": [],
               "expectedStatus": "passed",
               "projectId": "chromium-fake-mic",
@@ -194,12 +148,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 90906,
+                  "duration": 110,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T10:20:22.931Z",
+                  "startTime": "2026-12-14T15:14:00.915Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -207,19 +161,189 @@
               "status": "expected"
             }
           ],
-          "id": "263213824407c9428e81-a83121b43e629d35ea9c",
-          "file": "topics.spec.ts",
-          "line": 134,
+          "id": "dd28b817daae9d948764-8b6e77be9cd6f0b86b48",
+          "file": "reading.spec.ts",
+          "line": 7,
           "column": 1
+        },
+        {
+          "title": "reading ui: answers, highlight and note survive reload; next unanswered; timer toggle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5438,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T15:14:01.054Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd28b817daae9d948764-523d2195e11bb3c90594",
+          "file": "reading.spec.ts",
+          "line": 54,
+          "column": 1
+        },
+        {
+          "title": "reading review: submit shows band, accuracy and incorrect answers; listed as past attempt",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2509,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T15:14:06.796Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd28b817daae9d948764-5055c877a0e5ff910fac",
+          "file": "reading.spec.ts",
+          "line": 109,
+          "column": 1
+        },
+        {
+          "title": "reading exam: auto-submits when time runs out",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T15:14:09.320Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd28b817daae9d948764-afac6088c75d5a471296",
+          "file": "reading.spec.ts",
+          "line": 131,
+          "column": 1
+        },
+        {
+          "title": "reading note near the screen bottom stays reachable (1280px)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2023,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T15:14:10.157Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd28b817daae9d948764-99834899531bdb83d4e7",
+          "file": "reading.spec.ts",
+          "line": 146,
+          "column": 3
+        },
+        {
+          "title": "reading note near the screen bottom stays reachable (375px)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-fake-mic",
+              "projectName": "chromium-fake-mic",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1995,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T15:14:12.193Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd28b817daae9d948764-e96895d02192f3138d84",
+          "file": "reading.spec.ts",
+          "line": 146,
+          "column": 3
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-08T10:18:37.850Z",
-    "duration": 196263.826,
-    "expected": 2,
+    "startTime": "2026-12-14T15:14:00.339Z",
+    "duration": 13937.47,
+    "expected": 6,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

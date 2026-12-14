@@ -268,5 +268,64 @@
       "[ui] user confirms each screen at 375px and 1280px: nav, Free talk (empty/recording/messages), topic list + past tests, topic detail, session question/timer, finishing/scoring skeleton, report; keyboard focus visible"
     ],
     "passes": false
+  },
+  {
+    "id": "reading-data",
+    "category": "data",
+    "description": "Reading tests from the user's Cambridge IELTS 1 PDF: 4 Academic + 1 General Training, typed question groups, figures, validated at load",
+    "steps": [
+      "[api] python3 -I scripts/convert-reading.py --self-test; conversion gives 199 questions; go test ./internal/reading (TestRealData) passes",
+      "[ui] user spot-checks passages and questions of each test against the book"
+    ],
+    "passes": false
+  },
+  {
+    "id": "reading-api",
+    "category": "api",
+    "description": "Reading API: list, test without answers, figures, submit → graded + band + saved attempt, past attempts",
+    "steps": [
+      "[api] go test ./internal/api ./internal/store passes; e2e reading api spec passes"
+    ],
+    "passes": false
+  },
+  {
+    "id": "reading-exam-ui",
+    "category": "ui",
+    "description": "Reading exam page: side-by-side passage/questions (tabs on phone), 60-min countdown with hide/show, Exam mode (auto-submit, 10/5 min warnings) / Practice mode (pause, overtime), question bar with flags + next unanswered, reader settings (size S/M/L, font, colour presets)",
+    "steps": [
+      "[api] e2e reading ui + auto-submit specs pass",
+      "[ui] user confirms at 375px and 1280px: start screen, exam, timer hide, settings presets, question bar, keyboard focus visible"
+    ],
+    "passes": false
+  },
+  {
+    "id": "reading-annotations",
+    "category": "ui",
+    "description": "Highlights (yellow/green/pink) and notes on the passage, notes drawer (button or N), kept across reload",
+    "steps": [
+      "[api] e2e reading ui spec (highlight + note survive reload) passes",
+      "[ui] user confirms highlight popover, note pins and notes drawer jump"
+    ],
+    "passes": false
+  },
+  {
+    "id": "reading-review",
+    "category": "ui",
+    "description": "Review after submit: estimated band, accuracy, per part and per question type, every answer with the key, incorrect list with the evidence highlighted in the passage and how to approach it; past attempts reopen the review; retake",
+    "steps": [
+      "[api] e2e reading review spec passes",
+      "[ui] user confirms review summary, incorrect list + evidence highlight at 375px and 1280px"
+    ],
+    "passes": false
+  },
+  {
+    "id": "reading-explanations",
+    "category": "ai",
+    "description": "Pre-generated evidence quote + approach per question (cmd/reading-explain) and live 'Ask more' explanation of the learner's wrong answer",
+    "steps": [
+      "[api] go test ./internal/chat ./internal/api passes; every stored quote found verbatim (reading.Load)",
+      "[ui] user reads a sample of explanations and one Ask more answer and finds them correct"
+    ],
+    "passes": false
   }
 ]

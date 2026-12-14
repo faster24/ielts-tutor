@@ -40,7 +40,7 @@ Then Excalidraw arrived and changed the game for digital products. Suddenly ever
 - **Style:** Authentic, Informal, Creative
 - **Keywords:** sketch, note, hand-drawn, doodle, paper, notebook, pencil, casual, fun
 - **Era:** Modern Casual
-- **Light/Dark:** ✓ Full / ✗ No
+- **Light/Dark:** ✓ Full / ✗ No — one exception: the reading test panes (`.exam`) offer reader presets (Paper, Black on white, White on black, Yellow on black, Cream) for readability; tokens `--rt-*` in `:root`, chrome stays sketch-note
 
 ## Colors
 

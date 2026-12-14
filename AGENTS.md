@@ -1,23 +1,24 @@
 # Speak — English speaking practice app
 
 MVP (built): learner speaks → local ASR (faster-whisper) → Claude (Claude Code CLI, haiku) replies as a tutor → reply spoken by local Kokoro TTS.
-Phase 2: topic speaking practice (IELTS Part 1 style examiner + estimated band, `docs/plans/topic-practice.md`). Phase 3: phrase practice with word-level feedback. Local, single user; no cloud TTS/ASR.
+Phase 2: topic speaking practice (IELTS Part 1 style examiner + estimated band, `docs/plans/topic-practice.md`). Phase 3: phrase practice with word-level feedback. Reading: timed IELTS reading tests from the user's own Cambridge book (exam/practice mode, highlights/notes, graded review with band + explanations). Local, single user; no cloud TTS/ASR.
 Design: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md` (UI look), `docs/TEST.md`; latest results `docs/TEST-RESULTS.md`.
 
 ## Layout
 | Path | What |
 |------|------|
 | `frontend/` | React + TypeScript + Vite. `/api` proxied to `:8080` in dev |
-| `backend/` | Go 1.27, stdlib `net/http`. Entry `cmd/server`, code in `internal/{api,chat,config,logging,lesson,score,speech,store,topic}` |
+| `backend/` | Go 1.27, stdlib `net/http`. Entry `cmd/server`, code in `internal/{api,chat,config,logging,lesson,reading,score,speech,store,topic}`; `cmd/reading-explain` writes reading explanations |
 | `speech/` | Speech service: Kokoro TTS + faster-whisper ASR, stdlib HTTP on `127.0.0.1:8001`; env `speech/.venv` (uv) or conda `kokoro` |
 | `resources/lessons/` | Lesson JSON we author (see `sample.json`) |
 | `resources/topics/` | Speaking-test topics we author (`{id,title,questions}`), loaded by `internal/topic` |
+| `resources/reading/` | Reading tests converted from the user's book (`cambridge-1.json`, `img/` figures, `*.explain.json`), loaded by `internal/reading`. Copyright: only in a private repo |
 | `resources/voices/` | Our own voice packs (gitignored) |
 | `data/` | runtime (gitignored): `speak.db` (SQLite, saved tests), `e2e.db` (Playwright runs), `cache/` TTS audio |
 | `eval/` | `topic-fixtures/` + `reports/<date>-band.json` (band scorer eval); word scorer eval `dataset/`, `thresholds.json` (planned) |
 | `docs/` | `PRODUCT.md`, `ARCHITECTURE.md`, `DESIGN.md`, `BOUNDARIES.md`, `TEST.md`, `TEST-RESULTS.md`, `ORCHESTRATION.md` |
 | `frontend/e2e/` | Playwright specs, fake-mic fixture, `results/latest.json` |
-| `scripts/` | `check-boundaries.sh`, `eval.sh` (`band`) |
+| `scripts/` | `check-boundaries.sh`, `eval.sh` (`band`), `convert-reading.py` (book PDF → reading JSON) |
 | `.claude/agents/` | Haiku subagents: `handoff-writer`, `doc-scribe` (see `docs/ORCHESTRATION.md`) |
 
 ## Commands
@@ -29,6 +30,7 @@ Design: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md` (UI look), `
 - E2E: `cd frontend && npx playwright test` (starts `init.sh`; needs models + logged-in `claude` CLI) → update `docs/TEST-RESULTS.md`
 - Boundaries: `./scripts/check-boundaries.sh`
 - Band scorer eval: `./scripts/eval.sh band` (Claude CLI, ~1 min; gates ordering + consistency, see `docs/TEST.md`)
+- Reading data: `python3 -I scripts/convert-reading.py resources/reading/cambridge-1.overrides.json` (poppler; `--self-test`) then `cd backend && go run ./cmd/reading-explain` (Claude, resumable)
 
 ## Rules
 - Respect `docs/BOUNDARIES.md` (enforced by `scripts/check-boundaries.sh`). Frontend → `/api/*` only; only Go calls speech and Claude.

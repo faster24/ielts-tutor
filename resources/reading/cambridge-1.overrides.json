@@ -1,0 +1,1668 @@
+{
+ "book": "Cambridge Practice Tests for IELTS 1 (Jakeman & McDowell, Cambridge University Press, 1996)",
+ "pdf": "resources/Books/IELTS Cambridge 1.pdf",
+ "key": "resources/json/BookOne.json",
+ "out": "resources/reading/cambridge-1.json",
+ "typos": {
+  "probabh": "probably",
+  "vears": "years",
+  "eqimalent": "equivalent",
+  "hrst": "first",
+  "clearh": "clearly",
+  "Zpo": "Zoo",
+  "WZGS": "WZCS",
+  "holidaymakmg": "holidaymaking",
+  "(unction": "function",
+  "lilted": "lifted",
+  "entirel}": "entirely",
+  "Patnzia": "Patrizia",
+  "IVG": "IVC",
+  "Boorstins": "Boorstin’s",
+  "re-sponded": "responded",
+  "prod-ucts": "products",
+  "collec-tion": "collection",
+  "con-taminants": "contaminants",
+  "perma-nent": "permanent",
+  "docu-ments": "documents",
+  "machin-ery": "machinery",
+  "cal-cium": "calcium",
+  "prod-uct": "product",
+  "environmen-tal": "environmental",
+  "indus-try": "industry"
+ },
+ "tests": [
+  {
+   "id": "cam1-ac-1",
+   "title": "Academic Test 1",
+   "module": "academic",
+   "parts": [
+    {
+     "source": "PracticeTest1-P1",
+     "pages": [
+      {
+       "page": 26,
+       "top": 160
+      },
+      27
+     ],
+     "groups": [
+      {
+       "range": [
+        1,
+        8
+       ],
+       "kind": "summary",
+       "type": "gap",
+       "title": "Early fire-lighting methods",
+       "rubric": "Complete the summary below. Choose your answers from the box. NB There are more words than spaces so you will not use them all. You may use any of the words more than once.",
+       "text": "Primitive societies saw fire as a heavenly gift (example). They tried to {1} burning logs or charcoal {2} that they could create fire themselves. It is suspected that the first man-made flames were produced by {3}.\nThe very first fire-lighting methods involved the creation of {4} by, for example, rapidly {5} a wooden stick in a round hole. The use of {6} or persistent chipping was also widespread in Europe and among other peoples such as the Chinese and {7}. European practice of this method continued until the 1850s {8} the discovery of phosphorus some years earlier.",
+       "options": [
+        "Mexicans",
+        "random",
+        "rotating",
+        "despite",
+        "preserve",
+        "realising",
+        "sunlight",
+        "lacking",
+        "heavenly",
+        "percussion",
+        "chance",
+        "friction",
+        "unaware",
+        "without",
+        "make",
+        "heating",
+        "Eskimos",
+        "surprised",
+        "until",
+        "smoke"
+       ]
+      },
+      {
+       "range": [
+        9,
+        15
+       ],
+       "kind": "matching",
+       "title": "Types of matches",
+       "rubric": "Look at the following notes that have been made about the matches described in Reading Passage 1. Decide which type of match (A-H) corresponds with each description. NB There are more matches than descriptions so you will not use them all. You may use any match more than once. Example: could be lit after soaking in water — H.",
+       "options": {
+        "A": "the Ethereal Match",
+        "B": "the Instantaneous Lightbox",
+        "C": "Congreves",
+        "D": "Lucifers",
+        "E": "the first strike-anywhere match",
+        "F": "Lundstrom’s safety match",
+        "G": "book matches",
+        "H": "waterproof matches"
+       },
+       "questions": {
+        "9": "made using a less poisonous type of phosphorus",
+        "10": "identical to a previous type of match",
+        "11": "caused a deadly illness",
+        "12": "first to look like modern matches",
+        "13": "first matches used for advertising",
+        "14": "relied on an airtight glass container",
+        "15": "made with the help of an army design"
+       }
+      }
+     ],
+     "breaks": [
+      "To early man, fire"
+     ],
+     "fix": [
+      [
+       "between their palms This",
+       "between their palms. This"
+      ],
+      [
+       "years ago In Arctic",
+       "years ago. In Arctic"
+      ]
+     ]
+    },
+    {
+     "source": "PracticeTest1-P2",
+     "pages": [
+      {
+       "page": 30,
+       "top": 160,
+       "columns": []
+      },
+      {
+       "page": 31,
+       "columns": []
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        16,
+        22
+       ],
+       "kind": "ynng",
+       "rubric": "Do the following statements agree with the views of the writer in Reading Passage 2? Example: London Zoo’s advertisements are poorly presented — NOT GIVEN.",
+       "questions": {
+        "16": "London Zoo’s advertisements are dishonest.",
+        "17": "Zoos made an insignificant contribution to conservation up until 30 years ago.",
+        "18": "The WZCS document is not known in Eastern Europe.",
+        "19": "Zoos in the WZCS select list were carefully inspected.",
+        "20": "No-one knew how the animals were being treated at Robin Hill Adventure Park.",
+        "21": "Colin Tudge was dissatisfied with the treatment of animals at London Zoo.",
+        "22": "The number of successful zoo conservation programmes is unsatisfactory."
+       }
+      },
+      {
+       "range": [
+        23,
+        25
+       ],
+       "kind": "mcq",
+       "rubric": "Choose the appropriate letter A-D.",
+       "questions": {
+        "23": {
+         "text": "What were the objectives of the WZCS document?",
+         "options": {
+          "A": "to improve the calibre of zoos world-wide",
+          "B": "to identify zoos suitable for conservation practice",
+          "C": "to provide funds for zoos in underdeveloped countries",
+          "D": "to list the endangered species of the world"
+         }
+        },
+        "24": {
+         "text": "Why does the writer refer to Robin Hill Adventure Park?",
+         "options": {
+          "A": "to support the Isle of Wight local council",
+          "B": "to criticise the 1981 Zoo Licensing Act",
+          "C": "to illustrate a weakness in the WZCS document",
+          "D": "to exemplify the standards in AAZPA zoos"
+         }
+        },
+        "25": {
+         "text": "What word best describes the writer’s response to Colin Tudge’s prediction on captive breeding programmes?",
+         "options": {
+          "A": "disbelieving",
+          "B": "impartial",
+          "C": "prejudiced",
+          "D": "accepting"
+         }
+        }
+       }
+      },
+      {
+       "range": [
+        26,
+        28
+       ],
+       "kind": "multi",
+       "pick": 3,
+       "title": "List of factors",
+       "rubric": "The writer mentions a number of factors which lead him to doubt the value of the WZCS document. Which THREE of the following factors are mentioned? Choose THREE letters A-F (any order).",
+       "options": {
+        "A": "the number of unregistered zoos in the world",
+        "B": "the lack of money in developing countries",
+        "C": "the actions of the Isle of Wight local council",
+        "D": "the failure of the WZCS to examine the standards of the “core zoos”",
+        "E": "the unrealistic aim of the WZCS in view of the number of species “saved” to date",
+        "F": "the policies of WZCS zoo managers"
+       }
+      }
+     ],
+     "breaks": [
+      "The WZCS estimates that"
+     ],
+     "fix": [
+      [
+       "the nature of the zoo industry",
+       "the nature of the zoo industry."
+      ]
+     ]
+    },
+    {
+     "source": "PracticeTest1-P3",
+     "title": "Architecture - Reaching for the Sky",
+     "pages": [
+      {
+       "page": 34,
+       "top": 150,
+       "columns": [
+        190,
+        345
+       ],
+       "indent": true
+      },
+      {
+       "page": 35,
+       "bottom": 270,
+       "columns": [
+        190,
+        345
+       ],
+       "indent": true
+      }
+     ],
+     "drop": [
+      "^Ruth Coleman$"
+     ],
+     "groups": [
+      {
+       "range": [
+        29,
+        35
+       ],
+       "kind": "table",
+       "type": "gap",
+       "maxWords": 3,
+       "rubric": "Complete the table below using information from Reading Passage 3. Write NO MORE THAN THREE WORDS for each answer.",
+       "table": [
+        [
+         "Period",
+         "Style of period",
+         "Building materials",
+         "Characteristics"
+        ],
+        [
+         "Before 18th century",
+         "traditional (example)",
+         "{29}",
+         ""
+        ],
+        [
+         "1920s",
+         "introduction of {30}",
+         "steel, glass and concrete",
+         "exploration of latest technology"
+        ],
+        [
+         "1930s - 1950s",
+         "{31}",
+         "",
+         "geometric forms"
+        ],
+        [
+         "1960s",
+         "decline of Modernism",
+         "pre-fabricated sections",
+         "{32}"
+        ],
+        [
+         "1970s",
+         "end of Modernist era",
+         "traditional materials",
+         "{33} of historic buildings"
+        ],
+        [
+         "1970s",
+         "beginning of {34} era",
+         "metal and glass",
+         "sophisticated techniques paraded"
+        ],
+        [
+         "1980s",
+         "Post-Modernism",
+         "",
+         "{35}"
+        ]
+       ]
+      },
+      {
+       "range": [
+        36,
+        40
+       ],
+       "kind": "matching",
+       "title": "List B: Effects",
+       "rubric": "Reading Passage 3 describes a number of cause and effect relationships. Match each Cause (36-40) in List A with its Effect (A-H) in List B. NB There are more effects in List B than you will need. You may use any effect more than once.",
+       "options": {
+        "A": "The quality of life is improved.",
+        "B": "Architecture reflects the age.",
+        "C": "A number of these have been knocked down.",
+        "D": "Light steel frames and lifts are developed.",
+        "E": "Historical buildings are preserved.",
+        "F": "All decoration is removed.",
+        "G": "Parts of cities become slums.",
+        "H": "Modernist ideas cannot be put into practice until the second half of the 20th century."
+       },
+       "questions": {
+        "36": "A rapid movement of people from rural areas to cities is triggered by technological advance.",
+        "37": "Buildings become simple and functional.",
+        "38": "An economic depression and the second world war hit Europe.",
+        "39": "Multi-storey housing estates are built according to contemporary ideas on town planning.",
+        "40": "Less land must be used for building."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam1-ac-2",
+   "title": "Academic Test 2",
+   "module": "academic",
+   "parts": [
+    {
+     "source": "PracticeTest2-P1",
+     "pages": [
+      {
+       "page": 46,
+       "top": 205
+      },
+      47
+     ],
+     "drop": [
+      "^Geoff Maslen$"
+     ],
+     "groups": [
+      {
+       "range": [
+        1,
+        7
+       ],
+       "kind": "matching",
+       "title": "People",
+       "rubric": "Use the information in the text to match the people (listed A-E) with the opinions (listed 1-7). Some people match more than one opinion. Example: Monkeys do not show a species-specific preference for left- or right-handedness — B.",
+       "options": {
+        "A": "Dr Broca",
+        "B": "Dr Brinkman",
+        "C": "Geschwind and Galaburda",
+        "D": "Charles Moore",
+        "E": "Professor Turner"
+       },
+       "questions": {
+        "1": "Human beings started to show a preference for right-handedness when they first developed language.",
+        "2": "Society is prejudiced against left-handed people.",
+        "3": "Boys are more likely to be left-handed.",
+        "4": "After a stroke, left-handed people recover their speech more quickly than right-handed people.",
+        "5": "People who suffer strokes on the left side of the brain usually lose their power of speech.",
+        "6": "The two sides of the brain develop different functions before birth.",
+        "7": "Asymmetry is a common feature of the human body."
+       }
+      },
+      {
+       "range": [
+        8,
+        10
+       ],
+       "kind": "table",
+       "type": "gap",
+       "rubric": "Using the information in the passage, complete the table below.",
+       "table": [
+        [
+         "Parents",
+         "Percentage of children left-handed"
+        ],
+        [
+         "One parent left-handed, one parent right-handed",
+         "{8}"
+        ],
+        [
+         "Both parents left-handed",
+         "{9}"
+        ],
+        [
+         "Both parents right-handed",
+         "{10}"
+        ]
+       ],
+       "answers": {
+        "8": [
+         "15-20%",
+         "15-20",
+         "15 to 20%",
+         "15 to 20",
+         "15-20 per cent",
+         "15 to 20 per cent"
+        ],
+        "9": [
+         "40%",
+         "40",
+         "40 per cent"
+        ],
+        "10": [
+         "6%",
+         "6",
+         "6 per cent"
+        ]
+       }
+      },
+      {
+       "range": [
+        11,
+        12
+       ],
+       "kind": "mcq",
+       "rubric": "Choose the appropriate letter A-D.",
+       "questions": {
+        "11": {
+         "text": "A study of monkeys has shown that",
+         "options": {
+          "A": "monkeys are not usually right-handed.",
+          "B": "monkeys display a capacity for speech.",
+          "C": "monkey brains are smaller than human brains.",
+          "D": "monkey brains are asymmetric."
+         }
+        },
+        "12": {
+         "text": "According to the writer, left-handed people",
+         "options": {
+          "A": "will often develop a stammer.",
+          "B": "have undergone hardship for years.",
+          "C": "are untrustworthy.",
+          "D": "are good tennis players."
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "source": "PracticeTest2-P2",
+     "title": "Migratory Beekeeping",
+     "pages": [
+      {
+       "page": 50,
+       "top": 380
+      },
+      51
+     ],
+     "headings": [
+      "Taking Wing"
+     ],
+     "drop": [
+      "Adapted from",
+      "Hives for Hire",
+      "National Geographic"
+     ],
+     "groups": [
+      {
+       "range": [
+        13,
+        19
+       ],
+       "kind": "flowchart",
+       "type": "gap",
+       "title": "Beekeeper movements",
+       "rubric": "The flow chart below outlines the movements of the migratory beekeeper as described in Reading Passage 2. Complete the flow chart. Choose your answers from the box.",
+       "text": "In February, Californian farmers hire bees to help pollinate (example) almond trees.\nIn March, beekeepers {13} for migration at night when the hives are {14} and the bees are generally tranquil. A little {15} can ensure that this is the case.\nThey transport their hives to orange groves where farmers {16} beekeepers for placing them on their land. Here the bees make honey.\nAfter three weeks, the supers can be taken to a warehouse where {17} are used to remove the wax and extract the honey from the {18}.\nAfter the honey collection, the old hives are rejected. Good double hives are {19} and re-queened and the beekeeper transports them to their summer base.",
+       "options": [
+        "smoke",
+        "chemicals",
+        "pay",
+        "barrels",
+        "protection",
+        "charge",
+        "set off",
+        "light",
+        "split",
+        "pollinate",
+        "machines",
+        "supers",
+        "combs",
+        "screen",
+        "prepare",
+        "full",
+        "empty",
+        "queens"
+       ]
+      },
+      {
+       "range": [
+        20,
+        23
+       ],
+       "kind": "diagram",
+       "type": "gap",
+       "maxWords": 2,
+       "title": "A beehive",
+       "rubric": "Label the diagram below. Choose ONE OR TWO WORDS from the Reading Passage for each answer.",
+       "image": {
+        "page": 53,
+        "box": [
+         40,
+         115,
+         450,
+         285
+        ]
+       }
+      },
+      {
+       "range": [
+        24,
+        27
+       ],
+       "kind": "ynng",
+       "options": [
+        {
+         "key": "YES",
+         "text": "if the statement agrees with the information given"
+        },
+        {
+         "key": "NO",
+         "text": "if the statement contradicts the information given"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "if there is no information about this"
+        }
+       ],
+       "rubric": "Do the following statements agree with the information given in Reading Passage 2?",
+       "questions": {
+        "24": "The Egyptians keep bees on the banks of the Nile.",
+        "25": "First attempts at migratory beekeeping in America were unsuccessful.",
+        "26": "Bees keep honey for themselves in the bottom of the hive.",
+        "27": "The honey is spun to make it liquid."
+       }
+      }
+     ],
+     "fix": [
+      [
+       "about half migrate This pays off in two ways Moving",
+       "about half migrate. This pays off in two ways. Moving"
+      ],
+      [
+       "for farmers -for a fee",
+       "for farmers - for a fee"
+      ]
+     ]
+    },
+    {
+     "source": "PracticeTest2-P3",
+     "pages": [
+      {
+       "page": 54,
+       "top": [
+        170,
+        125
+       ]
+      },
+      {
+       "page": 55,
+       "bottom": 225
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        28,
+        32
+       ],
+       "kind": "headings",
+       "title": "List of headings",
+       "rubric": "Reading Passage 3 has 6 paragraphs (A-F). Choose the most suitable heading for each paragraph from the list of headings. Paragraph D has been done for you as an example (ix). NB There are more headings than paragraphs. You may use any heading more than once.",
+       "options": {
+        "i": "The politics of tourism",
+        "ii": "The cost of tourism",
+        "iii": "Justifying the study of tourism",
+        "iv": "Tourism contrasted with travel",
+        "v": "The essence of modern tourism",
+        "vi": "Tourism versus leisure",
+        "vii": "The artificiality of modern tourism",
+        "viii": "The role of modern tour guides",
+        "ix": "Creating an alternative to the everyday experience"
+       },
+       "questions": {
+        "28": "Paragraph A",
+        "29": "Paragraph B",
+        "30": "Paragraph C",
+        "31": "Paragraph E",
+        "32": "Paragraph F"
+       }
+      },
+      {
+       "range": [
+        33,
+        37
+       ],
+       "kind": "ynng",
+       "rubric": "Do the following statements agree with the views of the writer in Reading Passage 3? Example: People who can’t afford to travel watch films and TV — NOT GIVEN.",
+       "questions": {
+        "33": "Tourism is a trivial subject.",
+        "34": "An analysis of deviance can act as a model for the analysis of tourism.",
+        "35": "Tourists usually choose to travel overseas.",
+        "36": "Tourists focus more on places they visit than those at home.",
+        "37": "Tour operators try to cheat tourists."
+       }
+      },
+      {
+       "range": [
+        38,
+        41
+       ],
+       "kind": "matching",
+       "title": "List of phrases",
+       "rubric": "Choose one phrase (A-H) from the list of phrases to complete each key point. The completed sentences should be an accurate summary of points made by the writer. NB There are more phrases than sentences. You may use any phrase more than once.",
+       "options": {
+        "A": "local people and their environment.",
+        "B": "the expectations of tourists.",
+        "C": "the phenomena of holidaymaking.",
+        "D": "the distinction we make between work and leisure.",
+        "E": "the individual character of travel.",
+        "F": "places seen in everyday life.",
+        "G": "photographs which recapture our holidays.",
+        "H": "sights designed specially for tourists."
+       },
+       "questions": {
+        "38": "Our concept of tourism arises from …",
+        "39": "The media can be used to enhance …",
+        "40": "People view tourist landscapes in a different way from …",
+        "41": "Group tours encourage participants to look at …"
+       }
+      }
+     ],
+     "fix": [
+      [
+       "have considered On",
+       "have considered. On"
+      ],
+      [
+       "for a book And indeed since",
+       "for a book. And indeed, since"
+      ],
+      [
+       "work or politics it might",
+       "work or politics, it might"
+      ],
+      [
+       "such as holidaymaking However there",
+       "such as holidaymaking. However, there"
+      ],
+      [
+       "of deviance This involves",
+       "of deviance. This involves"
+      ],
+      [
+       "in others The assumption",
+       "in others. The assumption"
+      ],
+      [
+       "normal societies It could",
+       "normal societies. It could"
+      ],
+      [
+       "applied to tourism",
+       "applied to tourism."
+      ],
+      [
+       "its opposite namely regulated",
+       "its opposite, namely regulated"
+      ],
+      [
+       "organised work It is",
+       "organised work. It is"
+      ],
+      [
+       "in modern societies Indeed acting",
+       "in modern societies. Indeed, acting"
+      ],
+      [
+       "being modern’ and",
+       "being “modern” and"
+      ],
+      [
+       "periods of time Tourist",
+       "periods of time. Tourist"
+      ],
+      [
+       "various destinations This",
+       "various destinations. This"
+      ],
+      [
+       "some movement that is the journey",
+       "some movement, that is the journey,"
+      ],
+      [
+       "new place or places The journey",
+       "new place or places. The journey"
+      ],
+      [
+       "to return “home within a relatively short period of time",
+       "to return “home” within a relatively short period of time."
+      ],
+      [
+       "such tourist practices new socialised",
+       "such tourist practices; new socialised"
+      ],
+      [
+       "character of travel Places",
+       "character of travel. Places"
+      ],
+      [
+       "an anticipation especially through daydreaming and fantasy of",
+       "an anticipation, especially through daydreaming and fantasy, of"
+      ],
+      [
+       "customarily encountered Such",
+       "customarily encountered. Such"
+      ],
+      [
+       "such as films TV literature, magazines records and videos which",
+       "such as films, TV, literature, magazines, records and videos, which"
+      ],
+      [
+       "reinforce this daydreaming",
+       "reinforce this daydreaming."
+      ],
+      [
+       "everyday experience Such",
+       "everyday experience. Such"
+      ],
+      [
+       "of the ordinary The viewing",
+       "of the ordinary. The viewing"
+      ],
+      [
+       "in everyday life People linger",
+       "in everyday life. People linger"
+      ],
+      [
+       "through photographs postcards films and so on which",
+       "through photographs, postcards, films and so on, which"
+      ],
+      [
+       "and recaptured",
+       "and recaptured."
+      ],
+      [
+       "the pseudo event (1964) where",
+       "the pseudo-event (1964), where"
+      ],
+      [
+       "experience reality’ directly",
+       "experience “reality” directly"
+      ],
+      [
+       "thrive on “pseudo events Isolated",
+       "thrive on “pseudo-events”. Isolated"
+      ],
+      [
+       "the local people the mass tourist",
+       "the local people, the mass tourist"
+      ],
+      [
+       "the real world outside Over time",
+       "the real world outside. Over time,"
+      ],
+      [
+       "places to visit Such visits are made says Boorstin, within the “environmental bubble of the familiar American style hotel which",
+       "places to visit. Such visits are made, says Boorstin, within the “environmental bubble” of the familiar American-style hotel, which"
+      ],
+      [
+       "strangeness of the host environment",
+       "strangeness of the host environment."
+      ],
+      [
+       "tourist to look at These",
+       "tourist to look at. These"
+      ],
+      [
+       "changing hierarchy This depends",
+       "changing hierarchy. This depends"
+      ],
+      [
+       "on the other hand changing",
+       "on the other hand, changing"
+      ],
+      [
+       "population of visitors It has",
+       "population of visitors. It has"
+      ],
+      [
+       "the “modern experience Not to go away",
+       "the “modern experience”. Not to go away"
+      ],
+      [
+       "a nice house Travel",
+       "a nice house. Travel"
+      ],
+      [
+       "for good health The role",
+       "for good health. The role"
+      ],
+      [
+       "overall expectations",
+       "overall expectations."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam1-ac-3",
+   "title": "Academic Test 3",
+   "module": "academic",
+   "parts": [
+    {
+     "source": "PracticeTest3-P1",
+     "pages": [
+      {
+       "page": 66,
+       "top": 190,
+       "columns": []
+      },
+      {
+       "page": 67,
+       "columns": []
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        1,
+        6
+       ],
+       "kind": "headings",
+       "title": "List of headings",
+       "rubric": "Reading Passage 1 has seven paragraphs (A-G). Choose the most suitable heading for each paragraph from the list of headings. Paragraph C has been done for you as an example (xi). NB There are more headings than paragraphs. You may use any heading more than once.",
+       "options": {
+        "i": "Grammar is corrected",
+        "ii": "New method of research",
+        "iii": "Technology learns from dictionaries",
+        "iv": "Non-verbal content",
+        "v": "The first study of spoken language",
+        "vi": "Traditional lexicographical methods",
+        "vii": "Written English tells the truth",
+        "viii": "New phrases enter dictionary",
+        "ix": "A cooperative research project",
+        "x": "Accurate word frequency counts",
+        "xi": "Alternative expressions provided"
+       },
+       "questions": {
+        "1": "Paragraph A",
+        "2": "Paragraph B",
+        "3": "Paragraph D",
+        "4": "Paragraph E",
+        "5": "Paragraph F",
+        "6": "Paragraph G"
+       }
+      },
+      {
+       "range": [
+        7,
+        11
+       ],
+       "kind": "diagram",
+       "type": "gap",
+       "maxWords": 3,
+       "rubric": "The diagram below illustrates the information provided in paragraphs B-F of Reading Passage 1. Complete the labels on the diagram. Use NO MORE THAN THREE WORDS for each space.",
+       "image": {
+        "page": 69,
+        "box": [
+         40,
+         160,
+         450,
+         360
+        ]
+       }
+      },
+      {
+       "range": [
+        12,
+        12
+       ],
+       "kind": "mcq",
+       "rubric": "Choose the appropriate letter A-D.",
+       "questions": {
+        "12": {
+         "text": "Why was this article written?",
+         "options": {
+          "A": "To give an example of a current dictionary.",
+          "B": "To announce a new approach to dictionary writing.",
+          "C": "To show how dictionaries have progressed over the years.",
+          "D": "To compare the content of different dictionaries."
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "source": "PracticeTest3-P2",
+     "pages": [
+      {
+       "page": 70,
+       "top": 160
+      },
+      71
+     ],
+     "groups": [
+      {
+       "range": [
+        13,
+        20
+       ],
+       "kind": "headings",
+       "title": "List of headings",
+       "rubric": "Reading Passage 2 has nine paragraphs (A-I). Choose the most suitable heading for each paragraph from the list of headings. Paragraph A has been done for you as an example (xii). NB There are more headings than paragraphs.",
+       "options": {
+        "i": "A designer describes his houses",
+        "ii": "Most people prefer conventional housing",
+        "iii": "Simulating a natural environment",
+        "iv": "How an underground family home developed",
+        "v": "Demands on space and energy are reduced",
+        "vi": "The plans for future homes",
+        "vii": "Worldwide examples of underground living accommodation",
+        "viii": "Some buildings do not require natural light",
+        "ix": "Developing underground services around the world",
+        "x": "Underground living improves health",
+        "xi": "Homes sold before completion",
+        "xii": "An underground home is discovered"
+       },
+       "questions": {
+        "13": "Paragraph B",
+        "14": "Paragraph C",
+        "15": "Paragraph D",
+        "16": "Paragraph E",
+        "17": "Paragraph F",
+        "18": "Paragraph G",
+        "19": "Paragraph H",
+        "20": "Paragraph I"
+       }
+      },
+      {
+       "range": [
+        21,
+        26
+       ],
+       "kind": "sentence",
+       "type": "short",
+       "maxWords": 3,
+       "rubric": "Complete the sentences below with words taken from the reading passage. Use NO MORE THAN THREE WORDS for each answer.",
+       "questions": {
+        "21": "Many developers prefer mass-produced houses because they {21}.",
+        "22": "The Dutch development was welcomed by {22}.",
+        "23": "Hurkmans’ houses are built into {23}.",
+        "24": "The Ivrea centre was developed for {24}.",
+        "25": "Japanese scientists are helping people {25} underground life.",
+        "26": "Frank Siegmund’s first underground room was used for {26}."
+       }
+      }
+     ]
+    },
+    {
+     "source": "PracticeTest3-P3",
+     "pages": [
+      {
+       "page": 74,
+       "top": 150
+      },
+      75
+     ],
+     "drop": [
+      "^Reprinted with permission",
+      "All rights reserved",
+      "^Paul Walluh$"
+     ],
+     "groups": [
+      {
+       "range": [
+        27,
+        32
+       ],
+       "kind": "ynng",
+       "rubric": "Do the following statements agree with the views of the writer in Reading Passage 3? Example: During the industrial revolution people worked harder — NOT GIVEN.",
+       "questions": {
+        "27": "Today, employees are facing a reduction in working hours.",
+        "28": "Social planners have been consulted about US employment figures.",
+        "29": "Salaries have not risen significantly since the 1970s.",
+        "30": "The economic recovery created more jobs.",
+        "31": "Bailyn’s research shows that part-time employees work more efficiently.",
+        "32": "Increased leisure time would benefit two-career households."
+       }
+      },
+      {
+       "range": [
+        33,
+        34
+       ],
+       "kind": "mcq",
+       "rubric": "Choose the appropriate letter A-D.",
+       "questions": {
+        "33": {
+         "text": "Bailyn argues that it is better for a company to employ more workers because",
+         "options": {
+          "A": "it is easy to make excess staff redundant.",
+          "B": "crises occur if you are under-staffed.",
+          "C": "people are available to substitute for absent staff.",
+          "D": "they can project a positive image at work."
+         }
+        },
+        "34": {
+         "text": "Schor thinks it will be difficult for workers in the US to reduce their working hours because",
+         "options": {
+          "A": "they would not be able to afford cars or homes.",
+          "B": "employers are offering high incomes for long hours.",
+          "C": "the future is dependent on technological advances.",
+          "D": "they do not wish to return to the humble post-war era."
+         }
+        }
+       }
+      },
+      {
+       "range": [
+        35,
+        38
+       ],
+       "kind": "multi",
+       "pick": 4,
+       "title": "List of factors",
+       "rubric": "The writer mentions a number of factors that have resulted in employees working longer hours. Which FOUR of the following factors are mentioned? Choose FOUR letters A-H (any order).",
+       "options": {
+        "A": "Books are available to help employees cope with stress.",
+        "B": "Extra work is offered to existing employees.",
+        "C": "Increased production has led to joblessness.",
+        "D": "Benefits and hours spent on the job are not linked.",
+        "E": "Overworked employees require longer to do their work.",
+        "F": "Longer hours indicate greater commitment to the firm.",
+        "G": "Managers estimate staff productivity in terms of hours worked.",
+        "H": "Employees value a career more than a family."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam1-ac-4",
+   "title": "Academic Test 4",
+   "module": "academic",
+   "parts": [
+    {
+     "source": "PracticeTest4-P1",
+     "title": "Glass: Capturing the Dance of Light",
+     "pages": [
+      {
+       "page": 86,
+       "top": 260,
+       "columns": []
+      },
+      87
+     ],
+     "drop": [
+      "^Adapted from",
+      "National Geographic$"
+     ],
+     "groups": [
+      {
+       "range": [
+        1,
+        5
+       ],
+       "kind": "headings",
+       "title": "List of headings",
+       "rubric": "Reading Passage 1 has six paragraphs (A-F). Choose the most suitable heading for each paragraph from the list of headings. Paragraph A has been done for you as an example (x). NB There are more headings than paragraphs. You may use any heading more than once.",
+       "options": {
+        "i": "Growth in the market for glass crafts",
+        "ii": "Computers and their dependence on glass",
+        "iii": "What makes glass so adaptable",
+        "iv": "Historical development of glass",
+        "v": "Scientists’ dreams cost millions",
+        "vi": "Architectural experiments with glass",
+        "vii": "Glass art galleries flourish",
+        "viii": "Exciting innovations in fibre optics",
+        "ix": "A former glass technology",
+        "x": "Everyday uses of glass"
+       },
+       "questions": {
+        "1": "Paragraph B",
+        "2": "Paragraph C",
+        "3": "Paragraph D",
+        "4": "Paragraph E",
+        "5": "Paragraph F"
+       }
+      },
+      {
+       "range": [
+        6,
+        8
+       ],
+       "kind": "diagram",
+       "type": "gap",
+       "maxWords": 3,
+       "rubric": "The diagram below shows the principle of Corning’s ribbon machine. Label the diagram by selecting NO MORE THAN THREE WORDS from the Reading Passage to fill each numbered space.",
+       "image": {
+        "page": 89,
+        "box": [
+         40,
+         125,
+         450,
+         315
+        ]
+       }
+      },
+      {
+       "range": [
+        9,
+        13
+       ],
+       "kind": "classification",
+       "rubric": "Look at the list below of the uses of glass. According to the passage, state whether these uses exist today, will exist in the future or are not mentioned by the writer.",
+       "options": {
+        "A": "if the uses exist today",
+        "B": "if the uses will exist in the future",
+        "C": "if the uses are not mentioned by the writer"
+       },
+       "questions": {
+        "9": "dental fittings",
+        "10": "optical computers",
+        "11": "sculptures",
+        "12": "fashions",
+        "13": "curtains"
+       }
+      }
+     ],
+     "fix": [
+      [
+       "service to humans As one",
+       "service to humans. As one"
+      ],
+      [
+       "optical computers These could",
+       "optical computers. These could"
+      ],
+      [
+       "rather than electrons And the pulses",
+       "rather than electrons. And the pulses"
+      ],
+      [
+       "not copper wire These machines",
+       "not copper wire. These machines"
+      ],
+      [
+       "more information Today",
+       "more information. Today"
+      ]
+     ]
+    },
+    {
+     "source": "PracticeTest4-P2",
+     "pages": [
+      {
+       "page": 90,
+       "top": 470
+      },
+      91
+     ],
+     "groups": [
+      {
+       "range": [
+        14,
+        19
+       ],
+       "kind": "matching-info",
+       "rubric": "Reading Passage 2 has 7 paragraphs (A-G). State which paragraph discusses each of the points below. Example: The salary range studied in the NB Selection survey — B.",
+       "options": {
+        "A": "Paragraph A",
+        "B": "Paragraph B",
+        "C": "Paragraph C",
+        "D": "Paragraph D",
+        "E": "Paragraph E",
+        "F": "Paragraph F",
+        "G": "Paragraph G"
+       },
+       "questions": {
+        "14": "The drawbacks of current company restructuring patterns.",
+        "15": "Associations that provide support for professional women.",
+        "16": "The success rate of female job applicants for management positions.",
+        "17": "Male and female approaches to job applications.",
+        "18": "Reasons why more women are being employed in the business sector.",
+        "19": "The improvement in female numbers on company management structures."
+       }
+      },
+      {
+       "range": [
+        20,
+        23
+       ],
+       "kind": "classification",
+       "rubric": "The author makes reference to three consultants in the Reading Passage. Which of the points below do these consultants make?",
+       "options": {
+        "M": "if the point is made by Dr Marx",
+        "S": "if the point is made by Hilary Sears",
+        "A": "if the point is made by Ariane Berthoin Antal"
+       },
+       "questions": {
+        "20": "Selection procedures do not favour women.",
+        "21": "The number of female-run businesses is increasing.",
+        "22": "Male applicants exceed female applicants for top posts.",
+        "23": "Women hold higher positions now than they used to."
+       }
+      },
+      {
+       "range": [
+        24,
+        27
+       ],
+       "kind": "short",
+       "maxWords": 3,
+       "rubric": "Using NO MORE THAN THREE WORDS, answer the following questions.",
+       "questions": {
+        "24": "What change has there been in the number of women in top management positions detailed in the annual survey?",
+        "25": "What aspect of company structuring has disadvantaged women?",
+        "26": "What information tells us that more women are working nowadays?",
+        "27": "Which group of people should change their attitude to recruitment?"
+       }
+      }
+     ],
+     "drop": [
+      "^RECRUITMENT$"
+     ],
+     "fix": [
+      [
+       "public sectors Dr Elisabeth",
+       "public sectors. Dr Elisabeth"
+      ]
+     ]
+    },
+    {
+     "source": "PracticeTest4-P3",
+     "title": "Population Viability Analysis",
+     "pages": [
+      {
+       "page": 93,
+       "top": 185,
+       "columns": []
+      },
+      {
+       "page": 94,
+       "columns": []
+      }
+     ],
+     "headings": [
+      "Part A",
+      "Part B",
+      "Part C"
+     ],
+     "nolabel": [
+      "A species becomes"
+     ],
+     "groups": [
+      {
+       "range": [
+        28,
+        31
+       ],
+       "kind": "ynng",
+       "rubric": "Do the following statements agree with the views of the writer in Part A of Reading Passage 3? Example: A link exists between the consequences of decisions and the decision-making process itself — YES.",
+       "questions": {
+        "28": "Scientists are interested in the effect of forestry on native animals.",
+        "29": "PVA has been used in Australia for many years.",
+        "30": "A species is said to be extinct when only one individual exists.",
+        "31": "Extinction is a naturally occurring phenomenon."
+       }
+      },
+      {
+       "range": [
+        32,
+        35
+       ],
+       "kind": "matching",
+       "title": "Processes",
+       "rubric": "These questions are based on Part B of Reading Passage 3. In paragraphs A to D the author describes four processes which may contribute to the extinction of a species. Match the list of processes (i-vi) to the paragraphs. NB There are more processes than paragraphs.",
+       "options": {
+        "i": "Loss of ability to adapt",
+        "ii": "Natural disasters",
+        "iii": "An imbalance of the sexes",
+        "iv": "Human disasters",
+        "v": "Evolution",
+        "vi": "The haphazard nature of reproduction"
+       },
+       "questions": {
+        "32": "Paragraph A",
+        "33": "Paragraph B",
+        "34": "Paragraph C",
+        "35": "Paragraph D"
+       }
+      },
+      {
+       "range": [
+        36,
+        38
+       ],
+       "kind": "sentence",
+       "type": "short",
+       "maxWords": 3,
+       "rubric": "Based on your reading of Part C, complete the sentences below with words taken from the passage. Use NO MORE THAN THREE WORDS for each answer.",
+       "questions": {
+        "36": "While the population of a species may be on the increase, there is always a chance that small isolated groups {36}.",
+        "37": "Survival of a species depends on a balance between the size of a population and its {37}.",
+        "38": "The likelihood that animals which live in forests will become extinct is increased when {38}."
+       },
+       "answers": {
+        "38": [
+         "logging takes place",
+         "logging occurs",
+         "logging"
+        ]
+       }
+      },
+      {
+       "range": [
+        39,
+        39
+       ],
+       "kind": "mcq",
+       "rubric": "Choose the appropriate letter A-D.",
+       "questions": {
+        "39": {
+         "text": "An alternative heading for the passage could be:",
+         "options": {
+          "A": "The protection of native flora and fauna",
+          "B": "Influential factors in assessing survival probability",
+          "C": "An economic rationale for the logging of forests",
+          "D": "Preventive measures for the extinction of a species"
+         }
+        }
+       }
+      }
+     ],
+     "fix": [
+      [
+       "demographic uncertainty Whether",
+       "demographic uncertainty. Whether"
+      ],
+      [
+       "the area that is loaded",
+       "the area that is logged"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam1-gt-1",
+   "title": "General Training Test 1",
+   "module": "general",
+   "parts": [
+    {
+     "source": "GT-Part1",
+     "title": "Your Moulex Iron / Classic Tours",
+     "pages": [
+      {
+       "page": 100,
+       "top": 140
+      },
+      {
+       "page": 102,
+       "top": 75,
+       "columns": []
+      }
+     ],
+     "headings": [
+      "YOUR MOULEX IRON",
+      "A Filling the reservoir",
+      "B Temperature and steam control",
+      "C Spray button",
+      "D Pressing button",
+      "E Suits etc.",
+      "F Auto-clean",
+      "CLASSIC TOURS - COACH BREAK INFORMATION",
+      "Luggage",
+      "Seat Allocation",
+      "Travel Documents",
+      "Special Diets",
+      "Accommodation",
+      "Entertainment"
+     ],
+     "groups": [
+      {
+       "range": [
+        1,
+        4
+       ],
+       "kind": "matching",
+       "title": "Sections",
+       "rubric": "Match the pictures below to the appropriate section in the instructions (Your Moulex Iron). Choose the correct letter A-F.",
+       "image": {
+        "page": 101,
+        "box": [
+         40,
+         105,
+         450,
+         350
+        ]
+       },
+       "options": {
+        "A": "Filling the reservoir",
+        "B": "Temperature and steam control",
+        "C": "Spray button",
+        "D": "Pressing button",
+        "E": "Suits etc.",
+        "F": "Auto-clean"
+       },
+       "questions": {
+        "1": "Picture 1",
+        "2": "Picture 2",
+        "3": "Picture 3",
+        "4": "Picture 4"
+       }
+      },
+      {
+       "range": [
+        5,
+        8
+       ],
+       "kind": "short",
+       "maxWords": 3,
+       "rubric": "Answer the following questions on the Moulex iron using NO MORE THAN THREE WORDS.",
+       "questions": {
+        "5": "What sort of water are you advised to use?",
+        "6": "What factor makes you decide on the quantity of steam to use?",
+        "7": "What should you do if your iron starts to drip water?",
+        "8": "What could damage your iron if you do not clean it?"
+       },
+       "answers": {
+        "7": [
+         "turn up temperature",
+         "turn up the temperature",
+         "increase temperature",
+         "increase the temperature"
+        ]
+       }
+      },
+      {
+       "range": [
+        9,
+        14
+       ],
+       "kind": "mcq",
+       "rubric": "Read Classic Tours - Coach Break Information. Choose the appropriate letter A-D.",
+       "questions": {
+        "9": {
+         "text": "If you want to sit at the front of the coach",
+         "options": {
+          "A": "ask when you get on the coach.",
+          "B": "arrive early on the departure date.",
+          "C": "book your seat well in advance.",
+          "D": "avoid travelling at peak times."
+         }
+        },
+        "10": {
+         "text": "Your air tickets",
+         "options": {
+          "A": "will be sent to your departure point.",
+          "B": "must be collected before leaving.",
+          "C": "will be enclosed with other documents.",
+          "D": "may be held by your coach driver."
+         }
+        },
+        "11": {
+         "text": "If you need a special diet you should",
+         "options": {
+          "A": "inform the hotel when you arrive.",
+          "B": "pay extra with the booking.",
+          "C": "tell the coach company.",
+          "D": "book tourist class."
+         }
+        },
+        "12": {
+         "text": "It may be necessary to pay extra for",
+         "options": {
+          "A": "a bathroom.",
+          "B": "boat tickets.",
+          "C": "additional luggage.",
+          "D": "entertainment."
+         }
+        },
+        "13": {
+         "text": "Entertainment is available",
+         "options": {
+          "A": "at all hotels.",
+          "B": "if there is the demand.",
+          "C": "upon request.",
+          "D": "for an additional cost."
+         }
+        },
+        "14": {
+         "text": "With every booking Classic Tours guarantee you will be able to",
+         "options": {
+          "A": "request high quality meals.",
+          "B": "take hand luggage on the coach.",
+          "C": "use your own personal bathroom.",
+          "D": "see a film if you want to."
+         }
+        }
+       }
+      }
+     ],
+     "fix": [
+      [
+       "scorching Do not",
+       "scorching. Do not"
+      ]
+     ]
+    },
+    {
+     "source": "GT-Part2",
+     "title": "Clubs for Students / International Students House",
+     "pages": [
+      {
+       "page": 105,
+       "top": 60
+      },
+      {
+       "page": 107,
+       "top": 60
+      }
+     ],
+     "headings": [
+      "CLUBS FOR STUDENTS",
+      "A Commonwealth Trust",
+      "B Charles Peguy Centre",
+      "C Kensington Committee of Friendship for Overseas Students",
+      "D Royal Overseas League",
+      "E YMCA London Central",
+      "F London Inter-Varsity Club (IVC)",
+      "G Central Club",
+      "INTERNATIONAL STUDENTS HOUSE",
+      "ACCOMMODATION",
+      "MEMBERSHIP",
+      "ADVICE SERVICE",
+      "CHRISTMAS & NEW YEAR"
+     ],
+     "groups": [
+      {
+       "range": [
+        15,
+        21
+       ],
+       "kind": "matching",
+       "title": "Clubs",
+       "rubric": "Look at the article Clubs for Students. Which club would you contact for each of the requirements below? You may use each letter more than once. Example: You wish to go swimming at 7am every morning — G.",
+       "options": {
+        "A": "Commonwealth Trust",
+        "B": "Charles Peguy Centre",
+        "C": "Kensington Committee of Friendship for Overseas Students",
+        "D": "Royal Overseas League",
+        "E": "YMCA London Central",
+        "F": "London Inter-Varsity Club (IVC)",
+        "G": "Central Club"
+       },
+       "questions": {
+        "15": "You would like to take Spanish classes.",
+        "16": "You want to join a club that has international branches.",
+        "17": "You would like an opportunity to speak in public.",
+        "18": "You would like to take part in amateur theatrical productions.",
+        "19": "You want to visit some famous sites with a group of other students.",
+        "20": "You are interested in finding out about part-time work.",
+        "21": "You want to meet some English people who have started their careers."
+       }
+      },
+      {
+       "range": [
+        22,
+        29
+       ],
+       "kind": "tfng",
+       "rubric": "Read the article on International Students House. Do the statements below agree with it? Example: The club is for overseas students only — FALSE.",
+       "questions": {
+        "22": "The club has long-term dormitory accommodation.",
+        "23": "Membership must be renewed monthly.",
+        "24": "The club provides subsidised restaurant meals.",
+        "25": "The club is open to non-members on Tuesday evenings.",
+        "26": "STA Travel help finance the Students Adviser.",
+        "27": "The services of the Students Adviser are free to all club members.",
+        "28": "You must make an appointment to see the Students Adviser.",
+        "29": "There will be a surcharge for accommodation over the Christmas period."
+       }
+      }
+     ],
+     "fix": [
+      [
+       "diary events Open to",
+       "diary events. Open to"
+      ],
+      [
+       "£1 30 per visit",
+       "£1.30 per visit"
+      ]
+     ]
+    },
+    {
+     "source": "GT-Part3",
+     "title": "Paper Recycling",
+     "pages": [
+      {
+       "page": 108,
+       "top": 200
+      },
+      109
+     ],
+     "groups": [
+      {
+       "range": [
+        30,
+        36
+       ],
+       "kind": "summary",
+       "type": "gap",
+       "maxWords": 2,
+       "title": "Summary",
+       "rubric": "Complete the summary below of the first two paragraphs of the Reading Passage. Choose ONE OR TWO WORDS from the Reading Passage for each answer.",
+       "text": "From the point of view of recycling, paper has two advantages over minerals and oil in that firstly it comes from a resource which is {30} and secondly it is less threatening to our environment when we throw it away because it is {31}. Although Australia’s record in the re-use of waste paper is good, it is still necessary to use a combination of recycled fibre and {32} to make new paper. The paper industry has contributed positively and people have also been encouraged by {33} to collect their waste on a regular basis. One major difficulty is the removal of ink from used paper but {34} are being made in this area. However, we need to learn to accept paper which is generally of a lower {35} than before and to sort our waste paper by removing {36} before discarding it for collection."
+      },
+      {
+       "range": [
+        37,
+        41
+       ],
+       "kind": "flowchart",
+       "type": "gap",
+       "maxWords": 2,
+       "rubric": "Look at paragraphs C, D and E and, using the information in the passage, complete the flow chart below. Use ONE OR TWO WORDS for each answer.",
+       "text": "Waste paper collected from: factories, retail stores, {37}, paper converters and printers, households\n→ The paper is then {38}\n↓ and {39} by adding water\n↓ Chemicals are added in order to {40}\n← The fibres are then {41}",
+       "answers": {
+        "40": [
+         "de-ink",
+         "remove ink",
+         "remove the ink",
+         "make white"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

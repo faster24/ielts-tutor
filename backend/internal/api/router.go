@@ -8,6 +8,7 @@ import (
 	"net/http"
 
 	"speak/backend/internal/chat"
+	"speak/backend/internal/reading"
 	"speak/backend/internal/speech"
 	"speak/backend/internal/store"
 	"speak/backend/internal/topic"
@@ -39,6 +40,11 @@ type Deps struct {
 	CacheDir string // TTS audio cache (data/cache)
 	Store    Store
 	Log      *slog.Logger
+
+	Reading      []reading.Test
+	ReadingDir   string // resources/reading (figure images in img/)
+	ReadingStore ReadingStore
+	ReadingTutor ReadingTutor // "Ask more" in the review; nil = 503
 }
 
 func NewRouter(d Deps) http.Handler {
@@ -57,6 +63,13 @@ func NewRouter(d Deps) http.Handler {
 	mux.HandleFunc("POST /api/topics/{id}/score", scoreHandler(d))
 	mux.HandleFunc("GET /api/sessions", listSessions(d))
 	mux.HandleFunc("GET /api/sessions/{id}", getSession(d))
+	mux.HandleFunc("GET /api/reading/tests", listReadingTests(d))
+	mux.HandleFunc("GET /api/reading/tests/{id}", getReadingTest(d))
+	mux.HandleFunc("POST /api/reading/tests/{id}/submit", submitReading(d))
+	mux.HandleFunc("GET /api/reading/img/{name}", readingImage(d))
+	mux.HandleFunc("GET /api/reading/attempts", listReadingAttempts(d))
+	mux.HandleFunc("GET /api/reading/attempts/{id}", getReadingAttempt(d))
+	mux.HandleFunc("POST /api/reading/attempts/{id}/questions/{n}/explain", explainReading(d))
 	return mux
 }
 

@@ -9,11 +9,12 @@ violation() { echo "BOUNDARY VIOLATION: $*" >&2; fail=1; }
 # --- Go: internal package import rules -------------------------------------------------
 # allowed internal imports per package (space separated, short names under internal/)
 declare -A allowed=(
-  [api]="speech chat lesson topic score store config logging"
+  [api]="speech chat lesson topic reading score store config logging"
   [speech]=""
   [chat]=""
   [lesson]=""
   [topic]=""
+  [reading]=""
   [score]=""
   [store]=""
   [config]=""

@@ -12,6 +12,7 @@ import (
 	"speak/backend/internal/chat"
 	"speak/backend/internal/config"
 	"speak/backend/internal/logging"
+	"speak/backend/internal/reading"
 	"speak/backend/internal/speech"
 	"speak/backend/internal/store"
 	"speak/backend/internal/topic"
@@ -25,6 +26,12 @@ func main() {
 	topics, err := topic.Load(filepath.Join(cfg.ResourcesDir, "topics"))
 	if err != nil {
 		log.Error("load topics", "err", err)
+		os.Exit(1)
+	}
+	readingDir := filepath.Join(cfg.ResourcesDir, "reading")
+	tests, err := reading.Load(readingDir) // no book files = no reading tests, not an error
+	if err != nil {
+		log.Error("load reading tests", "err", err)
 		os.Exit(1)
 	}
 	db, err := store.Open(cfg.DBPath)
@@ -41,6 +48,11 @@ func main() {
 		CacheDir: cfg.CacheDir,
 		Store:    db,
 		Log:      log,
+
+		Reading:      tests,
+		ReadingDir:   readingDir,
+		ReadingStore: db,
+		ReadingTutor: claude,
 	}
 	router := api.NewRouter(deps)
 	go func() { // fill the TTS cache in the background; the API serves meanwhile
@@ -53,7 +65,7 @@ func main() {
 		log.Info("tts prewarm done", "synthesized", n, "ms", time.Since(start).Milliseconds())
 	}()
 	addr := ":" + cfg.Port
-	log.Info("api listening", "addr", addr, "speech_url", cfg.SpeechURL, "claude_model", cfg.ClaudeModel, "score_model", cfg.ScoreModel)
+	log.Info("api listening", "addr", addr, "reading_tests", len(tests), "speech_url", cfg.SpeechURL, "claude_model", cfg.ClaudeModel, "score_model", cfg.ScoreModel)
 	if err := http.ListenAndServe(addr, logging.Middleware(log, router)); err != nil {
 		log.Error("server stopped", "err", err)
 		os.Exit(1)

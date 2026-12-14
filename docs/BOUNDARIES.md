@@ -19,18 +19,19 @@ frontend ──/api/*──▶ backend ──HTTP──▶ speech (Kokoro TTS + 
 ## Go package rules (`backend/internal/`)
 | Package | May import (internal) | Role |
 |---------|-----------------------|------|
-| `api` | `speech`, `chat`, `lesson`, `topic`, `score`, `store`, `config`, `logging` | HTTP handlers, routing, upload validation |
+| `api` | `speech`, `chat`, `lesson`, `topic`, `reading`, `score`, `store`, `config`, `logging` | HTTP handlers, routing, upload validation |
 | `speech` | — | HTTP client to speech service (TTS + ASR) |
 | `chat` | — | tutor reply via Claude Code CLI; only package allowed to `os/exec` |
 | `lesson` | — | load lesson JSON |
 | `topic` | — | load and validate speaking-test topic JSON |
+| `reading` | — | load and validate reading tests (`resources/reading`), hide answers, grade, band (pure apart from `Load`) |
 | `score` | — | **pure** speaking measures from word timings (no I/O, no `net/http`, no `os`) |
 | `store` | — | SQLite (`DB_PATH`); the only package allowed to import `database/sql` / `modernc.org/sqlite` (checked by the script) |
 | `config` | — | env config |
 | `logging` | — | slog JSON logger + middleware |
 | `cmd/server` | anything | wiring only |
 
-Leaf packages (`speech`, `chat`, `lesson`, `topic`, `score`, `store`, `config`, `logging`) get dependencies passed in, never import siblings.
+Leaf packages (`speech`, `chat`, `lesson`, `topic`, `reading`, `score`, `store`, `config`, `logging`) get dependencies passed in, never import siblings.
 A new `internal/` package fails the check until it has a rule here and in the script.
 
 ## Speech service (Python) allowlist

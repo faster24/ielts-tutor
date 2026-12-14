@@ -2,6 +2,21 @@
 
 Latest verification of the MVP (voice conversation). Raw Playwright report: `frontend/e2e/results/latest.json`.
 
+## 2026-12-14 — Reading tests (`reading-data`, `reading-api`, `reading-exam-ui`, `reading-annotations`, `reading-review`, `reading-explanations`)
+| Check | Result |
+|-------|--------|
+| `scripts/convert-reading.py --self-test`; conversion | ok; 5 tests, 199 questions (40/41/38/39/41), 4 figure crops |
+| `cmd/reading-explain` (haiku) | 199/199 explained; 198 quotes found verbatim, 1 kept the approach without a quote (`cam1-ac-2` q8) |
+| `go vet`, `go test ./...` | pass (new: reading load/validate/grade/band/context, store attempts, api reading incl. Ask more 404/502/503, chat Locate/ParseLocated) |
+| boundaries | ok (`reading` leaf package) |
+| `npm run lint`, `npm run build` | clean / pass |
+| `npx playwright test` | full run 17/18: `conversation.spec` timed out on the first `page.goto` (cold start); rerun alone **passed**. `reading.spec.ts` **4/4** (api, ui with highlight+note reload, review with evidence, exam auto-submit) |
+| Screenshots 375px + 1280px | list, start, exam, highlight popover, part 3 table, settings, yellow-on-black preset, confirm, review; no horizontal scroll at either width. Reader preset contrast all ≥ 6.3:1 (result green 4.55:1) |
+
+- **Bugs found and fixed:** the mobile question bar overlapped the part buttons (now part buttons + a scrolling row of numbers); a Practice-mode review hid the passage behind the "Paused" cover; mobile review opened on the passage instead of the score.
+- "Ask more" live (haiku, API on a temp server): 4.5 s, correct YES/NO/NOT GIVEN explanation. Not clicked in the UI. Not checked: OCR typos left in passages need a spot-check against the book.
+- `[ui]` user checklist: pending.
+
 ## 2026-12-08 — `ui-design` sketch-note restyle (Session 4)
 | Check | Result |
 |-------|--------|

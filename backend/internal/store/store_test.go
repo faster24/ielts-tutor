@@ -4,6 +4,7 @@ import (
 	"context"
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 func TestSessionsSurviveReopen(t *testing.T) {
@@ -46,5 +47,39 @@ func TestSessionsSurviveReopen(t *testing.T) {
 	}
 	if one, _ := s.Sessions(ctx, 1); len(one) != 1 {
 		t.Fatalf("limit: %d", len(one))
+	}
+}
+
+func TestReadingAttempts(t *testing.T) {
+	ctx := context.Background()
+	s, err := Open(filepath.Join(t.TempDir(), "speak.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	now := time.Now()
+	id, err := s.SaveReadingAttempt(ctx, ReadingAttempt{TestID: "cam1-ac-1", Band: 6.5, Score: 28, Total: 40, CreatedAt: now, Attempt: []byte(`{"a":1}`)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.SaveReadingAttempt(ctx, ReadingAttempt{TestID: "cam1-gt-1", Band: 6, Score: 30, Total: 41, CreatedAt: now, Attempt: []byte(`{}`)}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.SaveReadingAttempt(ctx, ReadingAttempt{TestID: "x", Attempt: []byte(`nope`)}); err == nil {
+		t.Fatal("invalid JSON: want error")
+	}
+	one, err := s.ReadingAttempts(ctx, "cam1-ac-1", 10)
+	if err != nil || len(one) != 1 || one[0].Score != 28 || one[0].Attempt != nil {
+		t.Fatalf("filtered list %+v %v", one, err)
+	}
+	if all, _ := s.ReadingAttempts(ctx, "", 10); len(all) != 2 || all[0].TestID != "cam1-gt-1" {
+		t.Fatalf("all %+v", all)
+	}
+	got, ok, err := s.ReadingAttempt(ctx, id)
+	if err != nil || !ok || string(got.Attempt) != `{"a":1}` || got.Band != 6.5 {
+		t.Fatalf("get %+v %v %v", got, ok, err)
+	}
+	if _, ok, _ := s.ReadingAttempt(ctx, 999); ok {
+		t.Fatal("missing attempt found")
 	}
 }

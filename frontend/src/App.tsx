@@ -1,9 +1,14 @@
 import { useState } from 'react'
-import { BookOpen, MessageCircle, Mic } from 'lucide-react'
+import { BookOpen, BookOpenText, MessageCircle, Mic } from 'lucide-react'
 import ConversationPage from './pages/ConversationPage'
 import TopicListPage from './pages/TopicListPage'
+import ReadingListPage from './pages/ReadingListPage'
 
-const pages = { talk: { label: 'Free talk', Icon: Mic }, topics: { label: 'Topics', Icon: BookOpen } } as const
+const pages = {
+  talk: { label: 'Free talk', Icon: Mic },
+  topics: { label: 'Topics', Icon: BookOpen },
+  reading: { label: 'Reading', Icon: BookOpenText },
+} as const
 
 export default function App() {
   const [page, setPage] = useState<keyof typeof pages>('talk')
@@ -24,7 +29,7 @@ export default function App() {
           )
         })}
       </nav>
-      {page === 'talk' ? <ConversationPage /> : <TopicListPage />}
+      {page === 'talk' ? <ConversationPage /> : page === 'topics' ? <TopicListPage /> : <ReadingListPage />}
     </>
   )
 }

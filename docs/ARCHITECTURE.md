@@ -100,6 +100,12 @@ Every HTTP request logs `method`, `path`, `status` (+ `duration_ms` in Go). Leve
 | POST | `/api/topics/{id}/score` | JSON `{answers:[{qid, isFollowUp, question, transcript, features}]}` → `{topicId, topicTitle, overall, criteria:[{key,name,band,reason}], answers:[…, notes, better], disclaimer}`; 400/404/502. Scorer: `CLAUDE_SCORE_MODEL` (sonnet) | done |
 | GET | `/api/sessions` | `[{id, topicId, topicTitle, overall, createdAt}]` newest first (max 200) | done |
 | GET | `/api/sessions/{id}` | saved report (as returned by score); 404 | done |
+| GET | `/api/reading/tests` | `[{id, title, module, questionCount, attempts, bestBand}]` | done |
+| GET | `/api/reading/tests/{id}` | test without answers or explanations + `timeLimitSec`; 404 | done |
+| GET | `/api/reading/img/{name}` | figure PNG from `resources/reading/img`; 404 | done |
+| POST | `/api/reading/tests/{id}/submit` | `{answers:{n:text}, mode:exam\|practice, elapsedSec, overtime, annotations}` → graded attempt `{id, result:{score,total,band,parts,kinds,marks:[{n,given,correct,answer,explain}]}}`; saved to SQLite; 400/404/413/422 | done |
+| GET | `/api/reading/attempts[?test=]`, `/api/reading/attempts/{id}` | past attempts / one attempt (review) | done |
+| POST | `/api/reading/attempts/{id}/questions/{n}/explain` | "Ask more": `{explanation}` from Claude (haiku) using passage, key, the learner's answer; 404/502/503 | done |
 | GET | `/api/lessons` | `[{id, title, level, phraseCount}]` | planned |
 | GET | `/api/lessons/{id}` | lesson with phrases | planned |
 | GET | `/api/lessons/{id}/phrases/{phraseId}/audio` | `audio/wav` (cached) | planned |
@@ -110,6 +116,12 @@ Speech service (internal): `GET /health` (`models_loaded`) · `POST /synthesize 
 `POST /transcribe` (audio body) → `{text, duration_s, words: [{word, start, end, confidence}]}` · 400 bad input, 413, 415, 500.
 
 Measured on this machine (8 CPU, no GPU): ASR 0.9–2.4 s, Claude 3.1–3.2 s, TTS 4.5–5.9 s per reply → ~9–12 s per turn.
+
+## Reading tests (`internal/reading`)
+- Data: `scripts/convert-reading.py` rebuilds passages from the user's PDF (word positions, column by column) using hand-checked `cambridge-1.overrides.json` (pages, typos, question groups, figure crops) → `resources/reading/cambridge-1.json` + `img/`. `cmd/reading-explain` asks Claude once per question for the evidence quote + approach → `cambridge-1.explain.json`.
+- `reading.Load` validates at startup (numbering, options, answers in options, images, every quote found verbatim in its paragraph) — bad data stops the server.
+- Grading is Go only: normalised text (case, quotes, dashes, leading article), word limits, "choose N" groups in any order; band from separate Academic/GT tables scaled to /40. Answers and explanations never leave the server before submit.
+- Browser: draft (answers, flags, highlights/notes, timer) in `localStorage reading:draft:<id>`; exam mode = wall-clock deadline + auto-submit, practice mode = pause + overtime flag. Reader settings in `reading:settings`.
 
 ## Boundaries
 See [BOUNDARIES.md](BOUNDARIES.md).

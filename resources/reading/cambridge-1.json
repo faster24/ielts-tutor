@@ -1,0 +1,3637 @@
+{
+ "book": "Cambridge Practice Tests for IELTS 1 (Jakeman & McDowell, Cambridge University Press, 1996)",
+ "tests": [
+  {
+   "id": "cam1-ac-1",
+   "title": "Academic Test 1",
+   "module": "academic",
+   "parts": [
+    {
+     "title": "A spark, a flint: How fire leapt to life",
+     "paragraphs": [
+      {
+       "text": "The control of fire was the first and perhaps greatest of humanity’s steps towards a life-enhancing technology"
+      },
+      {
+       "text": "To early man, fire was a divine gift randomly delivered in the form of lightning, forest fire or burning lava. Unable to make flame for themselves, the earliest peoples probably stored fire by keeping slow burning logs alight or by carrying charcoal in pots."
+      },
+      {
+       "text": "How and where man learnt how to produce flame at will is unknown. It was probably a secondary invention, accidentally made during tool-making operations with wood or stone. Studies of primitive societies suggest that the earliest method of making fire was through friction. European peasants would insert a wooden drill in a round hole and rotate it briskly between their palms. This process could be speeded up by wrapping a cord around the drill and pulling on each end."
+      },
+      {
+       "text": "The Ancient Greeks used lenses or concave mirrors to concentrate the sun’s rays and burning glasses were also used by Mexican Aztecs and the Chinese."
+      },
+      {
+       "text": "Percussion methods of fire-lighting date back to Paleolithic times, when some Stone Age tool-makers discovered that chipping flints produced sparks. The technique became more efficient after the discovery of iron, about 5000 years ago. In Arctic North America, the Eskimos produced a slow-burning spark by striking quartz against iron pyrites, a compound that contains sulphur. The Chinese lit their fires by striking porcelain with bamboo. In Europe, the combination of steel, flint and tinder remained the main method of fire-lighting until the mid 19th century."
+      },
+      {
+       "text": "Fire-lighting was revolutionised by the discovery of phosphorus, isolated in 1669 by a German alchemist trying to transmute silver into gold. Impressed by the element’s combustibility, several 17th century chemists used it to manufacture fire-lighting devices, but the results were dangerously inflammable. With phosphorus costing the equivalent of several hundred pounds per ounce, the first matches were expensive."
+      },
+      {
+       "text": "The quest for a practical match really began after 1781 when a group of French chemists came up with the Phosphoric Candle or Ethereal Match, a sealed glass tube containing a twist of paper tipped with phosphorus. When the tube was broken, air rushed in, causing the phosphorus to self-combust. An even more hazardous device, popular in America, was the Instantaneous Light Box — a bottle filled with sulphuric acid into which splints treated with chemicals were dipped."
+      },
+      {
+       "text": "The first matches resembling those used today were made in 1827 by John Walker, an English pharmacist who borrowed the formula from a military rocket-maker called Congreve. Costing a shilling a box, Congreves were splints coated with sulphur and tipped with potassium chlorate. To light them, the user drew them quickly through folded glass paper."
+      },
+      {
+       "text": "Walker never patented his invention, and three years later it was copied by a Samuel Jones, who marketed his product as Lucifers. About the same time, a French chemistry student called Charles Sauria produced the first “strike-anywhere” match by substituting white phosphorus for the potassium chlorate in the Walker formula. However, since white phosphorus is a deadly poison, from 1845 match-makers exposed to its fumes succumbed to necrosis, a disease that eats away jaw-bones. It wasn’t until 1906 that the substance was eventually banned. That was 62 years after a Swedish chemist called Pasch had discovered non-toxic red or amorphous phosphorus, a development exploited commercially by Pasch’s compatriot J E Lundstrom in 1885. Lundstrom’s safety matches were safe because the red phosphorus was non-toxic; it was painted on to the striking surface instead of the match tip, which contained potassium chlorate with a relatively high ignition temperature of 182 degrees centigrade."
+      },
+      {
+       "text": "America lagged behind Europe in match technology and safety standards. It wasn’t until 1900 that the Diamond Match Company bought a French patent for safety matches — but the formula did not work properly in the different climatic conditions prevailing in America and it was another 11 years before scientists finally adapted the French patent for the US."
+      },
+      {
+       "text": "The Americans, however, can claim several “firsts” in match technology and marketing. In 1892 the Diamond Match Company pioneered book matches. The innovation didn’t catch on until after 1896, when a brewery had the novel idea of advertising its product in match books. Today book matches are the most widely used type in the US, with 90 percent handed out free by hotels, restaurants and others."
+      },
+      {
+       "text": "Other American innovations include an anti-afterglow solution to prevent the match from smouldering after it has been blown out; and the waterproof match, which lights after eight hours in water."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        1,
+        8
+       ],
+       "kind": "summary",
+       "type": "gap",
+       "title": "Early fire-lighting methods",
+       "rubric": "Complete the summary below. Choose your answers from the box. NB There are more words than spaces so you will not use them all. You may use any of the words more than once.",
+       "text": "Primitive societies saw fire as a heavenly gift (example). They tried to {1} burning logs or charcoal {2} that they could create fire themselves. It is suspected that the first man-made flames were produced by {3}.\nThe very first fire-lighting methods involved the creation of {4} by, for example, rapidly {5} a wooden stick in a round hole. The use of {6} or persistent chipping was also widespread in Europe and among other peoples such as the Chinese and {7}. European practice of this method continued until the 1850s {8} the discovery of phosphorus some years earlier.",
+       "options": [
+        {
+         "key": "Mexicans"
+        },
+        {
+         "key": "random"
+        },
+        {
+         "key": "rotating"
+        },
+        {
+         "key": "despite"
+        },
+        {
+         "key": "preserve"
+        },
+        {
+         "key": "realising"
+        },
+        {
+         "key": "sunlight"
+        },
+        {
+         "key": "lacking"
+        },
+        {
+         "key": "heavenly"
+        },
+        {
+         "key": "percussion"
+        },
+        {
+         "key": "chance"
+        },
+        {
+         "key": "friction"
+        },
+        {
+         "key": "unaware"
+        },
+        {
+         "key": "without"
+        },
+        {
+         "key": "make"
+        },
+        {
+         "key": "heating"
+        },
+        {
+         "key": "Eskimos"
+        },
+        {
+         "key": "surprised"
+        },
+        {
+         "key": "until"
+        },
+        {
+         "key": "smoke"
+        }
+       ],
+       "questions": [
+        {
+         "n": 1,
+         "answer": [
+          "preserve"
+         ]
+        },
+        {
+         "n": 2,
+         "answer": [
+          "unaware"
+         ]
+        },
+        {
+         "n": 3,
+         "answer": [
+          "chance"
+         ]
+        },
+        {
+         "n": 4,
+         "answer": [
+          "friction"
+         ]
+        },
+        {
+         "n": 5,
+         "answer": [
+          "rotating"
+         ]
+        },
+        {
+         "n": 6,
+         "answer": [
+          "percussion"
+         ]
+        },
+        {
+         "n": 7,
+         "answer": [
+          "Eskimos"
+         ]
+        },
+        {
+         "n": 8,
+         "answer": [
+          "despite"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        9,
+        15
+       ],
+       "kind": "matching",
+       "title": "Types of matches",
+       "rubric": "Look at the following notes that have been made about the matches described in Reading Passage 1. Decide which type of match (A-H) corresponds with each description. NB There are more matches than descriptions so you will not use them all. You may use any match more than once. Example: could be lit after soaking in water — H.",
+       "options": [
+        {
+         "key": "A",
+         "text": "the Ethereal Match"
+        },
+        {
+         "key": "B",
+         "text": "the Instantaneous Lightbox"
+        },
+        {
+         "key": "C",
+         "text": "Congreves"
+        },
+        {
+         "key": "D",
+         "text": "Lucifers"
+        },
+        {
+         "key": "E",
+         "text": "the first strike-anywhere match"
+        },
+        {
+         "key": "F",
+         "text": "Lundstrom’s safety match"
+        },
+        {
+         "key": "G",
+         "text": "book matches"
+        },
+        {
+         "key": "H",
+         "text": "waterproof matches"
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 9,
+         "text": "made using a less poisonous type of phosphorus",
+         "answer": [
+          "F"
+         ]
+        },
+        {
+         "n": 10,
+         "text": "identical to a previous type of match",
+         "answer": [
+          "D"
+         ]
+        },
+        {
+         "n": 11,
+         "text": "caused a deadly illness",
+         "answer": [
+          "E"
+         ]
+        },
+        {
+         "n": 12,
+         "text": "first to look like modern matches",
+         "answer": [
+          "C"
+         ]
+        },
+        {
+         "n": 13,
+         "text": "first matches used for advertising",
+         "answer": [
+          "G"
+         ]
+        },
+        {
+         "n": 14,
+         "text": "relied on an airtight glass container",
+         "answer": [
+          "A"
+         ]
+        },
+        {
+         "n": 15,
+         "text": "made with the help of an army design",
+         "answer": [
+          "C"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Zoo conservation programmes",
+     "paragraphs": [
+      {
+       "text": "One of London Zoo’s recent advertisements caused me some irritation, so patently did it distort reality. Headlined “Without zoos you might as well tell these animals to get stuffed”, it was bordered with illustrations of several endangered species and went on to extol the myth that without zoos like London Zoo these animals “will almost certainly disappear forever”. With the zoo world’s rather mediocre record on conservation, one might be forgiven for being slightly sceptical about such an advertisement."
+      },
+      {
+       "text": "Zoos were originally created as places of entertainment, and their suggested involvement with conservation didn’t seriously arise until about 30 years ago, when the Zoological Society of London held the first formal international meeting on the subject. Eight years later, a series of world conferences took place, entitled “The Breeding of Endangered Species”, and from this point onwards conservation became the zoo community’s buzzword. This commitment has now been clearly defined in The World Zoo Conservation Strategy (WZCS, September 1993), which although an important and welcome document does seem to be based on an unrealistic optimism about the nature of the zoo industry."
+      },
+      {
+       "text": "The WZCS estimates that there are about 10,000 zoos in the world, of which around 1,000 represent a core of quality collections capable of participating in co-ordinated conservation programmes. This is probably the document’s first failing, as I believe that 10,000 is a serious underestimate of the total number of places masquerading as zoological establishments. Of course it is difficult to get accurate data but, to put the issue into perspective, I have found that, in a year of working in Eastern Europe, I discover fresh zoos on almost a weekly basis."
+      },
+      {
+       "text": "The second flaw in the reasoning of the WZCS document is the naive faith it places in its 1,000 core zoos. One would assume that the calibre of these institutions would have been carefully examined, but it appears that the criterion for inclusion on this select list might merely be that the zoo is a member of a zoo federation or association. This might be a good starting point, working on the premise that members must meet certain standards, but again the facts don’t support the theory. The greatly respected American Association of Zoological Parks and Aquariums (AAZPA) has had extremely dubious members, and in the UK the Federation of Zoological Gardens of Great Britain and Ireland has occasionally had members that have been roundly censured in the national press. These include Robin Hill Adventure Park on the Isle of Wight, which many considered the most notorious collection of animals in the country. This establishment, which for years was protected by the Isle’s local council (which viewed it as a tourist amenity), was finally closed down following a damning report by a veterinary inspector appointed under the terms of the Zoo Licensing Act 1981. As it was always a collection of dubious repute, one is obliged to reflect upon the standards that the Zoo Federation sets when granting membership. The situation is even worse in developing countries where little money is available for redevelopment and it is hard to see a way of incorporating collections into the overall scheme of the WZCS."
+      },
+      {
+       "text": "Even assuming that the WZCS’s 1,000 core zoos are all of a high standard complete with scientific staff and research facilities, trained and dedicated keepers, accommodation that permits normal or natural behaviour, and a policy of co-operating fully with one another what might be the potential for conservation? Colin Tudge, author of Last Animals at the Zoo (Oxford University Press, 1992), argues that “if the world’s zoos worked together in co-operative breeding programmes, then even without further expansion they could save around 2,000 species of endangered land vertebrates’. This seems an extremely optimistic proposition from a man who must be aware of the failings and weaknesses of the zoo industry the man who, when a member of the council of London Zoo, had to persuade the zoo to devote more of its activities to conservation. Moreover, where are the facts to support such optimism?"
+      },
+      {
+       "text": "Today approximately 16 species might be said to have been “saved” by captive breeding programmes, although a number of these can hardly be looked upon as resounding successes. Beyond that, about a further 20 species are being seriously considered for zoo conservation programmes. Given that the international conference at London Zoo was held 30 years ago, this is pretty slow progress, and a long way off Tudge’s target of 2,000."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        16,
+        22
+       ],
+       "kind": "ynng",
+       "rubric": "Do the following statements agree with the views of the writer in Reading Passage 2? Example: London Zoo’s advertisements are poorly presented — NOT GIVEN.",
+       "type": "choice",
+       "options": [
+        {
+         "key": "YES",
+         "text": "if the statement agrees with the writer"
+        },
+        {
+         "key": "NO",
+         "text": "if the statement contradicts the writer"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "if it is impossible to say what the writer thinks about this"
+        }
+       ],
+       "questions": [
+        {
+         "n": 16,
+         "text": "London Zoo’s advertisements are dishonest.",
+         "answer": [
+          "YES"
+         ]
+        },
+        {
+         "n": 17,
+         "text": "Zoos made an insignificant contribution to conservation up until 30 years ago.",
+         "answer": [
+          "YES"
+         ]
+        },
+        {
+         "n": 18,
+         "text": "The WZCS document is not known in Eastern Europe.",
+         "answer": [
+          "NOT GIVEN"
+         ]
+        },
+        {
+         "n": 19,
+         "text": "Zoos in the WZCS select list were carefully inspected.",
+         "answer": [
+          "NO"
+         ]
+        },
+        {
+         "n": 20,
+         "text": "No-one knew how the animals were being treated at Robin Hill Adventure Park.",
+         "answer": [
+          "NO"
+         ]
+        },
+        {
+         "n": 21,
+         "text": "Colin Tudge was dissatisfied with the treatment of animals at London Zoo.",
+         "answer": [
+          "NOT GIVEN"
+         ]
+        },
+        {
+         "n": 22,
+         "text": "The number of successful zoo conservation programmes is unsatisfactory.",
+         "answer": [
+          "YES"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        23,
+        25
+       ],
+       "kind": "mcq",
+       "rubric": "Choose the appropriate letter A-D.",
+       "type": "mcq",
+       "questions": [
+        {
+         "n": 23,
+         "text": "What were the objectives of the WZCS document?",
+         "options": [
+          {
+           "key": "A",
+           "text": "to improve the calibre of zoos world-wide"
+          },
+          {
+           "key": "B",
+           "text": "to identify zoos suitable for conservation practice"
+          },
+          {
+           "key": "C",
+           "text": "to provide funds for zoos in underdeveloped countries"
+          },
+          {
+           "key": "D",
+           "text": "to list the endangered species of the world"
+          }
+         ],
+         "answer": [
+          "B"
+         ]
+        },
+        {
+         "n": 24,
+         "text": "Why does the writer refer to Robin Hill Adventure Park?",
+         "options": [
+          {
+           "key": "A",
+           "text": "to support the Isle of Wight local council"
+          },
+          {
+           "key": "B",
+           "text": "to criticise the 1981 Zoo Licensing Act"
+          },
+          {
+           "key": "C",
+           "text": "to illustrate a weakness in the WZCS document"
+          },
+          {
+           "key": "D",
+           "text": "to exemplify the standards in AAZPA zoos"
+          }
+         ],
+         "answer": [
+          "C"
+         ]
+        },
+        {
+         "n": 25,
+         "text": "What word best describes the writer’s response to Colin Tudge’s prediction on captive breeding programmes?",
+         "options": [
+          {
+           "key": "A",
+           "text": "disbelieving"
+          },
+          {
+           "key": "B",
+           "text": "impartial"
+          },
+          {
+           "key": "C",
+           "text": "prejudiced"
+          },
+          {
+           "key": "D",
+           "text": "accepting"
+          }
+         ],
+         "answer": [
+          "A"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        26,
+        28
+       ],
+       "kind": "multi",
+       "pick": 3,
+       "title": "List of factors",
+       "rubric": "The writer mentions a number of factors which lead him to doubt the value of the WZCS document. Which THREE of the following factors are mentioned? Choose THREE letters A-F (any order).",
+       "options": [
+        {
+         "key": "A",
+         "text": "the number of unregistered zoos in the world"
+        },
+        {
+         "key": "B",
+         "text": "the lack of money in developing countries"
+        },
+        {
+         "key": "C",
+         "text": "the actions of the Isle of Wight local council"
+        },
+        {
+         "key": "D",
+         "text": "the failure of the WZCS to examine the standards of the “core zoos”"
+        },
+        {
+         "key": "E",
+         "text": "the unrealistic aim of the WZCS in view of the number of species “saved” to date"
+        },
+        {
+         "key": "F",
+         "text": "the policies of WZCS zoo managers"
+        }
+       ],
+       "type": "multi",
+       "questions": [
+        {
+         "n": 26,
+         "answer": [
+          "A"
+         ]
+        },
+        {
+         "n": 27,
+         "answer": [
+          "D"
+         ]
+        },
+        {
+         "n": 28,
+         "answer": [
+          "E"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Architecture - Reaching for the Sky",
+     "paragraphs": [
+      {
+       "text": "Architecture is the art and science of designing buildings and structures. A building reflects the scientific and technological achievements of the age as well as the ideas and aspirations of the designer and client. The appearance of individual buildings, however, is often controversial."
+      },
+      {
+       "text": "The use of an architectural style cannot be said to start or finish on a specific date. Neither is it possible to say exactly what characterises a particular movement. But the origins of what is now generally known as modern architecture can be traced back to the social and technological changes of the 18th and 19th centuries."
+      },
+      {
+       "text": "Instead of using timber, stone and traditional building techniques, architects began to explore ways of creating buildings by using the latest technology and materials such as steel, glass and concrete strengthened steel bars, known as reinforced concrete. Technological advances also helped bring about the decline of rural industries and an increase in urban populations as people moved to the towns to work in the new factories. Such rapid and uncontrolled growth helped to turn parts of cities into slums."
+      },
+      {
+       "text": "By the 1920s architects throughout Europe were reacting against the conditions created by industrialisation. A new style of architecture emerged to reflect more idealistic notions for the future. It was made possible by new materials and construction techniques and was known as Modernism."
+      },
+      {
+       "text": "By the 1930s many buildings emerging from this movement were designed in the International Style. This was largely characterised by the bold use of new materials and simple, geometric forms, often with white walls supported by stilt-like pillars. These were stripped of unnecessary decoration that would detract from their primary purpose — to be used or lived in."
+      },
+      {
+       "text": "Walter Gropius, Charles Jeanneret (better known as Le Corbusier) and Ludwig Mies van der Rohe were among the most influential of the many architects who contributed to the development of Modernism in the first half of the century. But the economic depression of the 1930s and the second world war (1939-45) prevented their ideas from being widely realised until the economic conditions improved and war-torn cities had to be rebuilt. By the 1950s, the International Style had developed into a universal approach to building, which standardised the appearance of new buildings in cities across the world."
+      },
+      {
+       "text": "Unfortunately, this Modernist interest in geometric simplicity and function became exploited for profit. The rediscovery of quick-and-easy-to-handle reinforced concrete and an improved ability to prefabricate building sections meant that builders could meet the budgets of commissioning authorities and handle a renewed demand for development quickly and cheaply. But this led to many badly designed buildings, which discredited the original aims of Modernism."
+      },
+      {
+       "text": "Influenced by Le Corbusier’s ideas on town planning, every large British city built multi-storey housing estates in the 1960s. Mass-produced, low-cost high-rises seemed to offer a solution to the problem of housing a growing inner-city population. But far from meeting human needs, the new estates often proved to be windswept deserts lacking essential social facilities and services. Many of these buildings were poorly designed and constructed and have since been demolished."
+      },
+      {
+       "text": "By the 1970s, a new respect for the place of buildings within the existing townscape arose. Preserving historic buildings or keeping only their facades (or fronts) grew common. Architects also began to make more use of building styles and materials that were traditional to the area. The architectural style usually referred to as High Tech was also emerging. It celebrated scientific and engineering achievements by openly parading the sophisticated techniques used in construction. Such buildings are commonly made of metal and glass; examples are Stansted airport and the Lloyd’s building in London."
+      },
+      {
+       "text": "Disillusionment at the failure of many of the poor imitations of Modernist architecture led to interest in various styles and ideas from the past and present. By the 1980s the coexistence of different styles of architecture in the same building became known as Post Modern. Other architects looked back to the classical tradition. The trend in architecture now favours smaller scale building design that reflects a growing public awareness of environmental issues such as energy efficiency. Like the Modernists, people today recognise that a well designed environment improves the quality of life but is not necessarily achieved by adopting one well defined style of architecture."
+      },
+      {
+       "text": "Twentieth century architecture will mainly be remembered for its tall buildings. They have been made possible by the development of light steel frames and safe passenger lifts. They originated in the US over a century ago to help meet the demand for more economical use of land. As construction techniques improved, the skyscraper became a reality."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        29,
+        35
+       ],
+       "kind": "table",
+       "type": "gap",
+       "maxWords": 3,
+       "rubric": "Complete the table below using information from Reading Passage 3. Write NO MORE THAN THREE WORDS for each answer.",
+       "table": [
+        [
+         "Period",
+         "Style of period",
+         "Building materials",
+         "Characteristics"
+        ],
+        [
+         "Before 18th century",
+         "traditional (example)",
+         "{29}",
+         ""
+        ],
+        [
+         "1920s",
+         "introduction of {30}",
+         "steel, glass and concrete",
+         "exploration of latest technology"
+        ],
+        [
+         "1930s - 1950s",
+         "{31}",
+         "",
+         "geometric forms"
+        ],
+        [
+         "1960s",
+         "decline of Modernism",
+         "pre-fabricated sections",
+         "{32}"
+        ],
+        [
+         "1970s",
+         "end of Modernist era",
+         "traditional materials",
+         "{33} of historic buildings"
+        ],
+        [
+         "1970s",
+         "beginning of {34} era",
+         "metal and glass",
+         "sophisticated techniques paraded"
+        ],
+        [
+         "1980s",
+         "Post-Modernism",
+         "",
+         "{35}"
+        ]
+       ],
+       "questions": [
+        {
+         "n": 29,
+         "answer": [
+          "timber and stone"
+         ]
+        },
+        {
+         "n": 30,
+         "answer": [
+          "Modernism"
+         ]
+        },
+        {
+         "n": 31,
+         "answer": [
+          "International style"
+         ]
+        },
+        {
+         "n": 32,
+         "answer": [
+          "badly designed buildings",
+          "multi-storey housing",
+          "mass-produced, low-cost high-rises"
+         ]
+        },
+        {
+         "n": 33,
+         "answer": [
+          "preservation"
+         ]
+        },
+        {
+         "n": 34,
+         "answer": [
+          "High-Tech"
+         ]
+        },
+        {
+         "n": 35,
+         "answer": [
+          "co-existence of styles",
+          "different styles together",
+          "styles mixed"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        36,
+        40
+       ],
+       "kind": "matching",
+       "title": "List B: Effects",
+       "rubric": "Reading Passage 3 describes a number of cause and effect relationships. Match each Cause (36-40) in List A with its Effect (A-H) in List B. NB There are more effects in List B than you will need. You may use any effect more than once.",
+       "options": [
+        {
+         "key": "A",
+         "text": "The quality of life is improved."
+        },
+        {
+         "key": "B",
+         "text": "Architecture reflects the age."
+        },
+        {
+         "key": "C",
+         "text": "A number of these have been knocked down."
+        },
+        {
+         "key": "D",
+         "text": "Light steel frames and lifts are developed."
+        },
+        {
+         "key": "E",
+         "text": "Historical buildings are preserved."
+        },
+        {
+         "key": "F",
+         "text": "All decoration is removed."
+        },
+        {
+         "key": "G",
+         "text": "Parts of cities become slums."
+        },
+        {
+         "key": "H",
+         "text": "Modernist ideas cannot be put into practice until the second half of the 20th century."
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 36,
+         "text": "A rapid movement of people from rural areas to cities is triggered by technological advance.",
+         "answer": [
+          "G"
+         ]
+        },
+        {
+         "n": 37,
+         "text": "Buildings become simple and functional.",
+         "answer": [
+          "F"
+         ]
+        },
+        {
+         "n": 38,
+         "text": "An economic depression and the second world war hit Europe.",
+         "answer": [
+          "H"
+         ]
+        },
+        {
+         "n": 39,
+         "text": "Multi-storey housing estates are built according to contemporary ideas on town planning.",
+         "answer": [
+          "C"
+         ]
+        },
+        {
+         "n": 40,
+         "text": "Less land must be used for building.",
+         "answer": [
+          "D"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam1-ac-2",
+   "title": "Academic Test 2",
+   "module": "academic",
+   "parts": [
+    {
+     "title": "Right and left-handedness in humans",
+     "paragraphs": [
+      {
+       "text": "Why do humans, virtually alone among all animal species, display a distinct left or right-handedness? Not even our closest relatives among the apes possess such decided lateral asymmetry, as psychologists call it. Yet about 90 per cent of every human population that has ever lived appears to have been right-handed. Professor Bryan Turner at Deakin University has studied the research literature on left-handedness and found that handedness goes with sidedness. So nine out of ten people are right-handed and eight are right-footed. He noted that this distinctive asymmetry in the human population is itself systematic. “Humans think in categories: black and white, up and down, left and right. It’s a system of signs that enables us to categorise phenomena that are essentially ambiguous.’"
+      },
+      {
+       "text": "Research has shown that there is a genetic or inherited element to handedness. But while left-handedness tends to run in families, neither left nor right handers will automatically produce off-spring with the same handedness; in fact about 6 per cent of children with two right-handed parents will be left-handed. However, among two left-handed parents, perhaps 40 per cent of the children will also be left-handed. With one right and one left-handed parent, 15 to 20 per cent of the offspring will be left-handed. Even among identical twins who have exactly the same genes, one in six pairs will differ in their handedness."
+      },
+      {
+       "text": "What then makes people left-handed if it is not simply genetic? Other factors must be at work and researchers have turned to the brain for clues. In the 1860s the French surgeon and anthropologist, Dr Paul Broca, made the remarkable finding that patients who had lost their powers of speech as a result of a stroke (a blood clot in the brain) had paralysis of the right half of their body. He noted that since the left hemisphere of the brain controls the right half of the body, and vice versa, the brain damage must have been in the brain’s left hemisphere. Psychologists now believe that among right-handed people, probably 95 per cent have their language centre in the left hemisphere, while 5 per cent have right-sided language. Left-handers, however, do not show the reverse pattern but instead a majority also have their language in the left hemisphere. Some 30 per cent have right hemisphere language."
+      },
+      {
+       "text": "Dr Brinkman, a brain researcher at the Australian National University in Canberra, has suggested that evolution of speech went with right-handed preference. According to Brinkman, as the brain evolved, one side became specialised for fine control of movement (necessary for producing speech) and along with this evolution came right-hand preference. According to Brinkman, most left-handers have left hemisphere dominance but also some capacity in the right hemisphere. She has observed that if a left-handed person is brain-damaged in the left hemisphere, the recovery of speech is quite often better and this is explained by the fact that left-handers have a more bilateral speech function."
+      },
+      {
+       "text": "In her studies of macaque monkeys, Brinkman has noticed that primates (monkeys) seem to learn a hand preference from their mother in the first year of life but this could be one hand or the other. In humans, however, the specialisation in function of the two hemispheres results in anatomical differences: areas that are involved with the production of speech are usually larger on the left side than on the right. Since monkeys have not acquired the art of speech, one would not expect to see such a variation but Brinkman claims to have discovered a trend in monkeys towards the asymmetry that is evident in the human brain."
+      },
+      {
+       "text": "Two American researchers, Geschwind and Galaburda, studied the brains of human embryos and discovered that the left-right asymmetry exists before birth. But as the brain develops, a number of things can affect it. Every brain is initially female in its organisation and it only becomes a male brain when the male foetus begins to secrete hormones. Geschwind and Galaburda knew that different parts of the brain mature at different rates; the right hemisphere develops first, then the left. Moreover, a girl’s brain develops somewhat faster than that of a boy. So, if something happens to the brain’s development during pregnancy, it is more likely to be affected in a male and the hemisphere more likely to be involved is the left. The brain may become less lateralised and this in turn could result in left-handedness and the development of certain superior skills that have their origins in the left hemisphere such as logic, rationality and abstraction. It should be no surprise then that among mathematicians and architects, left-handers tend to be more common and there are more left-handed males than females."
+      },
+      {
+       "text": "The results of this research may be some consolation to left-handers who have for centuries lived in a world designed to suit right-handed people. However, what is alarming, according to Mr. Charles Moore, a writer and journalist, is the way the word “right” reinforces its own virtue. Subliminally he says, language tells people to think that anything on the right can be trusted while anything on the left is dangerous or even sinister. We speak of left-handed compliments and according to Moore, “it is no coincidence that left-handed children, forced to use their right hand, often develop a stammer as they are robbed of their freedom of speech”. However, as more research is undertaken on the causes of left-handedness, attitudes towards left-handed people are gradually changing for the better. Indeed when the champion tennis player Ivan Lendl was asked what the single thing was that he would choose in order to improve his game, he said he would like to become a left-hander."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        1,
+        7
+       ],
+       "kind": "matching",
+       "title": "People",
+       "rubric": "Use the information in the text to match the people (listed A-E) with the opinions (listed 1-7). Some people match more than one opinion. Example: Monkeys do not show a species-specific preference for left- or right-handedness — B.",
+       "options": [
+        {
+         "key": "A",
+         "text": "Dr Broca"
+        },
+        {
+         "key": "B",
+         "text": "Dr Brinkman"
+        },
+        {
+         "key": "C",
+         "text": "Geschwind and Galaburda"
+        },
+        {
+         "key": "D",
+         "text": "Charles Moore"
+        },
+        {
+         "key": "E",
+         "text": "Professor Turner"
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 1,
+         "text": "Human beings started to show a preference for right-handedness when they first developed language.",
+         "answer": [
+          "B"
+         ]
+        },
+        {
+         "n": 2,
+         "text": "Society is prejudiced against left-handed people.",
+         "answer": [
+          "D"
+         ]
+        },
+        {
+         "n": 3,
+         "text": "Boys are more likely to be left-handed.",
+         "answer": [
+          "C"
+         ]
+        },
+        {
+         "n": 4,
+         "text": "After a stroke, left-handed people recover their speech more quickly than right-handed people.",
+         "answer": [
+          "B"
+         ]
+        },
+        {
+         "n": 5,
+         "text": "People who suffer strokes on the left side of the brain usually lose their power of speech.",
+         "answer": [
+          "A"
+         ]
+        },
+        {
+         "n": 6,
+         "text": "The two sides of the brain develop different functions before birth.",
+         "answer": [
+          "C"
+         ]
+        },
+        {
+         "n": 7,
+         "text": "Asymmetry is a common feature of the human body.",
+         "answer": [
+          "E"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        8,
+        10
+       ],
+       "kind": "table",
+       "type": "gap",
+       "rubric": "Using the information in the passage, complete the table below.",
+       "table": [
+        [
+         "Parents",
+         "Percentage of children left-handed"
+        ],
+        [
+         "One parent left-handed, one parent right-handed",
+         "{8}"
+        ],
+        [
+         "Both parents left-handed",
+         "{9}"
+        ],
+        [
+         "Both parents right-handed",
+         "{10}"
+        ]
+       ],
+       "questions": [
+        {
+         "n": 8,
+         "answer": [
+          "15-20%",
+          "15-20",
+          "15 to 20%",
+          "15 to 20",
+          "15-20 per cent",
+          "15 to 20 per cent"
+         ]
+        },
+        {
+         "n": 9,
+         "answer": [
+          "40%",
+          "40",
+          "40 per cent"
+         ]
+        },
+        {
+         "n": 10,
+         "answer": [
+          "6%",
+          "6",
+          "6 per cent"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        11,
+        12
+       ],
+       "kind": "mcq",
+       "rubric": "Choose the appropriate letter A-D.",
+       "type": "mcq",
+       "questions": [
+        {
+         "n": 11,
+         "text": "A study of monkeys has shown that",
+         "options": [
+          {
+           "key": "A",
+           "text": "monkeys are not usually right-handed."
+          },
+          {
+           "key": "B",
+           "text": "monkeys display a capacity for speech."
+          },
+          {
+           "key": "C",
+           "text": "monkey brains are smaller than human brains."
+          },
+          {
+           "key": "D",
+           "text": "monkey brains are asymmetric."
+          }
+         ],
+         "answer": [
+          "D"
+         ]
+        },
+        {
+         "n": 12,
+         "text": "According to the writer, left-handed people",
+         "options": [
+          {
+           "key": "A",
+           "text": "will often develop a stammer."
+          },
+          {
+           "key": "B",
+           "text": "have undergone hardship for years."
+          },
+          {
+           "key": "C",
+           "text": "are untrustworthy."
+          },
+          {
+           "key": "D",
+           "text": "are good tennis players."
+          }
+         ],
+         "answer": [
+          "B"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Migratory Beekeeping",
+     "paragraphs": [
+      {
+       "text": "Taking Wing",
+       "heading": true
+      },
+      {
+       "text": "To eke out a full-time living from their honeybees, about half the nation’s 2,000 commercial beekeepers pull up stakes each spring, migrating north to find more flowers for their bees. Besides turning floral nectar into honey, these hardworking insects also pollinate crops for farmers - for a fee. As autumn approaches, the beekeepers pack up their hives and go south, scrambling for pollination contracts in hot spots like California’s fertile Central Valley."
+      },
+      {
+       "text": "Of the 2,000 commercial beekeepers in the United States about half migrate. This pays off in two ways. Moving north in the summer and south in the winter lets bees work a longer blooming season, making more honey — and money — for their keepers. Second, beekeepers can carry their hives to farmers who need bees to pollinate their crops. Every spring a migratory beekeeper in California may move up to 160 million bees to flowering fields in Minnesota and every winter his family may haul the hives back to California, where farmers will rent the bees to pollinate almond and cherry trees."
+      },
+      {
+       "text": "Migratory beekeeping is nothing new. The ancient Egyptians moved clay hives, probably on rafts, down the Nile to follow the bloom and nectar flow as it moved toward Cairo. In the 1880s North American beekeepers experimented with the same idea, moving bees on barges along the Mississippi and on waterways in Florida, but their lighter, wooden hives kept falling into the water. Other keepers tried the railroad and horse-drawn wagons, but that didn’t prove practical. Not until the 1920s when cars and trucks became affordable and roads improved, did migratory beekeeping begin to catch on."
+      },
+      {
+       "text": "For the Californian beekeeper, the pollination season begins in February. At this time, the beehives are in particular demand by farmers who have almond groves; they need two hives an acre. For the three-week long bloom, beekeepers can hire out their hives for $32 each. It’s a bonanza for the bees too. Most people consider almond honey too bitter to eat so the bees get to keep it for themselves."
+      },
+      {
+       "text": "By early March it is time to move the bees. It can take up to seven nights to pack the 4,000 or so hives that a beekeeper may own. These are not moved in the middle of the day because too many of the bees would end up homeless. But at night, the hives are stacked onto wooden pallets, back-to-back in sets of four, and lifted onto a truck. It is not necessary to wear gloves or a beekeeper’s veil because the hives are not being opened and the bees should remain relatively quiet. Just in case some are still lively, bees can be pacified with a few puffs of smoke blown into each hive’s narrow entrance."
+      },
+      {
+       "text": "In their new location, the beekeeper will pay the farmer to allow his bees to feed in such places as orange groves. The honey produced here is fragrant and sweet and can be sold by the beekeepers. To encourage the bees to produce as much honey as possible during this period, the beekeepers open the hives and stack extra boxes called supers on top. These temporary hive extensions contain frames of empty comb for the bees to fill with honey. In the brood chamber below, the bees will stash honey to eat later. To prevent the queen from crawling up to the top and laying eggs, a screen can be inserted between the brood chamber and the supers. Three weeks later the honey can be gathered."
+      },
+      {
+       "text": "Foul smelling chemicals are often used to irritate the bees and drive them down into the hive’s bottom boxes, leaving the honey-filled supers more or less bee free. These can then be pulled off the hive. They are heavy with honey and may weigh up to 90 pounds each. The supers are taken to a warehouse. In the extracting room, the frames are lifted out and lowered into an “uncapper” where rotating blades shave away the wax that covers each cell. The uncapped frames are put in a carousel that sits on the bottom of a large stainless steel drum. The carousel is filled to capacity with 72 frames. A switch is flipped and the frames begin to whirl at 300 revolutions per minute; centrifugal force throws the honey out of the combs. Finally the honey is poured into barrels for shipment."
+      },
+      {
+       "text": "After this, approximately a quarter of the hives weakened by disease, mites, or an ageing or dead queen, will have to be replaced. To create new colonies, a healthy double hive, teeming with bees, can be separated into two boxes. One half will hold the queen and a young, already mated queen can be put in the other half, to make two hives from one. By the time the flowers bloom, the new queens will be laying eggs, filling each hive with young worker bees. The beekeeper’s family will then migrate with them to their summer location."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        13,
+        19
+       ],
+       "kind": "flowchart",
+       "type": "gap",
+       "title": "Beekeeper movements",
+       "rubric": "The flow chart below outlines the movements of the migratory beekeeper as described in Reading Passage 2. Complete the flow chart. Choose your answers from the box.",
+       "text": "In February, Californian farmers hire bees to help pollinate (example) almond trees.\nIn March, beekeepers {13} for migration at night when the hives are {14} and the bees are generally tranquil. A little {15} can ensure that this is the case.\nThey transport their hives to orange groves where farmers {16} beekeepers for placing them on their land. Here the bees make honey.\nAfter three weeks, the supers can be taken to a warehouse where {17} are used to remove the wax and extract the honey from the {18}.\nAfter the honey collection, the old hives are rejected. Good double hives are {19} and re-queened and the beekeeper transports them to their summer base.",
+       "options": [
+        {
+         "key": "smoke"
+        },
+        {
+         "key": "chemicals"
+        },
+        {
+         "key": "pay"
+        },
+        {
+         "key": "barrels"
+        },
+        {
+         "key": "protection"
+        },
+        {
+         "key": "charge"
+        },
+        {
+         "key": "set off"
+        },
+        {
+         "key": "light"
+        },
+        {
+         "key": "split"
+        },
+        {
+         "key": "pollinate"
+        },
+        {
+         "key": "machines"
+        },
+        {
+         "key": "supers"
+        },
+        {
+         "key": "combs"
+        },
+        {
+         "key": "screen"
+        },
+        {
+         "key": "prepare"
+        },
+        {
+         "key": "full"
+        },
+        {
+         "key": "empty"
+        },
+        {
+         "key": "queens"
+        }
+       ],
+       "questions": [
+        {
+         "n": 13,
+         "answer": [
+          "prepare"
+         ]
+        },
+        {
+         "n": 14,
+         "answer": [
+          "full"
+         ]
+        },
+        {
+         "n": 15,
+         "answer": [
+          "smoke"
+         ]
+        },
+        {
+         "n": 16,
+         "answer": [
+          "charge"
+         ]
+        },
+        {
+         "n": 17,
+         "answer": [
+          "machines"
+         ]
+        },
+        {
+         "n": 18,
+         "answer": [
+          "combs"
+         ]
+        },
+        {
+         "n": 19,
+         "answer": [
+          "split"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        20,
+        23
+       ],
+       "kind": "diagram",
+       "type": "gap",
+       "maxWords": 2,
+       "title": "A beehive",
+       "rubric": "Label the diagram below. Choose ONE OR TWO WORDS from the Reading Passage for each answer.",
+       "image": "cam1-ac-2-q20.png",
+       "questions": [
+        {
+         "n": 20,
+         "answer": [
+          "cells",
+          "hexagonal cells",
+          "comb"
+         ]
+        },
+        {
+         "n": 21,
+         "answer": [
+          "frames",
+          "frames of comb"
+         ]
+        },
+        {
+         "n": 22,
+         "answer": [
+          "screen"
+         ]
+        },
+        {
+         "n": 23,
+         "answer": [
+          "brood chamber"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        24,
+        27
+       ],
+       "kind": "ynng",
+       "options": [
+        {
+         "key": "YES",
+         "text": "if the statement agrees with the information given"
+        },
+        {
+         "key": "NO",
+         "text": "if the statement contradicts the information given"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "if there is no information about this"
+        }
+       ],
+       "rubric": "Do the following statements agree with the information given in Reading Passage 2?",
+       "type": "choice",
+       "questions": [
+        {
+         "n": 24,
+         "text": "The Egyptians keep bees on the banks of the Nile.",
+         "answer": [
+          "NOT GIVEN"
+         ]
+        },
+        {
+         "n": 25,
+         "text": "First attempts at migratory beekeeping in America were unsuccessful.",
+         "answer": [
+          "YES"
+         ]
+        },
+        {
+         "n": 26,
+         "text": "Bees keep honey for themselves in the bottom of the hive.",
+         "answer": [
+          "YES"
+         ]
+        },
+        {
+         "n": 27,
+         "text": "The honey is spun to make it liquid.",
+         "answer": [
+          "NO"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Tourism",
+     "paragraphs": [
+      {
+       "label": "A",
+       "text": "Tourism, holidaymaking and travel are these days more significant social phenomena than most commentators have considered. On the face of it there could not be a more trivial subject for a book. And indeed, since social scientists have had considerable difficulty explaining weightier topics such as work or politics, it might be thought that they would have great difficulties in accounting for more trivial phenomena such as holidaymaking. However, there are interesting parallels with the study of deviance. This involves the investigation of bizarre and idiosyncratic social practices which happen to be defined as deviant in some societies but not necessarily in others. The assumption is that the investigation of deviance can reveal interesting and significant aspects of normal societies. It could be said that a similar analysis can be applied to tourism."
+      },
+      {
+       "label": "B",
+       "text": "Tourism is a leisure activity which presupposes its opposite, namely regulated and organised work. It is one manifestation of how work and leisure are organised as separate and regulated spheres of social practice in modern societies. Indeed, acting as a tourist is one of the defining characteristics of being “modern” and the popular concept of tourism is that it is organised within particular places and occurs for regularised periods of time. Tourist relationships arise from a movement of people to and their stay in various destinations. This necessarily involves some movement, that is the journey, and a period of stay in a new place or places. The journey and the stay are by definition outside the normal places of residence and work and are of a short term and temporary nature and there is a clear intention to return “home” within a relatively short period of time."
+      },
+      {
+       "label": "C",
+       "text": "A substantial proportion of the population of modern societies engages in such tourist practices; new socialised forms of provision have developed in order to cope with the mass character of the gazes of tourists as opposed to the individual character of travel. Places are chosen to be visited and be gazed upon because there is an anticipation, especially through daydreaming and fantasy, of intense pleasures, either on a different scale or involving different senses from those customarily encountered. Such anticipation is constructed and sustained through a variety of non-tourist practices such as films, TV, literature, magazines, records and videos, which construct and reinforce this daydreaming."
+      },
+      {
+       "label": "D",
+       "text": "Tourists tend to visit features of landscape and townscape which separate them off from everyday experience. Such aspects are viewed because they are taken to be in some sense out of the ordinary. The viewing of these tourist sights often involves different forms of social patterning with a much greater sensitivity to visual elements of landscape or townscape than is normally found in everyday life. People linger over these sights in a way that they would not normally do in their home environment and the vision is objectified or captured through photographs, postcards, films and so on, which enable the memory to be endlessly reproduced and recaptured."
+      },
+      {
+       "label": "E",
+       "text": "One of the earliest dissertations on the subject of tourism is Boorstin’s analysis of the pseudo-event (1964), where he argues that contemporary Americans cannot experience “reality” directly but thrive on “pseudo-events”. Isolated from the host environment and the local people, the mass tourist travels in guided groups and finds pleasure in inauthentic contrived attractions gullibly enjoying the pseudo events and disregarding the real world outside. Over time, the images generated of different tourist sights come to constitute a closed self-perpetuating system of illusions which provide the tourist with the basis for selecting and evaluating potential places to visit. Such visits are made, says Boorstin, within the “environmental bubble” of the familiar American-style hotel, which insulates the tourist from the strangeness of the host environment."
+      },
+      {
+       "label": "F",
+       "text": "To service the burgeoning tourist industry, an array of professionals has developed who attempt to reproduce ever-new objects for the tourist to look at. These objects or places are located in a complex and changing hierarchy. This depends upon the interplay between, on the one hand, competition between interests involved in the provision of such objects and, on the other hand, changing class, gender, and generational distinctions of taste within the potential population of visitors. It has been said that to be a tourist is one of the characteristics of the “modern experience”. Not to go away is like not possessing a car or a nice house. Travel is a marker of status in modern societies and is also thought to be necessary for good health. The role of the professional, therefore, is to cater for the needs and tastes of the tourists in accordance with their class and overall expectations."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        28,
+        32
+       ],
+       "kind": "headings",
+       "title": "List of headings",
+       "rubric": "Reading Passage 3 has 6 paragraphs (A-F). Choose the most suitable heading for each paragraph from the list of headings. Paragraph D has been done for you as an example (ix). NB There are more headings than paragraphs. You may use any heading more than once.",
+       "options": [
+        {
+         "key": "i",
+         "text": "The politics of tourism"
+        },
+        {
+         "key": "ii",
+         "text": "The cost of tourism"
+        },
+        {
+         "key": "iii",
+         "text": "Justifying the study of tourism"
+        },
+        {
+         "key": "iv",
+         "text": "Tourism contrasted with travel"
+        },
+        {
+         "key": "v",
+         "text": "The essence of modern tourism"
+        },
+        {
+         "key": "vi",
+         "text": "Tourism versus leisure"
+        },
+        {
+         "key": "vii",
+         "text": "The artificiality of modern tourism"
+        },
+        {
+         "key": "viii",
+         "text": "The role of modern tour guides"
+        },
+        {
+         "key": "ix",
+         "text": "Creating an alternative to the everyday experience"
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 28,
+         "text": "Paragraph A",
+         "answer": [
+          "iii"
+         ]
+        },
+        {
+         "n": 29,
+         "text": "Paragraph B",
+         "answer": [
+          "v"
+         ]
+        },
+        {
+         "n": 30,
+         "text": "Paragraph C",
+         "answer": [
+          "iv"
+         ]
+        },
+        {
+         "n": 31,
+         "text": "Paragraph E",
+         "answer": [
+          "vii"
+         ]
+        },
+        {
+         "n": 32,
+         "text": "Paragraph F",
+         "answer": [
+          "viii"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        33,
+        37
+       ],
+       "kind": "ynng",
+       "rubric": "Do the following statements agree with the views of the writer in Reading Passage 3? Example: People who can’t afford to travel watch films and TV — NOT GIVEN.",
+       "type": "choice",
+       "options": [
+        {
+         "key": "YES",
+         "text": "if the statement agrees with the writer"
+        },
+        {
+         "key": "NO",
+         "text": "if the statement contradicts the writer"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "if it is impossible to say what the writer thinks about this"
+        }
+       ],
+       "questions": [
+        {
+         "n": 33,
+         "text": "Tourism is a trivial subject.",
+         "answer": [
+          "NO"
+         ]
+        },
+        {
+         "n": 34,
+         "text": "An analysis of deviance can act as a model for the analysis of tourism.",
+         "answer": [
+          "YES"
+         ]
+        },
+        {
+         "n": 35,
+         "text": "Tourists usually choose to travel overseas.",
+         "answer": [
+          "NOT GIVEN"
+         ]
+        },
+        {
+         "n": 36,
+         "text": "Tourists focus more on places they visit than those at home.",
+         "answer": [
+          "YES"
+         ]
+        },
+        {
+         "n": 37,
+         "text": "Tour operators try to cheat tourists.",
+         "answer": [
+          "NOT GIVEN"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        38,
+        41
+       ],
+       "kind": "matching",
+       "title": "List of phrases",
+       "rubric": "Choose one phrase (A-H) from the list of phrases to complete each key point. The completed sentences should be an accurate summary of points made by the writer. NB There are more phrases than sentences. You may use any phrase more than once.",
+       "options": [
+        {
+         "key": "A",
+         "text": "local people and their environment."
+        },
+        {
+         "key": "B",
+         "text": "the expectations of tourists."
+        },
+        {
+         "key": "C",
+         "text": "the phenomena of holidaymaking."
+        },
+        {
+         "key": "D",
+         "text": "the distinction we make between work and leisure."
+        },
+        {
+         "key": "E",
+         "text": "the individual character of travel."
+        },
+        {
+         "key": "F",
+         "text": "places seen in everyday life."
+        },
+        {
+         "key": "G",
+         "text": "photographs which recapture our holidays."
+        },
+        {
+         "key": "H",
+         "text": "sights designed specially for tourists."
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 38,
+         "text": "Our concept of tourism arises from …",
+         "answer": [
+          "D"
+         ]
+        },
+        {
+         "n": 39,
+         "text": "The media can be used to enhance …",
+         "answer": [
+          "B"
+         ]
+        },
+        {
+         "n": 40,
+         "text": "People view tourist landscapes in a different way from …",
+         "answer": [
+          "F"
+         ]
+        },
+        {
+         "n": 41,
+         "text": "Group tours encourage participants to look at …",
+         "answer": [
+          "H"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam1-ac-3",
+   "title": "Academic Test 3",
+   "module": "academic",
+   "parts": [
+    {
+     "title": "Spoken Corpus Comes to Life",
+     "paragraphs": [
+      {
+       "label": "A",
+       "text": "The compiling of dictionaries has been historically the provenance of studious professorial types - usually bespectacled - who love to pore over weighty tomes and make pronouncements on the finer nuances of meaning. They were probably good at crosswords and definitely knew a lot of words, but the image was always rather dry and dusty. The latest technology, and simple technology at that, is revolutionising the content of dictionaries and the way they are put together."
+      },
+      {
+       "label": "B",
+       "text": "For the first time, dictionary publishers are incorporating real, spoken English into their data. It gives lexicographers (people who write dictionaries) access to a more vibrant, up-to-date vernacular language which has never really been studied before. In one project, 150 volunteers each agreed to discreetly tie a Walkman recorder to their waist and leave it running for anything up to two weeks. Every conversation they had was recorded. When the data was collected, the length of tapes was 35 times the depth of the Atlantic Ocean. Teams of audio typists transcribed the tapes to produce a computerised database of ten million words."
+      },
+      {
+       "label": "C",
+       "text": "This has been the basis - along with an existing written corpus - for the Language Activator dictionary, described by lexicographer Professor Randolph Quirk as “the book the world has been waiting for”. It shows advanced foreign learners of English how the language is really used. In the dictionary, key words such as “eat” are followed by related phrases such as “wolf down” or “be a picky eater”, allowing the student to choose the appropriate phrase."
+      },
+      {
+       "label": "D",
+       "text": "“This kind of research would be impossible without computers,” said Delia Summers, a director of dictionaries. “It has transformed the way lexicographers work. If you look at the word “like”, you may intuitively think that the first and most frequent meaning is the verb, as in “I like swimming”. It is not. It is the preposition, as in: “she walked like a duck”. Just because a word or phrase is used doesn’t mean it ends up in a dictionary. The sifting out process is as vital as ever. But the database does allow lexicographers to search for a word and find out how frequently it is used - something that could only be guessed at intuitively before."
+      },
+      {
+       "label": "E",
+       "text": "Researchers have found that written English works in a very different way to spoken English. The phrase “say what you like” literally means “feel free to say anything you want”, but in reality it is used, evidence shows, by someone to prevent the other person voicing disagreement. The phrase “it’s a question of crops up on the database over and over again. It has nothing to do with enquiry, but it’s one of the most frequent English phrases which has never been in a language learner’s dictionary before: it is now."
+      },
+      {
+       "label": "F",
+       "text": "The Spoken Corpus computer shows how inventive and humorous people are when they are using language by twisting familiar phrases for effect. It also reveals the power of the pauses and noises we use to play for time, convey emotion, doubt and irony."
+      },
+      {
+       "label": "G",
+       "text": "For the moment, those benefiting most from the Spoken Corpus are foreign learners. “Computers allow lexicographers to search quickly through more examples of real English,” said Professor Geoffrey Leech of Lancaster University. “They allow dictionaries to be more accurate and give a feel for how language is being used.” The Spoken Corpus is part of the larger British National Corpus, an initiative carried out by several groups involved in the production of language learning materials: publishers, universities and the British Library."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        1,
+        6
+       ],
+       "kind": "headings",
+       "title": "List of headings",
+       "rubric": "Reading Passage 1 has seven paragraphs (A-G). Choose the most suitable heading for each paragraph from the list of headings. Paragraph C has been done for you as an example (xi). NB There are more headings than paragraphs. You may use any heading more than once.",
+       "options": [
+        {
+         "key": "i",
+         "text": "Grammar is corrected"
+        },
+        {
+         "key": "ii",
+         "text": "New method of research"
+        },
+        {
+         "key": "iii",
+         "text": "Technology learns from dictionaries"
+        },
+        {
+         "key": "iv",
+         "text": "Non-verbal content"
+        },
+        {
+         "key": "v",
+         "text": "The first study of spoken language"
+        },
+        {
+         "key": "vi",
+         "text": "Traditional lexicographical methods"
+        },
+        {
+         "key": "vii",
+         "text": "Written English tells the truth"
+        },
+        {
+         "key": "viii",
+         "text": "New phrases enter dictionary"
+        },
+        {
+         "key": "ix",
+         "text": "A cooperative research project"
+        },
+        {
+         "key": "x",
+         "text": "Accurate word frequency counts"
+        },
+        {
+         "key": "xi",
+         "text": "Alternative expressions provided"
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 1,
+         "text": "Paragraph A",
+         "answer": [
+          "vi"
+         ]
+        },
+        {
+         "n": 2,
+         "text": "Paragraph B",
+         "answer": [
+          "ii"
+         ]
+        },
+        {
+         "n": 3,
+         "text": "Paragraph D",
+         "answer": [
+          "x"
+         ]
+        },
+        {
+         "n": 4,
+         "text": "Paragraph E",
+         "answer": [
+          "viii"
+         ]
+        },
+        {
+         "n": 5,
+         "text": "Paragraph F",
+         "answer": [
+          "iv"
+         ]
+        },
+        {
+         "n": 6,
+         "text": "Paragraph G",
+         "answer": [
+          "ix"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        7,
+        11
+       ],
+       "kind": "diagram",
+       "type": "gap",
+       "maxWords": 3,
+       "rubric": "The diagram below illustrates the information provided in paragraphs B-F of Reading Passage 1. Complete the labels on the diagram. Use NO MORE THAN THREE WORDS for each space.",
+       "image": "cam1-ac-3-q7.png",
+       "questions": [
+        {
+         "n": 7,
+         "answer": [
+          "existing"
+         ]
+        },
+        {
+         "n": 8,
+         "answer": [
+          "phrases",
+          "related phrases"
+         ]
+        },
+        {
+         "n": 9,
+         "answer": [
+          "meanings",
+          "forms"
+         ]
+        },
+        {
+         "n": 10,
+         "answer": [
+          "spoken",
+          "real",
+          "oral"
+         ]
+        },
+        {
+         "n": 11,
+         "answer": [
+          "noise",
+          "pauses",
+          "noises and pauses"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        12,
+        12
+       ],
+       "kind": "mcq",
+       "rubric": "Choose the appropriate letter A-D.",
+       "type": "mcq",
+       "questions": [
+        {
+         "n": 12,
+         "text": "Why was this article written?",
+         "options": [
+          {
+           "key": "A",
+           "text": "To give an example of a current dictionary."
+          },
+          {
+           "key": "B",
+           "text": "To announce a new approach to dictionary writing."
+          },
+          {
+           "key": "C",
+           "text": "To show how dictionaries have progressed over the years."
+          },
+          {
+           "key": "D",
+           "text": "To compare the content of different dictionaries."
+          }
+         ],
+         "answer": [
+          "B"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Moles happy as homes go underground",
+     "paragraphs": [
+      {
+       "label": "A",
+       "text": "The first anybody knew about Dutchman Frank Siegmund and his family was when workmen tramping through a field found a narrow steel chimney protruding through the grass. Closer inspection revealed a chink of sky-light window among the thistles, and when amazed investigators moved down the side of the hill they came across a pine door complete with leaded diamond glass and a brass knocker set into an underground building. The Siegmunds had managed to live undetected for six years outside the border town of Breda, in Holland. They are the latest in a clutch of individualistic homemakers who have burrowed underground in search of tranquillity."
+      },
+      {
+       "label": "B",
+       "text": "Most, falling foul of strict building regulations, have been forced to dismantle their individualistic homes and return to more conventional lifestyles. But subterranean suburbia, Dutch-style, is about to become respectable and chic. Seven luxury homes cosseted away inside a high earth-covered noise embankment next to the main Tilburg city road recently went on the market for $296,500 each. The foundations had yet to be dug, but customers queued up to buy the unusual part-submerged houses, whose back wall consists of a grassy mound and whose front is a long glass gallery."
+      },
+      {
+       "label": "C",
+       "text": "The Dutch are not the only would-be moles. Growing numbers of Europeans are burrowing below ground to create houses, offices, discos and shopping malls. It is already proving a way of life in extreme climates; in winter months in Montreal, Canada, for instance, citizens can escape the cold in an underground complex complete with shops and even health clinics. In Tokyo builders are planning a massive underground city to be begun in the next decade, and underground shopping malls are already common in Japan, where 90 percent of the population is squeezed into 20 percent of the landspace."
+      },
+      {
+       "label": "D",
+       "text": "Building big commercial buildings underground can be a way to avoid disfiguring or threatening a beautiful or “environmentally sensitive” landscape. Indeed many of the buildings which consume most land -such as cinemas, supermarkets, theatres, warehouses or libraries -have no need to be on the surface since they do not need windows."
+      },
+      {
+       "label": "E",
+       "text": "There are big advantages, too, when it comes to private homes. A development of 194 houses which would take up 14 hectares of land above ground would occupy 2.7 hectares below it, while the number of roads would be halved. Under several metres of earth, noise is minimal and insulation is excellent. “We get 40 to 50 enquiries a week,” says Peter Carpenter, secretary of the British Earth Sheltering Association, which builds similar homes in Britain. \"People see this as a way of building for the future.\" An underground dweller himself, Carpenter has never paid a heating bill, thanks to solar panels and natural insulation."
+      },
+      {
+       "label": "F",
+       "text": "In Europe the obstacle has been conservative local authorities and developers who prefer to ensure quick sales with conventional mass produced housing. But the Dutch development was greeted with undisguised relief by South Limburg planners because of Holland's chronic shortage of land. It was the Tilburg architect Jo Hurkmans who hit on the idea of making use of noise embankments on main roads. His two-floored, four-bedroomed, two-bathroomed detached homes are now taking shape. \"They are not so much below the earth as in it,\" he says. \"All the light will come through the glass front, which runs from the second floor ceiling to the ground. Areas which do not need much natural lighting are at the back. The living accommodation is to the front so nobody notices that the back is dark.\""
+      },
+      {
+       "label": "G",
+       "text": "In the US, where energy-efficient homes became popular after the oil crisis of 1973, 10,000 underground houses have been built. A terrace of five homes, Britain's first subterranean development, is under way in Nottinghamshire. Italy's outstanding example of subterranean architecture is the Olivetti residential centre in Ivrea. Commissioned by Roberto Olivetti in 1969, it comprises 82 one-bedroomed apartments and 12 maisonettes and forms a house/ hotel for Olivetti employees. It is built into a hill and little can be seen from outside except a glass facade. Patrizia Vallecchi, a resident since 1992, says it is little different from living in a conventional apartment."
+      },
+      {
+       "label": "H",
+       "text": "Not everyone adapts so well, and in Japan scientists at the Shimizu Corporation have developed \"space creation\" systems which mix light, sounds, breezes and scents to stimulate people who spend long periods below ground. Underground offices in Japan are being equipped with \"virtual\" windows and mirrors, while underground departments in the University of Minnesota have periscopes to reflect views and light."
+      },
+      {
+       "label": "I",
+       "text": "But Frank Siegmund and his family love their hobbit lifestyle. Their home evolved when he dug a cool room for his bakery business in a hill he had created. During a heatwave they took to sleeping there. \"We felt at peace and so close to nature,\" he says. \"Gradually I began adding to the rooms. It sounds strange but we are so close to the earth we draw strength from its vibrations. Our children love it; not every child can boast of being watched through their playroom windows by rabbits."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        13,
+        20
+       ],
+       "kind": "headings",
+       "title": "List of headings",
+       "rubric": "Reading Passage 2 has nine paragraphs (A-I). Choose the most suitable heading for each paragraph from the list of headings. Paragraph A has been done for you as an example (xii). NB There are more headings than paragraphs.",
+       "options": [
+        {
+         "key": "i",
+         "text": "A designer describes his houses"
+        },
+        {
+         "key": "ii",
+         "text": "Most people prefer conventional housing"
+        },
+        {
+         "key": "iii",
+         "text": "Simulating a natural environment"
+        },
+        {
+         "key": "iv",
+         "text": "How an underground family home developed"
+        },
+        {
+         "key": "v",
+         "text": "Demands on space and energy are reduced"
+        },
+        {
+         "key": "vi",
+         "text": "The plans for future homes"
+        },
+        {
+         "key": "vii",
+         "text": "Worldwide examples of underground living accommodation"
+        },
+        {
+         "key": "viii",
+         "text": "Some buildings do not require natural light"
+        },
+        {
+         "key": "ix",
+         "text": "Developing underground services around the world"
+        },
+        {
+         "key": "x",
+         "text": "Underground living improves health"
+        },
+        {
+         "key": "xi",
+         "text": "Homes sold before completion"
+        },
+        {
+         "key": "xii",
+         "text": "An underground home is discovered"
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 13,
+         "text": "Paragraph B",
+         "answer": [
+          "xi"
+         ]
+        },
+        {
+         "n": 14,
+         "text": "Paragraph C",
+         "answer": [
+          "ix"
+         ]
+        },
+        {
+         "n": 15,
+         "text": "Paragraph D",
+         "answer": [
+          "viii"
+         ]
+        },
+        {
+         "n": 16,
+         "text": "Paragraph E",
+         "answer": [
+          "v"
+         ]
+        },
+        {
+         "n": 17,
+         "text": "Paragraph F",
+         "answer": [
+          "i"
+         ]
+        },
+        {
+         "n": 18,
+         "text": "Paragraph G",
+         "answer": [
+          "vii"
+         ]
+        },
+        {
+         "n": 19,
+         "text": "Paragraph H",
+         "answer": [
+          "iii"
+         ]
+        },
+        {
+         "n": 20,
+         "text": "Paragraph I",
+         "answer": [
+          "iv"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        21,
+        26
+       ],
+       "kind": "sentence",
+       "type": "short",
+       "maxWords": 3,
+       "rubric": "Complete the sentences below with words taken from the reading passage. Use NO MORE THAN THREE WORDS for each answer.",
+       "questions": [
+        {
+         "n": 21,
+         "text": "Many developers prefer mass-produced houses because they {21}.",
+         "answer": [
+          "sell quickly",
+          "sell more quickly"
+         ]
+        },
+        {
+         "n": 22,
+         "text": "The Dutch development was welcomed by {22}.",
+         "answer": [
+          "planners",
+          "South Limburg planners"
+         ]
+        },
+        {
+         "n": 23,
+         "text": "Hurkmans’ houses are built into {23}.",
+         "answer": [
+          "embankments",
+          "road embankments",
+          "noise embankments"
+         ]
+        },
+        {
+         "n": 24,
+         "text": "The Ivrea centre was developed for {24}.",
+         "answer": [
+          "Olivetti employees"
+         ]
+        },
+        {
+         "n": 25,
+         "text": "Japanese scientists are helping people {25} underground life.",
+         "answer": [
+          "adapt to"
+         ]
+        },
+        {
+         "n": 26,
+         "text": "Frank Siegmund’s first underground room was used for {26}.",
+         "answer": [
+          "his bakery business",
+          "a cool room"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "A Workaholic Economy",
+     "paragraphs": [
+      {
+       "text": "FOR THE first century or so of the industrial revolution, increased productivity led to decreases in working hours. Employees who had been putting in 12-hour days, six days a week, found their time on the job shrinking to 10 hours daily, then, finally, to eight hours, five days a week. Only a generation ago social planners worried about what people would do with all this new-found free time. In the US, at least, it seems they need not have bothered."
+      },
+      {
+       "text": "Although the output per hour of work has more than doubled since 1945, leisure seems reserved largely for the unemployed and underemployed. Those who work full-time spend as much time on the job as they did at the end of World War II. In fact, working hours have increased noticeably since 1970 — perhaps because real wages have stagnated since that year. Bookstores now abound with manuals describing how to manage time and cope with stress."
+      },
+      {
+       "text": "There are several reasons for lost leisure. Since 1979, companies have responded to improvements in the business climate by having employees work overtime rather than by hiring extra personnel, says economist Juliet B. Schor of Harvard University. Indeed, the current economic recovery has gained a certain amount of notoriety for its “jobless” nature: increased production has been almost entirely decoupled from employment. Some firms are even downsizing as their profits climb. “All things being equal, we’d be better off spreading around the work,’ observes labour economist Ronald G. Ehrenberg of Cornell University."
+      },
+      {
+       "text": "Yet a host of factors pushes employers to hire fewer workers for more hours and, at the same time, compels workers to spend more time on the job. Most of those incentives involve what Ehrenberg calls the structure of compensation: quirks in the way salaries and benefits are organised that make it more profitable to ask 40 employees to labour an extra hour each than to hire one more worker to do the same 40-hour job."
+      },
+      {
+       "text": "Professional and managerial employees supply the most obvious lesson along these lines. Once people are on salary, their cost to a firm is the same whether they spend 35 hours a week in the office or 70. Diminishing returns may eventually set in as overworked employees lose efficiency or leave for more arable pastures. But in the short run, the employer’s incentive is clear."
+      },
+      {
+       "text": "Even hourly employees receive benefits - such as pension contributions and medical insurance - that are not tied to the number of hours they work. Therefore, it is more profitable for employers to work their existing employees harder."
+      },
+      {
+       "text": "For all that employees complain about long hours, they, too, have reasons not to trade money for leisure. “People who work reduced hours pay a huge penalty in career terms,” Schor maintains. “It’s taken as a negative signal’ about their commitment to the firm.’ [Lotte] Bailyn [of Massachusetts Institute of Technology] adds that many corporate managers find it difficult to measure the contribution of their underlings to a firm’s well-being, so they use the number of hours worked as a proxy for output. “Employees know this,” she says, and they adjust their behavior accordingly."
+      },
+      {
+       "text": "“Although the image of the good worker is the one whose life belongs to the company,” Bailyn says, “it doesn’t fit the facts.’ She cites both quantitative and qualitative studies that show increased productivity for part-time workers: they make better use of the time they have, and they are less likely to succumb to fatigue in stressful jobs. Companies that employ more workers for less time also gain from the resulting redundancy, she asserts. “The extra people can cover the contingencies that you know are going to happen, such as when crises take people away from the workplace.’ Positive experiences with reduced hours have begun to change the more-is-better culture at some companies, Schor reports."
+      },
+      {
+       "text": "Larger firms, in particular, appear to be more willing to experiment with flexible working arrangements..."
+      },
+      {
+       "text": "It may take even more than changes in the financial and cultural structures of employment for workers successfully to trade increased productivity and money for leisure time, Schor contends. She says the U.S. market for goods has become skewed by the assumption of full-time, two-career households. Automobile makers no longer manufacture cheap models, and developers do not build the tiny bungalows that served the first postwar generation of home buyers. Not even the humblest household object is made without a microprocessor. As Schor notes, the situation is a curious inversion of the “appropriate technology” vision that designers have had for developing countries: U.S. goods are appropriate only for high incomes and long hours."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        27,
+        32
+       ],
+       "kind": "ynng",
+       "rubric": "Do the following statements agree with the views of the writer in Reading Passage 3? Example: During the industrial revolution people worked harder — NOT GIVEN.",
+       "type": "choice",
+       "options": [
+        {
+         "key": "YES",
+         "text": "if the statement agrees with the writer"
+        },
+        {
+         "key": "NO",
+         "text": "if the statement contradicts the writer"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "if it is impossible to say what the writer thinks about this"
+        }
+       ],
+       "questions": [
+        {
+         "n": 27,
+         "text": "Today, employees are facing a reduction in working hours.",
+         "answer": [
+          "NO"
+         ]
+        },
+        {
+         "n": 28,
+         "text": "Social planners have been consulted about US employment figures.",
+         "answer": [
+          "NOT GIVEN"
+         ]
+        },
+        {
+         "n": 29,
+         "text": "Salaries have not risen significantly since the 1970s.",
+         "answer": [
+          "YES"
+         ]
+        },
+        {
+         "n": 30,
+         "text": "The economic recovery created more jobs.",
+         "answer": [
+          "NO"
+         ]
+        },
+        {
+         "n": 31,
+         "text": "Bailyn’s research shows that part-time employees work more efficiently.",
+         "answer": [
+          "YES"
+         ]
+        },
+        {
+         "n": 32,
+         "text": "Increased leisure time would benefit two-career households.",
+         "answer": [
+          "NOT GIVEN"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        33,
+        34
+       ],
+       "kind": "mcq",
+       "rubric": "Choose the appropriate letter A-D.",
+       "type": "mcq",
+       "questions": [
+        {
+         "n": 33,
+         "text": "Bailyn argues that it is better for a company to employ more workers because",
+         "options": [
+          {
+           "key": "A",
+           "text": "it is easy to make excess staff redundant."
+          },
+          {
+           "key": "B",
+           "text": "crises occur if you are under-staffed."
+          },
+          {
+           "key": "C",
+           "text": "people are available to substitute for absent staff."
+          },
+          {
+           "key": "D",
+           "text": "they can project a positive image at work."
+          }
+         ],
+         "answer": [
+          "C"
+         ]
+        },
+        {
+         "n": 34,
+         "text": "Schor thinks it will be difficult for workers in the US to reduce their working hours because",
+         "options": [
+          {
+           "key": "A",
+           "text": "they would not be able to afford cars or homes."
+          },
+          {
+           "key": "B",
+           "text": "employers are offering high incomes for long hours."
+          },
+          {
+           "key": "C",
+           "text": "the future is dependent on technological advances."
+          },
+          {
+           "key": "D",
+           "text": "they do not wish to return to the humble post-war era."
+          }
+         ],
+         "answer": [
+          "A"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        35,
+        38
+       ],
+       "kind": "multi",
+       "pick": 4,
+       "title": "List of factors",
+       "rubric": "The writer mentions a number of factors that have resulted in employees working longer hours. Which FOUR of the following factors are mentioned? Choose FOUR letters A-H (any order).",
+       "options": [
+        {
+         "key": "A",
+         "text": "Books are available to help employees cope with stress."
+        },
+        {
+         "key": "B",
+         "text": "Extra work is offered to existing employees."
+        },
+        {
+         "key": "C",
+         "text": "Increased production has led to joblessness."
+        },
+        {
+         "key": "D",
+         "text": "Benefits and hours spent on the job are not linked."
+        },
+        {
+         "key": "E",
+         "text": "Overworked employees require longer to do their work."
+        },
+        {
+         "key": "F",
+         "text": "Longer hours indicate greater commitment to the firm."
+        },
+        {
+         "key": "G",
+         "text": "Managers estimate staff productivity in terms of hours worked."
+        },
+        {
+         "key": "H",
+         "text": "Employees value a career more than a family."
+        }
+       ],
+       "type": "multi",
+       "questions": [
+        {
+         "n": 35,
+         "answer": [
+          "B"
+         ]
+        },
+        {
+         "n": 36,
+         "answer": [
+          "D"
+         ]
+        },
+        {
+         "n": 37,
+         "answer": [
+          "F"
+         ]
+        },
+        {
+         "n": 38,
+         "answer": [
+          "G"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam1-ac-4",
+   "title": "Academic Test 4",
+   "module": "academic",
+   "parts": [
+    {
+     "title": "Glass: Capturing the Dance of Light",
+     "paragraphs": [
+      {
+       "label": "A",
+       "text": "Glass, in one form or another, has long been in noble service to humans. As one of the most widely used of manufactured materials, and certainly the most versatile, it can be as imposing as a telescope mirror the width of a tennis court or as small and simple as a marble rolling across dirt The uses of this adaptable material have been broadened dramatically by new technologies glass fibre optics — more than eight million miles — carrying telephone and television signals across nations, glass ceramics serving as the nose cones of missiles and as crowns for teeth; tiny glass beads taking radiation doses inside the body to specific organs, even a new type of glass fashioned of nuclear waste in order to dispose of that unwanted material."
+      },
+      {
+       "label": "B",
+       "text": "On the horizon are optical computers. These could store programs and process information by means of light - pulses from tiny lasers - rather than electrons. And the pulses would travel over glass fibres, not copper wire. These machines could function hundreds of times faster than today’s electronic computers and hold vastly more information. Today fibre optics are used to obtain a clearer image of smaller and smaller objects than ever before - even bacterial viruses. A new generation of optical instruments is emerging that can provide detailed imaging of the inner workings of cells. It is the surge in fibre optic use and in liquid crystal displays that has set the U.S. glass industry (a 16 billion dollar business employing some 150,000 workers) to building new plants to meet demand."
+      },
+      {
+       "label": "C",
+       "text": "But it is not only in technology and commerce that glass has widened its horizons. The use of glass as art, a tradition spins back at least to Roman times, is also booming. Nearly everywhere, it seems, men and women are blowing glass and creating works of art. «I didn’t sell a piece of glass until 1975,» Dale Chihuly said, smiling, for in the 18 years since the end of the dry spell, he has become one of the most financially successful artists of the 20th century. He now has a new commission - a glass sculpture for the headquarters building of a pizza company - for which his fee is half a million dollars."
+      },
+      {
+       "label": "D",
+       "text": "But not all the glass technology that touches our lives is ultra-modern. Consider the simple light bulb; at the turn of the century most light bulbs were hand blown, and the cost of one was equivalent to half a day’s pay for the average worker. In effect, the invention of the ribbon machine by Corning in the 1920s lighted a nation. The price of a bulb plunged. Small wonder that the machine has been called one of the great mechanical achievements of all time. Yet it is very simple: a narrow ribbon of molten glass travels over a moving belt of steel in which there are holes. The glass sags through the holes and into waiting moulds. Puffs of compressed air then shape the glass. In this way, the envelope of a light bulb is made by a single machine at the rate of 66,000 an hour, as compared with 1,200 a day produced by a team of four glassblowers."
+      },
+      {
+       "label": "E",
+       "text": "The secret of the versatility of glass lies in its interior structure. Although it is rigid, and thus like a solid, the atoms are arranged in a random disordered fashion, characteristic of a liquid. In the melting process, the atoms in the raw materials are disturbed from their normal position in the molecular structure; before they can find their way back to crystalline arrangements the glass cools. This looseness in molecular structure gives the material what engineers call tremendous “formability” which allows technicians to tailor glass to whatever they need."
+      },
+      {
+       "label": "F",
+       "text": "Today, scientists continue to experiment with new glass mixtures and building designers test their imaginations with applications of special types of glass. A London architect, Mike Davies, sees even more dramatic buildings using molecular chemistry. “Glass is the great building material of the future, the «dynamic skin»,’ he said. “Think of glass that has been treated to react to electric currents going through it, glass that will change from clear to opaque at the push of a button, that gives you instant curtains. Think of how the tall buildings in New York could perform a symphony of colours as the glass in them is made to change colours instantly.” Glass as instant curtains is available now, but the cost is exorbitant. As for the glass changing colours instantly, that may come true. Mike Davies’s vision may indeed be on the way to fulfilment."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        1,
+        5
+       ],
+       "kind": "headings",
+       "title": "List of headings",
+       "rubric": "Reading Passage 1 has six paragraphs (A-F). Choose the most suitable heading for each paragraph from the list of headings. Paragraph A has been done for you as an example (x). NB There are more headings than paragraphs. You may use any heading more than once.",
+       "options": [
+        {
+         "key": "i",
+         "text": "Growth in the market for glass crafts"
+        },
+        {
+         "key": "ii",
+         "text": "Computers and their dependence on glass"
+        },
+        {
+         "key": "iii",
+         "text": "What makes glass so adaptable"
+        },
+        {
+         "key": "iv",
+         "text": "Historical development of glass"
+        },
+        {
+         "key": "v",
+         "text": "Scientists’ dreams cost millions"
+        },
+        {
+         "key": "vi",
+         "text": "Architectural experiments with glass"
+        },
+        {
+         "key": "vii",
+         "text": "Glass art galleries flourish"
+        },
+        {
+         "key": "viii",
+         "text": "Exciting innovations in fibre optics"
+        },
+        {
+         "key": "ix",
+         "text": "A former glass technology"
+        },
+        {
+         "key": "x",
+         "text": "Everyday uses of glass"
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 1,
+         "text": "Paragraph B",
+         "answer": [
+          "viii"
+         ]
+        },
+        {
+         "n": 2,
+         "text": "Paragraph C",
+         "answer": [
+          "i"
+         ]
+        },
+        {
+         "n": 3,
+         "text": "Paragraph D",
+         "answer": [
+          "ix"
+         ]
+        },
+        {
+         "n": 4,
+         "text": "Paragraph E",
+         "answer": [
+          "iii"
+         ]
+        },
+        {
+         "n": 5,
+         "text": "Paragraph F",
+         "answer": [
+          "vi"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        6,
+        8
+       ],
+       "kind": "diagram",
+       "type": "gap",
+       "maxWords": 3,
+       "rubric": "The diagram below shows the principle of Corning’s ribbon machine. Label the diagram by selecting NO MORE THAN THREE WORDS from the Reading Passage to fill each numbered space.",
+       "image": "cam1-ac-4-q6.png",
+       "questions": [
+        {
+         "n": 6,
+         "answer": [
+          "molten glass",
+          "ribbon of glass",
+          "molten glass ribbon"
+         ]
+        },
+        {
+         "n": 7,
+         "answer": [
+          "belt of steel",
+          "steel belt",
+          "moving belt"
+         ]
+        },
+        {
+         "n": 8,
+         "answer": [
+          "moulds",
+          "lightbulb moulds"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        9,
+        13
+       ],
+       "kind": "classification",
+       "rubric": "Look at the list below of the uses of glass. According to the passage, state whether these uses exist today, will exist in the future or are not mentioned by the writer.",
+       "options": [
+        {
+         "key": "A",
+         "text": "if the uses exist today"
+        },
+        {
+         "key": "B",
+         "text": "if the uses will exist in the future"
+        },
+        {
+         "key": "C",
+         "text": "if the uses are not mentioned by the writer"
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 9,
+         "text": "dental fittings",
+         "answer": [
+          "A"
+         ]
+        },
+        {
+         "n": 10,
+         "text": "optical computers",
+         "answer": [
+          "B"
+         ]
+        },
+        {
+         "n": 11,
+         "text": "sculptures",
+         "answer": [
+          "A"
+         ]
+        },
+        {
+         "n": 12,
+         "text": "fashions",
+         "answer": [
+          "C"
+         ]
+        },
+        {
+         "n": 13,
+         "text": "curtains",
+         "answer": [
+          "A"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Why some women cross the finish line ahead of men",
+     "paragraphs": [
+      {
+       "text": "The course is tougher but women are staying the distance, reports Andrew Crisp."
+      },
+      {
+       "label": "A",
+       "text": "Women who apply for jobs in middle or senior management have a higher success rate than men, according to an employment survey. But of course far fewer of them apply for these positions. The study, by recruitment consultants NB Selection, shows that while one in six men who appear on interview shortlists get jobs, the figure rises to one in four for women."
+      },
+      {
+       "label": "B",
+       "text": "The study concentrated on applications for management positions in the $45,000 to $110,000 salary range and found that women are more successful than men in both the private and public sectors. Dr Elisabeth Marx from London-based NB Selection described the findings as encouraging for women, in that they send a positive message to them to apply for interesting management positions. But she added, “We should not lose sight of the fact that significantly fewer women apply for senior positions in comparison with men.”"
+      },
+      {
+       "label": "C",
+       "text": "Reasons for higher success rates among women are difficult to isolate. One explanation suggested is that if a woman candidate manages to get on a shortlist, then she has probably already proved herself to be an exceptional candidate. Dr Marx said that when women apply for positions they tend to be better qualified than their male counterparts but are more selective and conservative in their job search. Women tend to research thoroughly before applying for positions or attending interviews. Men, on the other hand, seem to rely on their ability to sell themselves and to convince employers that any shortcomings they have will not prevent them from doing a good job."
+      },
+      {
+       "label": "D",
+       "text": "Managerial and executive progress made by women is confirmed by the annual survey of boards of directors carried out by Korn/Ferry/Carre/ Orban International. This year the survey shows a doubling of the number of women serving as non-executive directors compared with the previous year. However, progress remains painfully slow and there were still only 18 posts filled by women out of a total of 354 non-executive positions surveyed. Hilary Sears, a partner with Korn/Ferry, said, “Women have raised the level of grades we are employed in but we have still not broken through barriers to the top.”"
+      },
+      {
+       "label": "E",
+       "text": "In Europe a recent feature of corporate life in the recession has been the de-layering of management structures. Sears said that this has halted progress for women in as much as de-layering has taken place either where women are working or in layers they aspire to. Sears also noted a positive trend from the recession, which has been the growing number of women who have started up on their own."
+      },
+      {
+       "label": "F",
+       "text": "In business as a whole, there are a number of factors encouraging the prospect of greater equality in the workforce. Demographic trends suggest that the number of women going into employment is steadily increasing. In addition a far greater number of women are now passing through higher education, making them better qualified to move into management positions."
+      },
+      {
+       "label": "G",
+       "text": "Organisations such as the European Women’s Management Development Network provide a range of opportunities for women to enhance their skills and contacts. Through a series of both pan-European and national workshops and conferences the barriers to women in employment are being broken down. However, Ariane Berthoin Antal, director of the International Institute for Organisational Change of Archamps in France, said that there is only anecdotal evidence of changes in recruitment patterns. And she said, “It’s still so hard for women to even get on to shortlists -there are so many hurdles and barriers.’ Antal agreed that there have been some positive signs but said “Until there is a belief among employers, until they value the difference, nothing will change.”"
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        14,
+        19
+       ],
+       "kind": "matching-info",
+       "rubric": "Reading Passage 2 has 7 paragraphs (A-G). State which paragraph discusses each of the points below. Example: The salary range studied in the NB Selection survey — B.",
+       "options": [
+        {
+         "key": "A",
+         "text": "Paragraph A"
+        },
+        {
+         "key": "B",
+         "text": "Paragraph B"
+        },
+        {
+         "key": "C",
+         "text": "Paragraph C"
+        },
+        {
+         "key": "D",
+         "text": "Paragraph D"
+        },
+        {
+         "key": "E",
+         "text": "Paragraph E"
+        },
+        {
+         "key": "F",
+         "text": "Paragraph F"
+        },
+        {
+         "key": "G",
+         "text": "Paragraph G"
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 14,
+         "text": "The drawbacks of current company restructuring patterns.",
+         "answer": [
+          "E"
+         ]
+        },
+        {
+         "n": 15,
+         "text": "Associations that provide support for professional women.",
+         "answer": [
+          "G"
+         ]
+        },
+        {
+         "n": 16,
+         "text": "The success rate of female job applicants for management positions.",
+         "answer": [
+          "A"
+         ]
+        },
+        {
+         "n": 17,
+         "text": "Male and female approaches to job applications.",
+         "answer": [
+          "C"
+         ]
+        },
+        {
+         "n": 18,
+         "text": "Reasons why more women are being employed in the business sector.",
+         "answer": [
+          "F"
+         ]
+        },
+        {
+         "n": 19,
+         "text": "The improvement in female numbers on company management structures.",
+         "answer": [
+          "D"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        20,
+        23
+       ],
+       "kind": "classification",
+       "rubric": "The author makes reference to three consultants in the Reading Passage. Which of the points below do these consultants make?",
+       "options": [
+        {
+         "key": "M",
+         "text": "if the point is made by Dr Marx"
+        },
+        {
+         "key": "S",
+         "text": "if the point is made by Hilary Sears"
+        },
+        {
+         "key": "A",
+         "text": "if the point is made by Ariane Berthoin Antal"
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 20,
+         "text": "Selection procedures do not favour women.",
+         "answer": [
+          "A"
+         ]
+        },
+        {
+         "n": 21,
+         "text": "The number of female-run businesses is increasing.",
+         "answer": [
+          "S"
+         ]
+        },
+        {
+         "n": 22,
+         "text": "Male applicants exceed female applicants for top posts.",
+         "answer": [
+          "M"
+         ]
+        },
+        {
+         "n": 23,
+         "text": "Women hold higher positions now than they used to.",
+         "answer": [
+          "S"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        24,
+        27
+       ],
+       "kind": "short",
+       "maxWords": 3,
+       "rubric": "Using NO MORE THAN THREE WORDS, answer the following questions.",
+       "type": "short",
+       "questions": [
+        {
+         "n": 24,
+         "text": "What change has there been in the number of women in top management positions detailed in the annual survey?",
+         "answer": [
+          "double",
+          "doubled",
+          "it has double",
+          "it has doubled",
+          "doubling"
+         ]
+        },
+        {
+         "n": 25,
+         "text": "What aspect of company structuring has disadvantaged women?",
+         "answer": [
+          "de-layering"
+         ]
+        },
+        {
+         "n": 26,
+         "text": "What information tells us that more women are working nowadays?",
+         "answer": [
+          "demographic trends"
+         ]
+        },
+        {
+         "n": 27,
+         "text": "Which group of people should change their attitude to recruitment?",
+         "answer": [
+          "employers"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Population Viability Analysis",
+     "paragraphs": [
+      {
+       "text": "Part A",
+       "heading": true
+      },
+      {
+       "text": "To make political decisions about the extent and type of forestry in a region it is important to understand the consequences of those decisions. One tool for assessing the impact of forestry on the ecosystem is population viability analysis (PVA). This is a tool for predicting the probability that a species will become extinct in a particular region over a specific period. It has been successfully used in the United States to provide input into resource exploitation decisions and assist wildlife managers and there is now enormous potential for using population viability to assist wildlife management in Australia’s forests."
+      },
+      {
+       "text": "A species becomes extinct when the last individual dies. This observation is a useful starting point for any discussion of extinction as it highlights the role of luck and chance in the extinction process. To make a prediction about extinction we need to understand the processes that can contribute to it and these fall into four broad categories which are discussed below."
+      },
+      {
+       "text": "Part B",
+       "heading": true
+      },
+      {
+       "label": "A",
+       "text": "Early attempts to predict population viability were based on demographic uncertainty. Whether an individual survives from one year to the next will largely be a matter of chance. Some pairs may produce several young in a single year while others may produce none in that same year. Small populations will fluctuate enormously because of the random nature of birth and death and these chance fluctuations can cause species extinctions even if, on average, the population size should increase. Taking only this uncertainty of ability to reproduce into account, extinction is unlikely if the number of individuals in a population is above about 50 and the population is growing."
+      },
+      {
+       "label": "B",
+       "text": "Small populations cannot avoid a certain amount of inbreeding. This is particularly true if there is a very small number of one sex. For example, if there are only 20 individuals of a species and only one is a male, all future individuals in the species must be descended from that one male. For most animal species such individuals are less likely to survive and reproduce. Inbreeding increases the chance of extinction."
+      },
+      {
+       "label": "C",
+       "text": "Variation within a species is the raw material upon which natural selection acts. Without genetic variability a species lacks the capacity to evolve and cannot adapt to changes in its environment or to new predators and new diseases. The loss of genetic diversity associated with reductions in population size will contribute to the likelihood of extinction."
+      },
+      {
+       "label": "D",
+       "text": "Recent research has shown that other factors need to be considered. Australia’s environment fluctuates enormously from year to year. These fluctuations add yet another degree of uncertainty to the survival of many species. Catastrophes such as fire, flood, drought or epidemic may reduce population sizes to a small fraction of their average level. When allowance is made for these two additional elements of uncertainty the population size necessary to be confident of persistence for a few hundred years may increase to several thousand."
+      },
+      {
+       "text": "Part C",
+       "heading": true
+      },
+      {
+       "text": "Beside these processes we need to bear in mind the distribution of a population. A species that occurs in five isolated places each containing 20 individuals will not have the same probability of extinction as a species with a single population of 100 individuals in a single locality."
+      },
+      {
+       "text": "Where logging occurs (that is, the cutting down of forests for timber) forest-dependent creatures in that area will be forced to leave. Ground-dwelling herbivores may return within a decade. However, arboreal marsupials (that is animals which live in trees) may not recover to pre-logging densities for over a century. As more forests are logged, animal population sizes will be reduced further. Regardless of the theory or model that we choose, a reduction in population size decreases the genetic diversity of a population and increases the probability of extinction because of any or all of the processes listed above. It is therefore a scientific fact that increasing the area that is logged in any region will increase the probability that forest-dependent animals will become extinct."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        28,
+        31
+       ],
+       "kind": "ynng",
+       "rubric": "Do the following statements agree with the views of the writer in Part A of Reading Passage 3? Example: A link exists between the consequences of decisions and the decision-making process itself — YES.",
+       "type": "choice",
+       "options": [
+        {
+         "key": "YES",
+         "text": "if the statement agrees with the writer"
+        },
+        {
+         "key": "NO",
+         "text": "if the statement contradicts the writer"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "if it is impossible to say what the writer thinks about this"
+        }
+       ],
+       "questions": [
+        {
+         "n": 28,
+         "text": "Scientists are interested in the effect of forestry on native animals.",
+         "answer": [
+          "YES"
+         ]
+        },
+        {
+         "n": 29,
+         "text": "PVA has been used in Australia for many years.",
+         "answer": [
+          "NO"
+         ]
+        },
+        {
+         "n": 30,
+         "text": "A species is said to be extinct when only one individual exists.",
+         "answer": [
+          "NO"
+         ]
+        },
+        {
+         "n": 31,
+         "text": "Extinction is a naturally occurring phenomenon.",
+         "answer": [
+          "NOT GIVEN"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        32,
+        35
+       ],
+       "kind": "matching",
+       "title": "Processes",
+       "rubric": "These questions are based on Part B of Reading Passage 3. In paragraphs A to D the author describes four processes which may contribute to the extinction of a species. Match the list of processes (i-vi) to the paragraphs. NB There are more processes than paragraphs.",
+       "options": [
+        {
+         "key": "i",
+         "text": "Loss of ability to adapt"
+        },
+        {
+         "key": "ii",
+         "text": "Natural disasters"
+        },
+        {
+         "key": "iii",
+         "text": "An imbalance of the sexes"
+        },
+        {
+         "key": "iv",
+         "text": "Human disasters"
+        },
+        {
+         "key": "v",
+         "text": "Evolution"
+        },
+        {
+         "key": "vi",
+         "text": "The haphazard nature of reproduction"
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 32,
+         "text": "Paragraph A",
+         "answer": [
+          "vi"
+         ]
+        },
+        {
+         "n": 33,
+         "text": "Paragraph B",
+         "answer": [
+          "iii"
+         ]
+        },
+        {
+         "n": 34,
+         "text": "Paragraph C",
+         "answer": [
+          "i"
+         ]
+        },
+        {
+         "n": 35,
+         "text": "Paragraph D",
+         "answer": [
+          "ii"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        36,
+        38
+       ],
+       "kind": "sentence",
+       "type": "short",
+       "maxWords": 3,
+       "rubric": "Based on your reading of Part C, complete the sentences below with words taken from the passage. Use NO MORE THAN THREE WORDS for each answer.",
+       "questions": [
+        {
+         "n": 36,
+         "text": "While the population of a species may be on the increase, there is always a chance that small isolated groups {36}.",
+         "answer": [
+          "will not survive",
+          "may not survive",
+          "will become extinct",
+          "may become extinct",
+          "could become extinct"
+         ]
+        },
+        {
+         "n": 37,
+         "text": "Survival of a species depends on a balance between the size of a population and its {37}.",
+         "answer": [
+          "locality",
+          "distribution"
+         ]
+        },
+        {
+         "n": 38,
+         "text": "The likelihood that animals which live in forests will become extinct is increased when {38}.",
+         "answer": [
+          "logging takes place",
+          "logging occurs",
+          "logging"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        39,
+        39
+       ],
+       "kind": "mcq",
+       "rubric": "Choose the appropriate letter A-D.",
+       "type": "mcq",
+       "questions": [
+        {
+         "n": 39,
+         "text": "An alternative heading for the passage could be:",
+         "options": [
+          {
+           "key": "A",
+           "text": "The protection of native flora and fauna"
+          },
+          {
+           "key": "B",
+           "text": "Influential factors in assessing survival probability"
+          },
+          {
+           "key": "C",
+           "text": "An economic rationale for the logging of forests"
+          },
+          {
+           "key": "D",
+           "text": "Preventive measures for the extinction of a species"
+          }
+         ],
+         "answer": [
+          "B"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam1-gt-1",
+   "title": "General Training Test 1",
+   "module": "general",
+   "parts": [
+    {
+     "title": "Your Moulex Iron / Classic Tours",
+     "paragraphs": [
+      {
+       "text": "YOUR MOULEX IRON",
+       "heading": true
+      },
+      {
+       "text": "Filling the reservoir",
+       "heading": true,
+       "label": "A"
+      },
+      {
+       "text": "Your iron is designed to function using tap water. However, it will last longer if you use distilled water. - Always unplug the iron before filling the reservoir. - Always empty the reservoir after use."
+      },
+      {
+       "text": "Temperature and steam control",
+       "heading": true,
+       "label": "B"
+      },
+      {
+       "text": "Your Moulex iron has two buttons which control the intensity of heat produced by the iron. You can, therefore, adjust the temperature of the iron and the amount of steam being given off depending upon the type of fabric being ironed. - Turn the steam control to the desired intensity. - Turn the thermostat control to the desired temperature."
+      },
+      {
+       "text": "Important: If your iron produces droplets of water instead of giving off steam, your temperature control is set too low."
+      },
+      {
+       "text": "Spray button",
+       "heading": true,
+       "label": "C"
+      },
+      {
+       "text": "This button activates a jet of cold water which allows you to iron out any unintentional creases. Press the button for one second."
+      },
+      {
+       "text": "Pressing button",
+       "heading": true,
+       "label": "D"
+      },
+      {
+       "text": "This button activates a super shot of steam which momentarily gives you an additional 40g of steam when needed. Important: Do not use this more than five successive times."
+      },
+      {
+       "text": "Suits etc.",
+       "heading": true,
+       "label": "E"
+      },
+      {
+       "text": "It is possible to use this iron in a vertical position so that you can remove creases from clothes on coathangers or from curtains. Turning the thermostat control and the steam button to maximum, hold the iron in a vertical position close to the fabric but without touching it. Hold down the pressing button for a maximum of one second. The steam produced is not always visible but is still able to remove creases. Important: Hold the iron at a sufficient distance from silk and wool to avoid all risk of scorching. Do not attempt to remove creases from an item of clothing that is being worn, always use a coathanger."
+      },
+      {
+       "text": "Auto-clean",
+       "heading": true,
+       "label": "F"
+      },
+      {
+       "text": "In order that your iron does not become furred up, Moulex have integrated an auto-clean system and we advise you to use it very regularly (1-2 times per month). - Turn the steam control to the off position. - Fill the reservoir and turn the thermostat control to maximum. - As soon as the indicator light goes out, unplug the iron and, holding it over the sink, turn the steam control to auto-clean. Any calcium deposits will be washed out by the steam. Continue the procedure until the reservoir is empty."
+      },
+      {
+       "text": "CLASSIC TOURS - COACH BREAK INFORMATION",
+       "heading": true
+      },
+      {
+       "text": "Luggage",
+       "heading": true
+      },
+      {
+       "text": "We ask you to keep luggage down to one medium-sized suitcase per person, but a small holdall can also be taken on board the coach."
+      },
+      {
+       "text": "Seat Allocation",
+       "heading": true
+      },
+      {
+       "text": "Requests for particular seats can be made on most coach breaks when booking, but since allocations are made on a first come first served basis, early booking is advisable. When bookings are made with us you will be offered the best seats that are available on the coach at that time."
+      },
+      {
+       "text": "Travel Documents",
+       "heading": true
+      },
+      {
+       "text": "When you have paid your deposit we will send to you all the necessary documents and labels, so that you receive them in good time before the coach break departure date. Certain documents, for example air or boat tickets, may have to be retained and your driver or courier will then issue them to you at the relevant point."
+      },
+      {
+       "text": "Special Diets",
+       "heading": true
+      },
+      {
+       "text": "If you require a special diet you must inform us at the time of booking with a copy of the diet. This will be notified to the hotel or hotels on your coach break, but on certain coach breaks the hotels used are tourist class and whilst offering value for money within the price range, they may not have the full facilities to cope with special diets. Any extra costs incurred must be paid to the hotel by yourself before departure from the hotel."
+      },
+      {
+       "text": "Accommodation",
+       "heading": true
+      },
+      {
+       "text": "Many of our coach breaks now include, within the price, accommodation with private facilities, and this will be indicated on the coach break page. Other coach breaks have a limited number of rooms with private facilities which, subject to availability, can be reserved and guaranteed at the time of booking - the supplementary charge shown in the price panel will be added to your account."
+      },
+      {
+       "text": "On any coach break there are only a limited number of single rooms. When a single room is available it may be subject to a supplementary charge and this will be shown on the brochure page."
+      },
+      {
+       "text": "Entertainment",
+       "heading": true
+      },
+      {
+       "text": "Some of our hotels arrange additional entertainment which could include music, dancing, film shows, etc. The nature and frequency of the entertainment presented is at the discretion of the hotel and therefore not guaranteed and could be withdrawn if there is a lack of demand or insufficient numbers in the hotel."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        1,
+        4
+       ],
+       "kind": "matching",
+       "title": "Sections",
+       "rubric": "Match the pictures below to the appropriate section in the instructions (Your Moulex Iron). Choose the correct letter A-F.",
+       "options": [
+        {
+         "key": "A",
+         "text": "Filling the reservoir"
+        },
+        {
+         "key": "B",
+         "text": "Temperature and steam control"
+        },
+        {
+         "key": "C",
+         "text": "Spray button"
+        },
+        {
+         "key": "D",
+         "text": "Pressing button"
+        },
+        {
+         "key": "E",
+         "text": "Suits etc."
+        },
+        {
+         "key": "F",
+         "text": "Auto-clean"
+        }
+       ],
+       "type": "choice",
+       "image": "cam1-gt-1-q1.png",
+       "questions": [
+        {
+         "n": 1,
+         "text": "Picture 1",
+         "answer": [
+          "D"
+         ]
+        },
+        {
+         "n": 2,
+         "text": "Picture 2",
+         "answer": [
+          "A"
+         ]
+        },
+        {
+         "n": 3,
+         "text": "Picture 3",
+         "answer": [
+          "C"
+         ]
+        },
+        {
+         "n": 4,
+         "text": "Picture 4",
+         "answer": [
+          "E"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        5,
+        8
+       ],
+       "kind": "short",
+       "maxWords": 3,
+       "rubric": "Answer the following questions on the Moulex iron using NO MORE THAN THREE WORDS.",
+       "type": "short",
+       "questions": [
+        {
+         "n": 5,
+         "text": "What sort of water are you advised to use?",
+         "answer": [
+          "distilled",
+          "distilled water"
+         ]
+        },
+        {
+         "n": 6,
+         "text": "What factor makes you decide on the quantity of steam to use?",
+         "answer": [
+          "the fabric",
+          "the type of fabric"
+         ]
+        },
+        {
+         "n": 7,
+         "text": "What should you do if your iron starts to drip water?",
+         "answer": [
+          "turn up temperature",
+          "turn up the temperature",
+          "increase temperature",
+          "increase the temperature"
+         ]
+        },
+        {
+         "n": 8,
+         "text": "What could damage your iron if you do not clean it?",
+         "answer": [
+          "calcium deposits",
+          "furring up"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        9,
+        14
+       ],
+       "kind": "mcq",
+       "rubric": "Read Classic Tours - Coach Break Information. Choose the appropriate letter A-D.",
+       "type": "mcq",
+       "questions": [
+        {
+         "n": 9,
+         "text": "If you want to sit at the front of the coach",
+         "options": [
+          {
+           "key": "A",
+           "text": "ask when you get on the coach."
+          },
+          {
+           "key": "B",
+           "text": "arrive early on the departure date."
+          },
+          {
+           "key": "C",
+           "text": "book your seat well in advance."
+          },
+          {
+           "key": "D",
+           "text": "avoid travelling at peak times."
+          }
+         ],
+         "answer": [
+          "C"
+         ]
+        },
+        {
+         "n": 10,
+         "text": "Your air tickets",
+         "options": [
+          {
+           "key": "A",
+           "text": "will be sent to your departure point."
+          },
+          {
+           "key": "B",
+           "text": "must be collected before leaving."
+          },
+          {
+           "key": "C",
+           "text": "will be enclosed with other documents."
+          },
+          {
+           "key": "D",
+           "text": "may be held by your coach driver."
+          }
+         ],
+         "answer": [
+          "D"
+         ]
+        },
+        {
+         "n": 11,
+         "text": "If you need a special diet you should",
+         "options": [
+          {
+           "key": "A",
+           "text": "inform the hotel when you arrive."
+          },
+          {
+           "key": "B",
+           "text": "pay extra with the booking."
+          },
+          {
+           "key": "C",
+           "text": "tell the coach company."
+          },
+          {
+           "key": "D",
+           "text": "book tourist class."
+          }
+         ],
+         "answer": [
+          "C"
+         ]
+        },
+        {
+         "n": 12,
+         "text": "It may be necessary to pay extra for",
+         "options": [
+          {
+           "key": "A",
+           "text": "a bathroom."
+          },
+          {
+           "key": "B",
+           "text": "boat tickets."
+          },
+          {
+           "key": "C",
+           "text": "additional luggage."
+          },
+          {
+           "key": "D",
+           "text": "entertainment."
+          }
+         ],
+         "answer": [
+          "A"
+         ]
+        },
+        {
+         "n": 13,
+         "text": "Entertainment is available",
+         "options": [
+          {
+           "key": "A",
+           "text": "at all hotels."
+          },
+          {
+           "key": "B",
+           "text": "if there is the demand."
+          },
+          {
+           "key": "C",
+           "text": "upon request."
+          },
+          {
+           "key": "D",
+           "text": "for an additional cost."
+          }
+         ],
+         "answer": [
+          "B"
+         ]
+        },
+        {
+         "n": 14,
+         "text": "With every booking Classic Tours guarantee you will be able to",
+         "options": [
+          {
+           "key": "A",
+           "text": "request high quality meals."
+          },
+          {
+           "key": "B",
+           "text": "take hand luggage on the coach."
+          },
+          {
+           "key": "C",
+           "text": "use your own personal bathroom."
+          },
+          {
+           "key": "D",
+           "text": "see a film if you want to."
+          }
+         ],
+         "answer": [
+          "B"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Clubs for Students / International Students House",
+     "paragraphs": [
+      {
+       "text": "CLUBS FOR STUDENTS",
+       "heading": true
+      },
+      {
+       "text": "There are a variety of Clubs which provide social and cultural activities for those wishing to meet others with similar interests from the same or from different national backgrounds."
+      },
+      {
+       "text": "Commonwealth Trust",
+       "heading": true,
+       "label": "A"
+      },
+      {
+       "text": "Organised discussion meetings, learned talks, cultural events excursions to places of interest and invitations to major British diary events. Open to overseas visitors and students."
+      },
+      {
+       "text": "Charles Peguy Centre",
+       "heading": true,
+       "label": "B"
+      },
+      {
+       "text": "French youth centre providing advice, support and information to young Europeans aged between 18-30. Facilities include an information and advice service regarding education, work placement and general welfare rights. Moreover the centre holds a database of jobs, accommodation and au pair placements specifically in London. Members may use a fax machine a copier and computers for CVs. Hours Monday: 14.00-17.00 Tuesday-Friday: 10.00-17.00 Membership: £35 per year, plus £5 per month."
+      },
+      {
+       "text": "Kensington Committee of Friendship for Overseas Students",
+       "heading": true,
+       "label": "C"
+      },
+      {
+       "text": "KCOF is the society for young people from all countries. Each month there are some 40 parties, discos, visits to theatres, concerts, walks and other gatherings where you will be able to meet lots of people. A new programme is sent each month directly to members (£5 to join in October, less later in the year). Events are free or at low often reduced prices. Office open 10.30-17.30 weekdays only"
+      },
+      {
+       "text": "Royal Overseas League",
+       "heading": true,
+       "label": "D"
+      },
+      {
+       "text": "Open 365 days per year, this is a club with facilities in London and Edinburgh with restaurants, bars and accommodation. There are branches around the world and 57 reciprocal clubs world-wide. Quarterly magazine, literary lectures, annual music and art competitions, and summer and winter programme of events for members. Membership fees overseas students aged 17- 24 £47 per year + initial joining fee £23.50; others £70 per year + initial joining fee £35 (half price after July). Further information from the Membership Secretary."
+      },
+      {
+       "text": "YMCA London Central",
+       "heading": true,
+       "label": "E"
+      },
+      {
+       "text": "Facilities include photography art drama, pottery, language courses, badminton, squash, exercise to music, circuit training, sports clinic, fitness testing and other activities. Hours weekdays 07.00-22.30, weekends 10.00-21.00. Membership fees: aged 16-17 £25 per year plus attendance charge of £1.30 per visit; aged 18-19 £213 per year; aged 20- 25 £366 per year"
+      },
+      {
+       "text": "London Inter-Varsity Club (IVC)",
+       "heading": true,
+       "label": "F"
+      },
+      {
+       "text": "IVC is an activities and social club with a varied range of events, from cycling and drama to windsurfing and yoga. Most members are young English professionals, but overseas visitors are welcome. The club arranges restaurant meals, dancing and parties, weekends away around Britain, plus a weekly club night in a Covent Garden bar. There are usually over 25 different events every week run by IVC members for IVC members. To find out more, telephone the club or write (Freepost) to the office."
+      },
+      {
+       "text": "Central Club",
+       "heading": true,
+       "label": "G"
+      },
+      {
+       "text": "Provides accommodation and club facilities. No membership fee. Coffee shop open for all meals swimming pool (open 06.00), multi-gym, hairdressing salon."
+      },
+      {
+       "text": "INTERNATIONAL STUDENTS HOUSE",
+       "heading": true
+      },
+      {
+       "text": "International Students House is a unique club and accommodation centre for British and overseas students in London. It is located in the heart of London’s West End and is close to all public transport facilities."
+      },
+      {
+       "text": "ACCOMMODATION",
+       "heading": true
+      },
+      {
+       "text": "* comfortable accommodation for up to 450 people in single, twin, 3/4 bedded and multi-bedded rooms * 44 self-contained flats for married students and families * long and short stays welcomed"
+      },
+      {
+       "text": "MEMBERSHIP",
+       "heading": true
+      },
+      {
+       "text": "Club membership is open to all full-time students, professional trainees, student nurses and au pairs. Membership costs are kept to an absolute minimum to enable the widest possible access. You can join for as little as one month and for up to one year at a time. Membership entitles you to use the various facilities of the House. It has: * restaurants * student bars and coffee shop * study rooms * clubs and societies * aerobics and fitness training * discos, dance, jazz and cinema * travel and excursions and much more! The best way to check out all we have on offer is to drop in any Tuesday evening between 7.15 pm and 8.30 pm for Open House in the Club Room. This is an opportunity for you to meet the staff and other club members, enjoy a free cup of coffee and find out all about what’s going on. You can take advantage of special membership offers. (Useful tip: bring along 3 passport size photographs if you wish to take out membership.)"
+      },
+      {
+       "text": "ADVICE SERVICE",
+       "heading": true
+      },
+      {
+       "text": "Thanks to the support of STA Travel and in association with LCOS (the London Conference on Overseas Students) International Students House now provides the service of an International Students Adviser. This new welfare service is open to all students at London’s bona-fide academic institutions. It aims to provide welfare support to help students overcome any personal or practical difficulties they may be experiencing whilst studying in Britain. One of the key features of the Advice Service is that the Adviser can be seen during the evenings until about 8 pm, Monday to Thursday."
+      },
+      {
+       "text": "CHRISTMAS & NEW YEAR",
+       "heading": true
+      },
+      {
+       "text": "Unable to get home for Christmas? How about joining in the fun at International Students House! Check out our special programme of activity taking place over the Christmas period. Even come and stay - the House will be offering reduced accommodation rates for students wishing to spend a few days in London over Christmas. We’ll also have an exciting New Year’s Eve party so come and join us and ring in the new year in the spirit of internationalism."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        15,
+        21
+       ],
+       "kind": "matching",
+       "title": "Clubs",
+       "rubric": "Look at the article Clubs for Students. Which club would you contact for each of the requirements below? You may use each letter more than once. Example: You wish to go swimming at 7am every morning — G.",
+       "options": [
+        {
+         "key": "A",
+         "text": "Commonwealth Trust"
+        },
+        {
+         "key": "B",
+         "text": "Charles Peguy Centre"
+        },
+        {
+         "key": "C",
+         "text": "Kensington Committee of Friendship for Overseas Students"
+        },
+        {
+         "key": "D",
+         "text": "Royal Overseas League"
+        },
+        {
+         "key": "E",
+         "text": "YMCA London Central"
+        },
+        {
+         "key": "F",
+         "text": "London Inter-Varsity Club (IVC)"
+        },
+        {
+         "key": "G",
+         "text": "Central Club"
+        }
+       ],
+       "type": "choice",
+       "questions": [
+        {
+         "n": 15,
+         "text": "You would like to take Spanish classes.",
+         "answer": [
+          "E"
+         ]
+        },
+        {
+         "n": 16,
+         "text": "You want to join a club that has international branches.",
+         "answer": [
+          "D"
+         ]
+        },
+        {
+         "n": 17,
+         "text": "You would like an opportunity to speak in public.",
+         "answer": [
+          "A"
+         ]
+        },
+        {
+         "n": 18,
+         "text": "You would like to take part in amateur theatrical productions.",
+         "answer": [
+          "E"
+         ]
+        },
+        {
+         "n": 19,
+         "text": "You want to visit some famous sites with a group of other students.",
+         "answer": [
+          "A"
+         ]
+        },
+        {
+         "n": 20,
+         "text": "You are interested in finding out about part-time work.",
+         "answer": [
+          "B"
+         ]
+        },
+        {
+         "n": 21,
+         "text": "You want to meet some English people who have started their careers.",
+         "answer": [
+          "F"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        22,
+        29
+       ],
+       "kind": "tfng",
+       "rubric": "Read the article on International Students House. Do the statements below agree with it? Example: The club is for overseas students only — FALSE.",
+       "type": "choice",
+       "options": [
+        {
+         "key": "TRUE",
+         "text": "if the statement is true"
+        },
+        {
+         "key": "FALSE",
+         "text": "if the statement is false"
+        },
+        {
+         "key": "NOT GIVEN",
+         "text": "if the information is not given in the passage"
+        }
+       ],
+       "questions": [
+        {
+         "n": 22,
+         "text": "The club has long-term dormitory accommodation.",
+         "answer": [
+          "TRUE"
+         ]
+        },
+        {
+         "n": 23,
+         "text": "Membership must be renewed monthly.",
+         "answer": [
+          "FALSE"
+         ]
+        },
+        {
+         "n": 24,
+         "text": "The club provides subsidised restaurant meals.",
+         "answer": [
+          "NOT GIVEN"
+         ]
+        },
+        {
+         "n": 25,
+         "text": "The club is open to non-members on Tuesday evenings.",
+         "answer": [
+          "TRUE"
+         ]
+        },
+        {
+         "n": 26,
+         "text": "STA Travel help finance the Students Adviser.",
+         "answer": [
+          "TRUE"
+         ]
+        },
+        {
+         "n": 27,
+         "text": "The services of the Students Adviser are free to all club members.",
+         "answer": [
+          "NOT GIVEN"
+         ]
+        },
+        {
+         "n": 28,
+         "text": "You must make an appointment to see the Students Adviser.",
+         "answer": [
+          "NOT GIVEN"
+         ]
+        },
+        {
+         "n": 29,
+         "text": "There will be a surcharge for accommodation over the Christmas period.",
+         "answer": [
+          "FALSE"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Paper Recycling",
+     "paragraphs": [
+      {
+       "label": "A",
+       "text": "Paper is different from other waste produce because it comes from a sustainable resource: trees. Unlike the minerals and oil used to make plastics and metals, trees are replaceable. Paper is also biodegradable, so it does not pose as much threat to the environment when it is discarded. While 45 out of every 100 tonnes of wood fibre used to make paper in Australia comes from waste paper, the rest comes directly from virgin fibre from forests and plantations. By world standards this is a good performance since the world-wide average is 33 per cent waste paper. Governments have encouraged waste paper collection and sorting schemes and at the same time, the paper industry has responded by developing new recycling technologies that have paved the way for even greater utilisation of used fibre. As a result, industry’s use of recycled fibres is expected to increase at twice the rate of virgin fibre over the coming years."
+      },
+      {
+       "label": "B",
+       "text": "Already, waste paper constitutes 70% of paper used for packaging and advances in the technology required to remove ink from the paper have allowed a higher recycled content in newsprint and writing paper. To achieve the benefits of recycling, the community must also contribute. We need to accept a change in the quality of paper products; for example stationery may be less white and of a rougher texture. There also needs to be support from the community for waste paper collection programs. Not only do we need to make the paper available to collectors but it also needs to be separated into different types and sorted from contaminants such as staples, paperclips, string and other miscellaneous items."
+      },
+      {
+       "label": "C",
+       "text": "There are technical limitations to the amount of paper which can be recycled and some paper products cannot be collected for re-use. These include paper in the form of books and permanent records, photographic paper and paper which is badly contaminated. The four most common sources of paper for recycling are factories and retail stores which gather large amounts of packaging material in which goods are delivered, also offices which have unwanted business documents and computer output, paper converters and printers and lastly households which discard newspapers and packaging material. The paper manufacturer pays a price for the paper and may also incur the collection cost."
+      },
+      {
+       "label": "D",
+       "text": "Once collected, the paper has to be sorted by hand by people trained to recognise various types of paper. This is necessary because some types of paper can only be made from particular kinds of recycled fibre. The sorted paper then has to be repulped or mixed with water and broken down into its individual fibres. This mixture is called stock and may contain a wide variety of contaminating materials, particularly if it is made from mixed waste paper which has had little sorting. Various machinery is used to remove other materials from the stock. After passing through the repulping process, the fibres from printed waste paper are grey in colour because the printing ink has soaked into the individual fibres. This recycled material can only be used in products where the grey colour does not matter, such as cardboard boxes but if the grey colour is not acceptable, the fibres must be de-inked. This involves adding chemicals such as caustic soda or other alkalis, soaps and detergents, water-hardening agents such as calcium chloride, frothing agents and bleaching agents. Before the recycled fibres can be made into paper they must be refined or treated in such a way that they bond together."
+      },
+      {
+       "label": "E",
+       "text": "Most paper products must contain some virgin fibre as well as recycled fibres and unlike glass, paper cannot be recycled indefinitely. Most paper is down-cycled which means that a product made from recycled paper is of an inferior quality to the original paper. Recycling paper is beneficial in that it saves some of the energy, labour and capital that goes into producing virgin pulp. However, recycling requires the use of fossil fuel, a non-renewable energy source, to collect the waste paper from the community and to process it to produce new paper. And the recycling process still creates emissions which require treatment before they can be disposed of safely. Nevertheless, paper recycling is an important economical and environmental practice but one which must be carried out in a rational and viable manner for it to be useful to both industry and the community."
+      }
+     ],
+     "groups": [
+      {
+       "range": [
+        30,
+        36
+       ],
+       "kind": "summary",
+       "type": "gap",
+       "maxWords": 2,
+       "title": "Summary",
+       "rubric": "Complete the summary below of the first two paragraphs of the Reading Passage. Choose ONE OR TWO WORDS from the Reading Passage for each answer.",
+       "text": "From the point of view of recycling, paper has two advantages over minerals and oil in that firstly it comes from a resource which is {30} and secondly it is less threatening to our environment when we throw it away because it is {31}. Although Australia’s record in the re-use of waste paper is good, it is still necessary to use a combination of recycled fibre and {32} to make new paper. The paper industry has contributed positively and people have also been encouraged by {33} to collect their waste on a regular basis. One major difficulty is the removal of ink from used paper but {34} are being made in this area. However, we need to learn to accept paper which is generally of a lower {35} than before and to sort our waste paper by removing {36} before discarding it for collection.",
+       "questions": [
+        {
+         "n": 30,
+         "answer": [
+          "sustainable",
+          "replaceable"
+         ]
+        },
+        {
+         "n": 31,
+         "answer": [
+          "biodegradable"
+         ]
+        },
+        {
+         "n": 32,
+         "answer": [
+          "virgin fibre",
+          "virgin pulp"
+         ]
+        },
+        {
+         "n": 33,
+         "answer": [
+          "governments",
+          "the government"
+         ]
+        },
+        {
+         "n": 34,
+         "answer": [
+          "advances"
+         ]
+        },
+        {
+         "n": 35,
+         "answer": [
+          "quality"
+         ]
+        },
+        {
+         "n": 36,
+         "answer": [
+          "contaminants"
+         ]
+        }
+       ]
+      },
+      {
+       "range": [
+        37,
+        41
+       ],
+       "kind": "flowchart",
+       "type": "gap",
+       "maxWords": 2,
+       "rubric": "Look at paragraphs C, D and E and, using the information in the passage, complete the flow chart below. Use ONE OR TWO WORDS for each answer.",
+       "text": "Waste paper collected from: factories, retail stores, {37}, paper converters and printers, households\n→ The paper is then {38}\n↓ and {39} by adding water\n↓ Chemicals are added in order to {40}\n← The fibres are then {41}",
+       "questions": [
+        {
+         "n": 37,
+         "answer": [
+          "offices"
+         ]
+        },
+        {
+         "n": 38,
+         "answer": [
+          "sorted"
+         ]
+        },
+        {
+         "n": 39,
+         "answer": [
+          "pulped",
+          "repulped"
+         ]
+        },
+        {
+         "n": 40,
+         "answer": [
+          "de-ink",
+          "remove ink",
+          "remove the ink",
+          "make white"
+         ]
+        },
+        {
+         "n": 41,
+         "answer": [
+          "refined"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

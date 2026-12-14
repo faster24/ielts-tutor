@@ -1,0 +1,1671 @@
+{
+  "book": "Cambridge Practice Tests for IELTS 1 (Vanessa Jakeman & Clare McDowell, Cambridge University Press, 1996)",
+  "source_file": "resources/Books/IELTS Cambridge 1.pdf",
+  "section": "Reading (Academic Practice Tests 1-4 + General Training Reading Module)",
+  "notes": [
+    "Passage and question text extracted from the PDF text layer with pdftotext -layout; multi-column pages may interleave columns.",
+    "Answers transcribed from the book Answer keys (Academic Reading pp.130-145; General Training pp.146-148). '//' separates alternatives accepted in the key.",
+    "question_text is the extracted numbered prompt where present in the layout text; full rubric/instructions are in questions_instructions.",
+    "Questions 26-28 (PT1 P2) and 35-38 (PT3 P3) are 'any order' sets in the key."
+  ],
+  "passage_count": 15,
+  "question_count": 199,
+  "passages": [
+    {
+      "id": "PracticeTest1-P1",
+      "test": "Practice Test 1",
+      "module": "Academic",
+      "passage_number": 1,
+      "title": "A spark, a flint: How fire leapt to life",
+      "question_range": [
+        1,
+        15
+      ],
+      "passage": "READING PASSAGE 1 You should spend about 20 minutes on Questions 1-15 which are based on Reading Passage 1 below A spark, a flint: How fire leapt to life The control of fire glasses were also was the first and used by Mexican perhaps greatest Aztecs and the of humanity’s Chinese. steps towards a Percussion life-enhancing methods of fire- technology lighting date back To early man, fire to Paleolithic times, was a divine gift when some Stone randomly delivered Age tool-makers in the form of discovered that lightning, forest chipping flints fire or burning lava. produced sparks. Unable to make The technique flame for became more themselves, the efficient after the earliest peoples discovery of iron, probabh stored fire about 5000 vears by keeping slow burning logs alight or by ago In Arctic North America, the Eskimos carrying charcoal in pots. produced a slow-burning spark by striking How and where man learnt how to produce quartz against iron pyrites, a compound that flame at will is unknown. It was probably a contains sulphur. The Chinese lit their fires secondary invention, accidentally made by striking porcelain with bamboo. In during tool-making operations with wood or Europe, the combination of steel, flint and stone. Studies of primitive societies suggest tinder remained the main method of fire- that the earliest method of making fire was lighting until the mid 19th century. through friction. European peasants would Fire-lighting was revolutionised by the insert a wooden drill in a round hole and discovery of phosphorus, isolated in 1669 rotate it briskly between their palms This by a German alchemist trying to transmute process could be speeded up by wrapping a silver into gold. Impressed by the element’s cord around the drill and pulling on each end. combustibility, several 17th century chemists The Ancient Greeks used lenses or concave used it to manufacture fire-lighting devices, mirrors to concentrate the sun’s rays and but the results were dangerously burning inflammable. With phosphorus costing the eqimalent of several hundred pounds per That was 62 years after a Swedish chemist ounce, the hrst matches were expensive. called Pasch had discovered non-toxic red The quest for a practical match really began or amorphous phosphorus, a development after 1781 when a group of French chemists exploited commercially by Pasch’s came up with the Phosphoric Candle or compatriot J E Lundstrom in 1885. Ethereal Match, a sealed glass tube Lundstrom’s safety matches were safe containing a twist of paper tipped with because the red phosphorus was non-toxic; phosphorus. When the tube was broken, air it was painted on to the striking surface rushed in, causing the phosphorus to self- instead of the match tip, which contained combust. An even more hazardous device, potassium chlorate with a relatively high popular in America, was the Instantaneous ignition temperature of 182 degrees Light Box — a bottle filled with sulphuric centigrade. acid into which splints treated with chemicals America lagged behind Europe in match were dipped. technology and safety standards. It wasn’t The first matches resembling those used until 1900 that the Diamond Match today were made in 1827 by John Walker, Company bought a French patent for safety an English pharmacist who borrowed the matches — but the formula did not work formula from a military rocket-maker called properly in the different climatic conditions Congreve. Costing a shilling a box, prevailing in America and it was another 11 Congreves were splints coated with sulphur years before scientists finally adapted the and tipped with potassium chlorate. To light French patent for the US. them, the user drew them quickly through The Americans, however, can claim several folded glass paper. “firsts” in match technology and marketing. Walker never patented his invention, and In 1892 the Diamond Match Company three years later it was copied by a Samuel pioneered book matches. The innovation Jones, who marketed his product as Lucifers. didn’t catch on until after 1896, when a About the same time, a French chemistry brewery had the novel idea of advertising student called Charles Sauria produced the its product in match books. Today book first “strike-anywhere” match by substituting matches are the most widely used type in white phosphorus for the potassium chlorate the US, with 90 percent handed out free by in the Walker formula. However, since white hotels, restaurants and others. phosphorus is a deadly poison, from 1845 Other American innovations include an anti- match-makers exposed to its fumes afterglow solution to prevent the match from succumbed to necrosis, a disease that eats smouldering after it has been blown out; and away jaw-bones. It wasn’t until 1906 that the the waterproof match, which lights after substance was eventually banned. eight hours in water.",
+      "questions_instructions": "Questions 1-8 Complete the summary below. Choose your answers from the box at the bottom of the page and write them in boxes 1 8 on your answer sheet. NB There are more words than spaces so you will not use them all You may use any of the words more than once. EARLY FIRE-LIGHTING METHODS Primitive societies saw fire as a ... (Example) ... gift. Answer heavenly They tried to ... (1) ... burning logs or charcoal ... (2) ... that they could create fire themselves. It is suspected that the first man-made flames were produced by ... (3) ... The very first fire-lighting methods involved the creation of ... (4) ... by, for example, rapidly ... (5) ... a wooden stick in a round hole. The use of ... (6) ... or persistent chipping was also widespread in Europe and among other peoples such as the Chinese and ... (7) ... . European practice of this method continued until the 1850s ... (8) ... the discovery of phosphorus some years earlier. List of Words Mexicans random rotating despite preserve realising sunlight lacking heavenly percussion chance friction unaware without make heating Eskimos surprised until smoke Questions 9-15 Look at the following notes that have been made about the matches described in Reading Passage 1. Decide which type of match (A-H) corresponds with each description and write your answers in boxes 9 15 on your answer sheet. NB There are more matches than descriptions so you will not use them all. You may use any match more than once. Example Answer could be lit after soaking in water H NOTES 9 made using a less poisonous type of phosphorus 10 identical to a previous type of match 11 caused a deadly illness 12 first to look like modern matches 13 first matches used for advertising 14 relied on an airtight glass container 15 made with the help of an army design Types of Matches A the Ethereal Match B the Instantaneous Lightbox C Congreves D Lucifers E the first strike-anywhere match F Lundstrom’s safety match G book matches H waterproof matches",
+      "questions": [
+        {
+          "number": 1,
+          "question_text": "They tried to ... (1) ... burning logs or charcoal ... (2) ... that they could create fire themselves. It is suspected that the first man-made flames were produced",
+          "answer": "preserve",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "preserve"
+        },
+        {
+          "number": 2,
+          "question_text": "They tried to ... (1) ... burning logs or charcoal ... (2) ... that they could create fire themselves. It is suspected that the first man-made flames were produced",
+          "answer": "unaware",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "unaware"
+        },
+        {
+          "number": 3,
+          "question_text": "by ... (3) ...",
+          "answer": "chance",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "chance"
+        },
+        {
+          "number": 4,
+          "question_text": "The very first fire-lighting methods involved the creation of ... (4) ... by, for example, rapidly ... (5) ... a wooden stick in a round hole. The use of ... (6) ...",
+          "answer": "friction",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "friction"
+        },
+        {
+          "number": 5,
+          "question_text": "example, rapidly ... (5) ... a wooden stick in a round hole. The use of ... (6) ... or persistent chipping was also widespread in Europe and among other peoples",
+          "answer": "rotating",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "rotating"
+        },
+        {
+          "number": 6,
+          "question_text": "example, rapidly ... (5) ... a wooden stick in a round hole. The use of ... (6) ... or persistent chipping was also widespread in Europe and among other peoples",
+          "answer": "percussion",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "percussion"
+        },
+        {
+          "number": 7,
+          "question_text": "such as the Chinese and ... (7) ... . European practice of this method continued until the 1850s ... (8) ... the discovery of phosphorus some years earlier.",
+          "answer": "Eskimos",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "Eskimos"
+        },
+        {
+          "number": 8,
+          "question_text": "until the 1850s ... (8) ... the discovery of phosphorus some years earlier.",
+          "answer": "despite",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "despite"
+        },
+        {
+          "number": 9,
+          "question_text": "made using a less poisonous type of phosphorus",
+          "answer": "F",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "F"
+        },
+        {
+          "number": 10,
+          "question_text": "identical to a previous type of match",
+          "answer": "D",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "D"
+        },
+        {
+          "number": 11,
+          "question_text": "caused a deadly illness",
+          "answer": "E",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "E"
+        },
+        {
+          "number": 12,
+          "question_text": "first to look like modern matches",
+          "answer": "C",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "C"
+        },
+        {
+          "number": 13,
+          "question_text": "first matches used for advertising",
+          "answer": "G",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "G"
+        },
+        {
+          "number": 14,
+          "question_text": "relied on an airtight glass container",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 15,
+          "question_text": "made with the help of an army design",
+          "answer": "C",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "C"
+        }
+      ]
+    },
+    {
+      "id": "PracticeTest1-P2",
+      "test": "Practice Test 1",
+      "module": "Academic",
+      "passage_number": 2,
+      "title": "Zoo conservation programmes",
+      "question_range": [
+        16,
+        28
+      ],
+      "passage": "READING PASSAGE 2 You should spend about 20 minutes on Questions 16-28 which are based on Reading Passage 2 below. Zoo conservation programmes One of London Zoo’s recent advertisements caused me some irritation, so patently did it distort reality. Headlined “Without zoos you might as well tell these animals to get stuffed”, it was bordered with illustrations of several endangered species and went on to extol the myth that without zoos like London Zoo these animals “will almost certainly disappear forever”. With the zoo world’s rather mediocre record on conservation, one might be forgiven for being slightly sceptical about such an advertisement. Zoos were originally created as places of entertainment, and their suggested involvement with conservation didn’t seriously arise until about 30 years ago, when the Zoological Society of London held the first formal international meeting on the subject. Eight years later, a series of world conferences took place, entitled “The Breeding of Endangered Species”, and from this point onwards conservation became the zoo community’s buzzword. This commitment has now been clearh defined in The World Zpo Conservation Strategy (WZGS, September 1993), which although an important and welcome document does seem to be based on an unrealistic optimism about the nature of the zoo industry The WZCS estimates that there are about 10,000 zoos in the world, of which around 1,000 represent a core of quality collections capable of participating in co-ordinated conservation programmes. This is probably the document’s first failing, as I believe that 10,000 is a serious underestimate of the total number of places masquerading as zoological establishments. Of course it is difficult to get accurate data but, to put the issue into perspective, I have found that, in a year of working in Eastern Europe, I discover fresh zoos on almost a weekly basis. The second flaw in the reasoning of the WZCS document is the naive faith it places in its 1,000 core zoos. One would assume that the calibre of these institutions would have been carefully examined, but it appears that the criterion for inclusion on this select list might merely be that the zoo is a member of a zoo federation or association. This might be a good starting point, working on the premise that members must meet certain standards, but again the facts don’t support the theory. The greatly respected American Association of Zoological Parks and Aquariums (AAZPA) has had extremely dubious members, and in the UK the Federation of Zoological Gardens of Great Britain and Ireland has occasionally had members that have been roundly censured in the national press. These include Robin Hill Adventure Park on the Isle of Wight, which many considered the most notorious collection of animals in the country. This establishment, which for years was protected by the Isle’s local council (which viewed it as a tourist amenity), was finally closed down following a damning report by a veterinary inspector appointed under the terms of the Zoo Licensing Act 1981. As it was always a collection of dubious repute, one is obliged to reflect upon the standards that the Zoo Federation sets when granting membership. The situation is even worse in developing countries where little money is available for redevelopment and it is hard to see a way of incorporating collections into the overall scheme of the WZCS. Even assuming that the WZCS’s 1,000 core zoos are all of a high standard complete with scientific staff and research facilities, trained and dedicated keepers, accommodation that permits normal or natural behaviour, and a policy of co-operating fully with one another what might be the potential for conservation? Colin Tudge, author of Last Animals at the Zoo (Oxford University Press, 1992), argues that “if the world”s zoos worked together in co-operative breeding programmes, then even without further expansion they could save around 2,000 species of endangered land vertebrates’. This seems an extremely optimistic proposition from a man who must be aware of the failings and weaknesses of the zoo industry the man who, when a member of the council of London Zoo, had to persuade the zoo to devote more of its activities to conservation. Moreover, where are the facts to support such optimism? Today approximately 16 species might be said to have been “saved” by captive breeding programmes, although a number of these can hardly be looked upon as resounding successes. Beyond that, about a further 20 species are being seriously considered for zoo conservation programmes. Given that the international conference at London Zoo was held 30 years ago, this is pretty slow progress, and a long way off Tudge’s target of 2,000.",
+      "questions_instructions": "Questions 16-22 Do the following statements agree with the views of the writer in Reading Passage 2? In boxes 16-22 write YES if the statement agrees with the writer NO if the statement contradicts the writer NOT GIVEN if it is impossible to say what the writer thinks about this Example Answer London Zoos advertisements are poorly presented. NOT GIVEN 16 London Zoo’s advertisements are dishonest. 17 Zoos made an insignificant contribution to conservation up until 30 years ago. 18 The WZCS document is not known in Eastern Europe. 19 Zoos in the WZCS select list were carefully inspected. 20 No-one knew how the animals were being treated at Robin Hill Adventure Park. 21 Colin Tudge was dissatisfied with the treatment of animals at London Zoo. 22 The number of successful zoo conservation programmes is unsatisfactory. Questions 23-25 Choose the appropriate letters A-D and write them in boxes 23-25 on your answer sheet. 23 What were the objectives of the WZCS document? A to improve the calibre of zoos world-wide B to identify zoos suitable for conservation practice C to provide funds for zoos in underdeveloped countries D to list the endangered species of the world 24 Why does the writer refer to Robin Hill Adventure Park? A to support the Isle of Wight local council B to criticise the 1981 Zoo Licensing Act C to illustrate a weakness in the WZCS document D to exemplify the standards in AAZPA zoos 25 What word best describes the writer’s response to Colin Tudges’ prediction on captive breeding programmes? A disbelieving B impartial C prejudiced D accepting Questions 26-28 The writer mentions a number oj factors H hich lead him to doubt the value of the WZCS document Which THREE of the following factors are mentioned? Write your answers (A-F) in boxes 26-28 on your answer sheet. List of Factors A the number of unregistered zoos in the world B the lack of money in developing countries C the actions of the Isle of Wight local council D the failure of the WZCS to examine the standards of the “core zoos” E the unrealistic aim of the WZCS in view of the number of species “saved” to date F the policies of WZCS zoo managers",
+      "questions": [
+        {
+          "number": 16,
+          "question_text": "London Zoo’s advertisements are dishonest.",
+          "answer": "YES",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "YES"
+        },
+        {
+          "number": 17,
+          "question_text": "Zoos made an insignificant contribution to conservation up until 30 years ago.",
+          "answer": "YES",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "YES"
+        },
+        {
+          "number": 18,
+          "question_text": "The WZCS document is not known in Eastern Europe.",
+          "answer": "NOT GIVEN",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NOT GIVEN"
+        },
+        {
+          "number": 19,
+          "question_text": "Zoos in the WZCS select list were carefully inspected.",
+          "answer": "NO",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NO"
+        },
+        {
+          "number": 20,
+          "question_text": "No-one knew how the animals were being treated at Robin Hill Adventure Park.",
+          "answer": "NO",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NO"
+        },
+        {
+          "number": 21,
+          "question_text": "Colin Tudge was dissatisfied with the treatment of animals at London Zoo.",
+          "answer": "NOT GIVEN",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NOT GIVEN"
+        },
+        {
+          "number": 22,
+          "question_text": "The number of successful zoo conservation programmes is unsatisfactory.",
+          "answer": "YES",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "YES"
+        },
+        {
+          "number": 23,
+          "question_text": "What were the objectives of the WZCS document?",
+          "answer": "B",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "B"
+        },
+        {
+          "number": 24,
+          "question_text": "Why does the writer refer to Robin Hill Adventure Park?",
+          "answer": "C",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "C"
+        },
+        {
+          "number": 25,
+          "question_text": "What word best describes the writer’s response to Colin Tudges’ prediction on captive breeding programmes?",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 26,
+          "question_text": "",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 27,
+          "question_text": "",
+          "answer": "D",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "D"
+        },
+        {
+          "number": 28,
+          "question_text": "",
+          "answer": "E",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "E"
+        }
+      ]
+    },
+    {
+      "id": "PracticeTest1-P3",
+      "test": "Practice Test 1",
+      "module": "Academic",
+      "passage_number": 3,
+      "title": "Architecture - Reaching for the Sky",
+      "question_range": [
+        29,
+        40
+      ],
+      "passage": "READING PASSAGE 3 You should spend about 20 minutes on Questions 29-40 which are based on Reading Passage 3 below. ARCHITECTURE - Reaching for the Sky Architecture is the art and conditions created by quick-and-easy-to-handle science of designing buildings industrialisation. A new style of reinforced concrete and an and structures. A building architecture emerged to reflect improved ability to reflects the scientific and more idealistic notions for the prefabricate building sections technological achievements future. It was made possible by meant that builders could of the age as well as the ideas new materials and construction meet the budgets of and aspirations of the techniques and was known as commissioning authorities designer and client. The Modernism. and handle a renewed appearance of individual By the 1930s many buildings demand for development buildings, however, is often emerging from this movement quickly and cheaply. But this controversial. were designed in the led to many badly designed The use of an architectural International Style. This was buildings, which discredited style cannot be said to start or largely characterised by the bold the original aims of finish on a specific date. use of new materials and simple, Modernism. Neither is it possible to say geometric forms, often with Influenced by Le exactly what characterises a white walls supported by stilt- Corbusier’s ideas on town particular movement. But the like pillars. These were stripped planning, every large British origins of what is now of unnecessary decoration that city built multi-storey housing generally known as modern would detract from their primary estates in the 1960s. Mass- architecture can be traced purpose — to be used or lived in. produced, low-cost high-rises back to the social and Walter Gropius, Charles seemed to offer a solution to technological changes of the Jeanneret (better known as Le the problem of housing a 18th and 19th centuries. Corbusier) and Ludwig Mies van growing inner-city population. Instead of using timber, der Rohe were among the most But far from meeting human stone and traditional building influential of the many architects needs, the new estates often techniques, architects began who contributed to the proved to be windswept to explore ways of creating development of Modernism in deserts lacking essential buildings by using the latest the first half of the century. But social facilities and services. technology and materials the economic depression of the Many of these buildings were such as steel, glass and 1930s and the second world war poorly designed and concrete strengthened steel (1939-45) prevented their ideas constructed and have since bars, known as reinforced from being widely realised until been demolished. concrete. Technological the economic conditions By the 1970s, a new respect advances also helped bring improved and war-torn cities for the place of buildings about the decline of rural had to be rebuilt. By the 1950s, within the existing townscape industries and an increase in the International Style had arose. Preserving historic urban populations as people developed into a universal buildings or keeping only their moved to the towns to work in approach to building, which facades (or fronts) grew the new factories. Such rapid standardised the appearance of common. Architects also and uncontrolled growth new buildings in cities across the began to make more use of helped to turn parts of cities world. building styles and materials into slums. Unfortunately, this Modernist that were traditional to the By the 1920s architects interest in geometric simplicity area. The architectural style throughout Europe were and function became exploited usually referred to as High reacting against the for profit. The rediscovery of Tech was also emerging. It celebrated scientific and different styles of architecture in Twentieth century engineering achievements by the same building became architecture will mainly be openly parading the known as Post Modern. Other remembered for its tall sophisticated techniques architects looked back to the buildings. They have been used in construction. Such classical tradition. The trend in made possible by the buildings are commonly architecture now favours smaller development of light steel made of metal and glass; scale building design that frames and safe passenger examples are Stansted reflects a growing public lifts. They originated in the US airport and the Lloyd’s awareness of environmental over a century ago to help building in London. issues such as energy meet the demand for more Disillusionment at the efficiency. Like the Modernists, economical use of land. As failure of many of the poor people today recognise that a construction techniques imitations of Modernist well designed environment improved, the skyscraper architecture led to interest in improves the quality of life but is became a reality. various styles and ideas from not necessarily achieved by the past and present. By the adopting one well defined style 1980s the coexistence of of architecture. Ruth Coleman",
+      "questions_instructions": "Questions 29-35 Complete the table below using information from Reading Passage 3. Write NO MORE THAN THREE WORDS for each answer. Write your answers in boxes 29-35 on your answer sheet. STYLE OF BUILDING PERIOD CHARACTERISTICS PERIOD MATERIALS Example Before 18th ... (29) ... century traditional introduction of steel, glass and exploration of latest 1920s ... (30) ... concrete technology 1930s - ... (31) ... geometric forms 1950s decline of pre-fabricated 1960s ... (32) ... Modernism sections end of Modernist ... (33) ... 1970s traditional materials era of historic buildings beginning of sophisticated techniques 1970s metal and glass ... (34) ... era paraded 1980s Post-Modernism ... (35) ... Questions 36-40 Reading Passage 3 describes a number of cause and effect relationships. Match each Cause (36-40) in List A, with its Effect (A-H) in List B. Write your answers (A-H) in boxes 36 40 on your answer sheet. NB There are more effects in List B than you will need, so you will not use all of them. You may use any effect more than once if you wish. List A CAUSES List B EFFECTS 36 A rapid movement of people from A The quality of life is improved. rural areas to cities is triggered by technological advance. B Architecture reflects the age. 37 Buildings become simple and C A number of these have been functional. knocked down. 38 An economic depression and the D Light steel frames and lifts are second world war hit Europe. developed. 39 Multi-storey housing estates are E Historical buildings are preserved. built according to contemporary ideas on town planning. F All decoration is removed. 40 Less land must be used for G Parts of cities become slums. building. H Modernist ideas cannot be put into practice until the second half of the 20th century. Writing WRITING",
+      "questions": [
+        {
+          "number": 29,
+          "question_text": "... (29) ... century",
+          "answer": "timber and stone",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "timber and stone"
+        },
+        {
+          "number": 30,
+          "question_text": "... (30) ...                  concrete                       technology 1930s -",
+          "answer": "Modernism",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "Modernism"
+        },
+        {
+          "number": 31,
+          "question_text": "... (31) ...                                               geometric forms 1950s",
+          "answer": "International style",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "International style"
+        },
+        {
+          "number": 32,
+          "question_text": "1960s                                                                              ... (32) ... Modernism                      sections",
+          "answer": "badly designed buildings",
+          "acceptable_alternatives": [
+            "multi-storey housing",
+            "mass-produced, low-cost high-rises"
+          ],
+          "answer_as_printed_in_key": "badly designed buildings//multi-storey housing//mass-produced, low-cost high-rises"
+        },
+        {
+          "number": 33,
+          "question_text": "end of Modernist                                                   ... (33) ... 1970s                                       traditional materials",
+          "answer": "preservation",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "preservation"
+        },
+        {
+          "number": 34,
+          "question_text": "... (34) ... era                                                paraded",
+          "answer": "High-Tech",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "High-Tech"
+        },
+        {
+          "number": 35,
+          "question_text": "1980s         Post-Modernism                                                       ... (35) ... Practice Test 1",
+          "answer": "co-existence of styles",
+          "acceptable_alternatives": [
+            "different styles together",
+            "styles mixed"
+          ],
+          "answer_as_printed_in_key": "co-existence of styles//different styles together//styles mixed"
+        },
+        {
+          "number": 36,
+          "question_text": "A rapid movement of people from         A    The quality of life is improved. rural areas to cities is triggered by",
+          "answer": "G",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "G"
+        },
+        {
+          "number": 37,
+          "question_text": "Buildings become simple and",
+          "answer": "F",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "F"
+        },
+        {
+          "number": 38,
+          "question_text": "An economic depression and the",
+          "answer": "H",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "H"
+        },
+        {
+          "number": 39,
+          "question_text": "Multi-storey housing estates are E    Historical buildings are preserved.",
+          "answer": "C",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "C"
+        },
+        {
+          "number": 40,
+          "question_text": "Less land must be used for              G    Parts of cities become slums. building.",
+          "answer": "D",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "D"
+        }
+      ]
+    },
+    {
+      "id": "PracticeTest2-P1",
+      "test": "Practice Test 2",
+      "module": "Academic",
+      "passage_number": 1,
+      "title": "Right and left-handedness in humans",
+      "question_range": [
+        1,
+        12
+      ],
+      "passage": "READING PASSAGE 1 You should spend about 20 minutes on Questions 1-12 which are based on Reading Passage 1 below. Right and left-handedness in humans Why do humans, virtually alone among all handed. Even among identical twins who animal species, display a distinct left or have exactly the same genes, one in six pairs right-handedness? Not even our closest will differ in their handedness. relatives among the apes possess such What then makes people left-handed if it is decided lateral asymmetry, as psychologists not simply genetic? Other factors must be call it. Yet about 90 per cent of every human at work and researchers have turned to the population that has ever lived appears to brain for clues. In the 1860s the French have been right-handed. Professor Bryan surgeon and anthropologist, Dr Paul Broca, Turner at Deakin University has studied the made the remarkable finding that patients research literature on left-handedness and who had lost their powers of speech as a found that handedness goes with sidedness. result of a stroke (a blood clot in the brain) So nine out of ten people are right-handed had paralysis of the right half of their body. and eight are right-footed. He noted that this He noted that since the left hemisphere of distinctive asymmetry in the human the brain controls the right half of the body, population is itself systematic. “Humans and vice versa, the brain damage must have think in categories: black and white, up and been in the brain’s left hemisphere. down, left and right. It”s a system of signs Psychologists now believe that among that enables us to categorise phenomena that right-handed people, probably 95 per cent are essentially ambiguous.’ have their language centre in the left Research has shown that there is a genetic hemisphere, while 5 per cent have right- or inherited element to handedness. But sided language. Left-handers, however, do while left-handedness tends to run in not show the reverse pattern but instead a families, neither left nor right handers will majority also have their language in the left automatically produce off-spring with the hemisphere. Some 30 per cent have right same handedness; in fact about 6 per cent hemisphere language. of children with two right-handed parents Dr Brinkman, a brain researcher at the will be left-handed. However, among two Australian National University in Canberra, left-handed parents, perhaps 40 per cent of has suggested that evolution of speech went the children will also be left-handed. With with right-handed preference. According to one right and one left-handed parent, 15 to Brinkman, as the brain evolved, one side 20 per cent of the offspring will be left- became specialised for fine control of that of a boy. So, if something happens to movement (necessary for producing speech) the brain’s development during pregnancy, and along with this evolution came right- it is more likely to be affected in a male hand preference. According to Brinkman, and the hemisphere more likely to be most left-handers have left hemisphere involved is the left. The brain may become dominance but also some capacity in the less lateralised and this in turn could result right hemisphere. She has observed that if a in left-handedness and the development of left-handed person is brain-damaged in the certain superior skills that have their origins left hemisphere, the recovery of speech is in the left hemisphere such as logic, quite often better and this is explained by rationality and abstraction. It should be no the fact that left-handers have a more surprise then that among mathematicians bilateral speech function. and architects, left-handers tend to be more In her studies of macaque monkeys, common and there are more left-handed Brinkman has noticed that primates males than females. (monkeys) seem to learn a hand preference The results of this research may be some from their mother in the first year of life but consolation to left-handers who have for this could be one hand or the other. In centuries lived in a world designed to suit humans, however, the specialisation in right-handed people. However, what is (unction of the two hemispheres results in alarming, according to Mr. Charles Moore, anatomical differences: areas that are a writer and journalist, is the way the word involved with the production of speech are “right” reinforces its own virtue. usually larger on the left side than on the Subliminally he says, language tells people right. Since monkeys have not acquired the to think that anything on the right can be art of speech, one would not expect to see trusted while anything on the left is such a variation but Brinkman claims to have dangerous or even sinister. We speak of left- discovered a trend in monkeys towards the handed compliments and according to asymmetry that is evident in the human Moore, “it is no coincidence that left- brain. handed children, forced to use their right Two American researchers, Geschwind and hand, often develop a stammer as they are Galaburda, studied the brains of human robbed of their freedom of speech”. embryos and discovered that the left-right However, as more research is undertaken asymmetry exists before birth. But as the on the causes of left-handedness, attitudes brain develops, a number of things can affect towards left-handed people are gradually it. Every brain is initially female in its changing for the better. Indeed when the organisation and it only becomes a male champion tennis player Ivan Lendl was brain when the male foetus begins to secrete asked what the single thing was that he hormones. Geschwind and Galaburda knew would choose in order to improve his game, that different parts of the brain mature at he said he would like to become a left- different rates; the right hemisphere hander. develops first, then the left. Moreover, a Geoff Maslen girl’s brain develops somewhat faster than",
+      "questions_instructions": "Questions 1-7 Use the information in the text to match the people (listed A-E) with the opinions (listed 1-7) below. Write the appropriate letter (A-E) in boxes 1-7 on your answer sheet. Some people match more than one opinion. A Dr Broca B Dr Brinkman C Geschwind and Galaburda D Charles Moore E Professor Turner Example Answer Monkeys do not show a species specific preference for left or right-handedness. B 1 Human beings started to show a preference for right-handedness when they first developed language. 2 Society is prejudiced against left-handed people. 3 Boys are more likely to be left-handed. 4 After a stroke, left-handed people recover their speech more quickly than right- handed people. 5 People who suffer strokes on the left side of the brain usually lose their power of speech. 6 The two sides of the brain develop different functions before birth. 7 Asymmetry is a common feature of the human body. Questions 8-10 Using the information in the passage, complete the table below. Write your answers in boxes 8 10 on your answer sheet. Percentage of children left-handed One parent left-handed ... (8) ... One parent right-handed Both parents left-handed ... (9) ... Both parents right-handed ... (10) ... Questions 11-12 Choose the appropriate letters A-D and write them in boxes 11 and 12 on your answer sheet. 11 A study of monkeys has shown that A monkeys are not usually right-handed. B monkeys display a capacity for speech. C monkey brains are smaller than human brains. D monkey brains are asymmetric. 12 According to the writer, left-handed people A will often develop a stammer. B have undergone hardship for years. C are untrustworthy. D are good tennis players.",
+      "questions": [
+        {
+          "number": 1,
+          "question_text": "Human beings started to show a preference for right-handedness when they first developed language.",
+          "answer": "B",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "B"
+        },
+        {
+          "number": 2,
+          "question_text": "Society is prejudiced against left-handed people.",
+          "answer": "D",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "D"
+        },
+        {
+          "number": 3,
+          "question_text": "Boys are more likely to be left-handed.",
+          "answer": "C",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "C"
+        },
+        {
+          "number": 4,
+          "question_text": "After a stroke, left-handed people recover their speech more quickly than right- handed people.",
+          "answer": "B",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "B"
+        },
+        {
+          "number": 5,
+          "question_text": "People who suffer strokes on the left side of the brain usually lose   their power of speech.",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 6,
+          "question_text": "The two sides of the brain develop different functions before birth.",
+          "answer": "C",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "C"
+        },
+        {
+          "number": 7,
+          "question_text": "Asymmetry is a common feature of the human body.",
+          "answer": "E",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "E"
+        },
+        {
+          "number": 8,
+          "question_text": "... (8) ... One parent right-handed",
+          "answer": "15-20%",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "15-20%"
+        },
+        {
+          "number": 9,
+          "question_text": "Both parents left-handed                          ... (9) ...",
+          "answer": "40%",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "40%"
+        },
+        {
+          "number": 10,
+          "question_text": "on your answer sheet.",
+          "answer": "6%",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "6%"
+        },
+        {
+          "number": 11,
+          "question_text": "A study of monkeys has shown that",
+          "answer": "D",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "D"
+        },
+        {
+          "number": 12,
+          "question_text": "According to the writer, left-handed people",
+          "answer": "B",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "B"
+        }
+      ]
+    },
+    {
+      "id": "PracticeTest2-P2",
+      "test": "Practice Test 2",
+      "module": "Academic",
+      "passage_number": 2,
+      "title": "Migratory beekeeping",
+      "question_range": [
+        13,
+        27
+      ],
+      "passage": "READING PASSAGE 2 You should spend about 20 minutes on Questions 13-27 which are based on Reading Passage 2 below. MIGRATORY BEEKEEPING Taking Wing To eke out a full-time living from their honeybees, about half the nation’s 2,000 commercial beekeepers pull up stakes each spring, migrating north to find more flowers for their bees. Besides turning floral nectar into honey, these hardworking insects also pollinate crops for farmers -for a fee. As autumn approaches, the beekeepers pack up their hives and go south, scrambling for pollination contracts in hot spots like California’s fertile Central Valley. Of the 2,000 commercial beekeepers in the money — for their keepers. Second, United States about half migrate This pays beekeepers can carry their hives to farmers off in two ways Moving north in the summer who need bees to pollinate their crops. Every and south in the winter lets bees work a longer spring a migratory beekeeper in California blooming season, making more honey — and may move up to 160 million bees to flowering fields in Minnesota and every produce as much honey as possible during winter his family may haul the hives back to this period, the beekeepers open the hives California, where farmers will rent the bees and stack extra boxes called supers on top. to pollinate almond and cherry trees. These temporary hive extensions contain Migratory beekeeping is nothing new. The frames of empty comb for the bees to fill ancient Egyptians moved clay hives, with honey. In the brood chamber below, the probably on rafts, down the Nile to follow bees will stash honey to eat later. To prevent the bloom and nectar flow as it moved toward the queen from crawling up to the top and Cairo. In the 1880s North American laying eggs, a screen can be inserted beekeepers experimented with the same idea, between the brood chamber and the supers. moving bees on barges along the Mississippi Three weeks later the honey can be gathered. and on waterways in Florida, but their lighter, Foul smelling chemicals are often used to wooden hives kept falling into the water. irritate the bees and drive them down into Other keepers tried the railroad and horse- the hive’s bottom boxes, leaving the honey- drawn wagons, but that didn’t prove practical. filled supers more or less bee free. These Not until the 1920s when cars and trucks can then be pulled off the hive. They are became affordable and roads improved, did heavy with honey and may weigh up to 90 migratory beekeeping begin to catch on. pounds each. The supers are taken to a For the Californian beekeeper, the pollination warehouse. In the extracting room, the season begins in February. At this time, the frames are lilted out and lowered into an beehives are in particular demand by farmers “uncapper” where rotating blades shave who have almond groves; they need two away the wax that covers each cell. The hives an acre. For the three-week long bloom, uncapped frames are put in a carousel that beekeepers can hire out their hives for $32 sits on the bottom of a large stainless steel each. It’s a bonanza for the bees too. Most drum. The carousel is filled to capacity with people consider almond honey too bitter to 72 frames. A switch is flipped and the frames eat so the bees get to keep it for themselves. begin to whirl at 300 revolutions per minute; centrifugal force throws the honey out of By early March it is time to move the bees. the combs. Finally the honey is poured into It can take up to seven nights to pack the barrels for shipment. 4,000 or so hives that a beekeeper may own. These are not moved in the middle of the day After this, approximately a quarter of the because too many of the bees would end up hives weakened by disease, mites, or an homeless. But at night, the hives are stacked ageing or dead queen, will have to be onto wooden pallets, back-to-back in sets of replaced. To create new colonies, a healthy four, and lifted onto a truck. It is not necessary double hive, teeming with bees, can be to wear gloves or a beekeeper’s veil because separated into two boxes. One half will hold the hives are not being opened and the bees the queen and a young, already mated queen should remain relatively quiet. Just in case can be put in the other half, to make two some are still lively, bees can be pacified with hives from one. By the time the flowers a few puffs of smoke blown into each hive’s bloom, the new queens will be laying eggs, narrow entrance. filling each hive with young worker bees. The beekeeper’s family will then migrate In their new location, the beekeeper will pay with them to their summer location. the farmer to allow his bees to feed in such places as orange groves. The honey produced Adapted from “America's Beekeepers: here is fragrant and sweet and can be sold by Hives for Hire” by Alan Mairson, the beekeepers. To encourage the bees to National Geographic.",
+      "questions_instructions": "Questions 13-19 The flow chart below outlines the movements of the migratory beekeeper as described in Reading Passage 2 Complete the flow chart Choose your answers from the box at the bottom of the page and write your answers in boxes 13 19 on your answer sheet. BEEKEEPER MOVEMENTS Example Answer pollinate In February, Californian farmers hire bees to help ...........................................almond trees. In March, beekeepers ... (13) ... for migration at night when the hives are ... (14) ... and the bees are generally tranquil. A little ... (15) ... can ensure that this is the case. They transport their hives to orange groves where farmers ... (16) ... beekeepers for placing them on their land. Here the bees make honey. After three weeks, the supers can be taken to a warehouse where ... (17) ... are used to remove the wax and extract the honey from the ... (18) ... . After the honey collection, the old hives are rejected. Good double hives are ... (19) ... and re-queened and the beekeeper transports them to their summer base. List of Words/Phrases smoke chemicals pay barrels protection charge set off light split pollinate machines supers combs screen prepare full empty queens Questions 20-23 Label the diagram below Choose ONE OR TWO WORDS from the Reading Passage for each answer Write your answers in boxes 20-23 on your answer sheet. A BEEHIVE Questions 24-27 Do the following statements agree with the information given in Reading Passage 2? In boxes 24-27 write. YES if the statement agrees with the information given NO if the statement contradicts the information given NOT GIVEN if there is no information about this 24 The Egyptians keep bees on the banks of the Nile. 25 First attempts at migratory beekeeping in America were unsuccessful. 26 Bees keep honey for themselves in the bottom of the hive. 27 The honey is spun to make it liquid.",
+      "questions": [
+        {
+          "number": 13,
+          "question_text": "In March, beekeepers ... (13) ... for migration at night when the hives are ... (14) ... and the bees are generally tranquil. A little ... (15) ... can ensure that this is the case.",
+          "answer": "prepare",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "prepare"
+        },
+        {
+          "number": 14,
+          "question_text": "In March, beekeepers ... (13) ... for migration at night when the hives are ... (14) ... and the bees are generally tranquil. A little ... (15) ... can ensure that this is the case.",
+          "answer": "full",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "full"
+        },
+        {
+          "number": 15,
+          "question_text": "the bees are generally tranquil. A little ... (15) ... can ensure that this is the case.",
+          "answer": "smoke",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "smoke"
+        },
+        {
+          "number": 16,
+          "question_text": "They transport their hives to orange groves where farmers ... (16) ... beekeepers for placing them on their land. Here the bees make honey.",
+          "answer": "charge",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "charge"
+        },
+        {
+          "number": 17,
+          "question_text": "After three weeks, the supers can be taken to a warehouse where ... (17) ... are used to remove the wax and extract the honey from the ... (18) ... .",
+          "answer": "machines",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "machines"
+        },
+        {
+          "number": 18,
+          "question_text": "remove the wax and extract the honey from the ... (18) ... .",
+          "answer": "combs",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "combs"
+        },
+        {
+          "number": 19,
+          "question_text": "After the honey collection, the old hives are rejected. Good double hives are ... (19) ... and re-queened and the beekeeper transports them to their summer base.",
+          "answer": "split",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "split"
+        },
+        {
+          "number": 20,
+          "question_text": "",
+          "answer": "(hexagonal) cells",
+          "acceptable_alternatives": [
+            "comb"
+          ],
+          "answer_as_printed_in_key": "(hexagonal) cells//comb"
+        },
+        {
+          "number": 21,
+          "question_text": "",
+          "answer": "frames (of comb)",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "frames (of comb)"
+        },
+        {
+          "number": 22,
+          "question_text": "",
+          "answer": "screen",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "screen"
+        },
+        {
+          "number": 23,
+          "question_text": "",
+          "answer": "brood chamber",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "brood chamber"
+        },
+        {
+          "number": 24,
+          "question_text": "The Egyptians keep bees on the banks of the Nile.",
+          "answer": "NOT GIVEN",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NOT GIVEN"
+        },
+        {
+          "number": 25,
+          "question_text": "First attempts at migratory beekeeping in America were unsuccessful.",
+          "answer": "YES",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "YES"
+        },
+        {
+          "number": 26,
+          "question_text": "Bees keep honey for themselves in the bottom of the hive.",
+          "answer": "YES",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "YES"
+        },
+        {
+          "number": 27,
+          "question_text": "The honey is spun to make it liquid.",
+          "answer": "NO",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NO"
+        }
+      ]
+    },
+    {
+      "id": "PracticeTest2-P3",
+      "test": "Practice Test 2",
+      "module": "Academic",
+      "passage_number": 3,
+      "title": "Tourism",
+      "question_range": [
+        28,
+        41
+      ],
+      "passage": "READING PASSAGE 3 You should spend about 20 minutes on Questions 28-41 which are based on Reading Passage 3 below. practices new socialised forms of provision TOURISM have developed in order to cope with the mass character of the gazes of tourists as opposed to the individual character of A Tourism, holidaymaking and travel are these travel Places are chosen to be visited and days more significant social phenomena be gazed upon because there is an than most commentators have considered anticipation especially through On the face of it there could not be a more daydreaming and fantasy of intense trivial subject for a book And indeed since pleasures, either on a different scale or social scientists have had considerable involving different senses from those difficulty explaining weightier topics such as customarily encountered Such anticipation work or politics it might be thought that they is constructed and sustained through a would have great difficulties in accounting variety of non-tourist practices such as for more trivial phenomena such as films TV literature, magazines records and holidaymakmg However there are videos which construct and reinforce this interesting parallels with the study of daydreaming deviance This involves the investigation of D Tourists tend to visit features of landscape bizarre and idiosyncratic social practices and townscape which separate them off which happen to be defined as deviant in from everyday experience Such aspects some societies but not necessarily in others are viewed because they are taken to be in The assumption is that the investigation of some sense out of the ordinary The deviance can reveal interesting and viewing of these tourist sights often significant aspects of normal societies It involves different forms of social patterning could be said that a similar analysis can be with a much greater sensitivity to visual applied to tourism elements of landscape or townscape than B Tourism is a leisure activity which is normally found in everyday life People presupposes its opposite namely regulated linger over these sights in a way that they and organised work It is one manifestation would not normally do in their home of how work and leisure are organised as environment and the vision is objectified or separate and regulated spheres of social captured through photographs postcards practice in modern societies Indeed acting films and so on which enable the memory as a tourist is one of the defining to be endlessly reproduced and recaptured characteristics of being modern’ and the popular concept of tourism is that it is E One of the earliest dissertations on the organised within particular places and subject of tourism is Boorstins analysis of occurs for regularised periods of time Tourist the pseudo event (1964) where he argues relationships arise from a movement of that contemporary Americans cannot people to and their stay in various experience reality’ directly but thrive on destinations This necessarily involves some “pseudo events Isolated from the host movement that is the journey and a period environment and the local people the of stay in a new place or places The journey mass tourist travels in guided groups and and the stay are by definition outside the finds pleasure in inauthentic contrived normal places of residence and work and attractions gullibly enjoying the pseudo are of a short term and temporary nature events and disregarding the real world and there is a clear intention to return outside Over time the images generated “home within a relatively short period of time of different tourist sights come to constitute a closed self-perpetuating C A substantial proportion of the population of system of illusions which provide the modern societies engages in such tourist tourist with the basis for selecting and evaluating potential places to visit Such the provision of such objects and, on the visits are made says Boorstin, within the other hand changing class, gender, and “environmental bubble of the familiar generational distinctions of taste within the American style hotel which insulates the potential population of visitors It has been tourist from the strangeness of the host said that to be a tourist is one of the environment characteristics of the “modern experience Not to go away is like not possessing a car F To service the burgeoning tourist industry, or a nice house Travel is a marker of status an array of professionals has developed in modern societies and is also thought to who attempt to reproduce ever-new objects be necessary for good health The role of for the tourist to look at These objects or the professional, therefore, is to cater for places are located in a complex and the needs and tastes of the tourists in changing hierarchy This depends upon the accordance with their class and overall interplay between, on the one hand, expectations competition between interests involved in",
+      "questions_instructions": "Questions 28-32 Raiding Passage 3 has 6 paragraphs (A-F) Choose the most suitable heading for each paragraph from the list of headings below Write the appropriate numbers (i-ix) in boxes 28 32 on your answer sheet Paragraph D has been done for you as an example. NB There are more headings than paragraphs so you will not use all of them You may use any heading more than once. List of Headings i The politics of tourism ii The cost of tourism iii Justifying the study of tourism iv Tourism contrasted with travel v The essence of modern tourism vi Tourism versus leisure vii The artificiality of modern tourism viii The role of modern tour guides ix Creating an alternative to the everyday experience 28 Paragraph A 29 Paragraph B 30 Paragraph C Example Answer Paragraph D ix 31 Paragraph E 32 Paragraph F Questions 33-37 Do the following statements agree with the views of the writer in Reading Passage 3? In boxes 33-37 write YES if the statement agrees with the writer NO if the statement contradicts the writer NOT GIVEN if it is impossible to say what the writer thinks about this Example Answer People who can’t afford to travel watch films and TV. NOT GIVEN 33 Tourism is a trivial subject. 34 An analysis of deviance can act as a model for the analysis of tourism. 35 Tourists usually choose to travel overseas. 36 Tourists focus more on places they visit than those at home. 37 Tour operators try to cheat tourists. Questions 38-41 Chose one phrase (A-H) from the list of phrases to complete each key point below. Write the appropriate letters (A-H) in boxes 38-41 on your answer sheet. The information in the completed sentences should be an accurate summary of points made by the writer. NB There are more phrases A-H than sentences so you will not use them all. You may use any phrase more than once. 38 Our concept of tourism arises from ... 39 The media can be used to enhance ... 40 People view tourist landscapes in a different way from ... 41 Group tours encourage participants to look at ... List of Phrases A local people and their environment. E the individual character of travel. B the expectations of tourists. F places seen in everyday life. C the phenomena of holidaymaking. G photographs which recapture our D the distinction we make between holidays. work and leisure. H sights designed specially for tourists. Writing WRITING",
+      "questions": [
+        {
+          "number": 28,
+          "question_text": "Paragraph A",
+          "answer": "iii",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "iii"
+        },
+        {
+          "number": 29,
+          "question_text": "Paragraph B",
+          "answer": "v",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "v"
+        },
+        {
+          "number": 30,
+          "question_text": "Paragraph C Example                                                              Answer",
+          "answer": "iv",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "iv"
+        },
+        {
+          "number": 31,
+          "question_text": "Paragraph E",
+          "answer": "vii",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "vii"
+        },
+        {
+          "number": 32,
+          "question_text": "on your answer sheet Paragraph D has been done for you as an example. NB There are more headings than paragraphs so you will not use all of them You may use any",
+          "answer": "viii",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "viii"
+        },
+        {
+          "number": 33,
+          "question_text": "Tourism is a trivial subject.",
+          "answer": "NO",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NO"
+        },
+        {
+          "number": 34,
+          "question_text": "An analysis of deviance can act as a model for the analysis of tourism.",
+          "answer": "YES",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "YES"
+        },
+        {
+          "number": 35,
+          "question_text": "Tourists usually choose to travel overseas.",
+          "answer": "NOT GIVEN",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NOT GIVEN"
+        },
+        {
+          "number": 36,
+          "question_text": "Tourists focus more on places they visit than those at home.",
+          "answer": "YES",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "YES"
+        },
+        {
+          "number": 37,
+          "question_text": "Tour operators try to cheat tourists.",
+          "answer": "NOT GIVEN",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NOT GIVEN"
+        },
+        {
+          "number": 38,
+          "question_text": "Our concept of tourism arises from ...",
+          "answer": "D",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "D"
+        },
+        {
+          "number": 39,
+          "question_text": "The media can be used to enhance ...",
+          "answer": "B",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "B"
+        },
+        {
+          "number": 40,
+          "question_text": "People view tourist landscapes in a different way from ...",
+          "answer": "F",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "F"
+        },
+        {
+          "number": 41,
+          "question_text": "Group tours encourage participants to look at ...",
+          "answer": "H",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "H"
+        }
+      ]
+    },
+    {
+      "id": "PracticeTest3-P1",
+      "test": "Practice Test 3",
+      "module": "Academic",
+      "passage_number": 1,
+      "title": "Spoken Corpus Comes to Life",
+      "question_range": [
+        1,
+        12
+      ],
+      "passage": "READING PASSAGE 1 You should spend about 20 minutes on Questions 1-12 which are based on Reading Passage 2 below. SPOKEN CORPUS COMES TO LIFE A The compiling of dictionaries has been historically the provenance of studious professorial types - usually bespectacled - who love to pore over weighty tomes and make pronouncements on the finer nuances of meaning. They were probably good at crosswords and definitely knew a lot of words, but the image was always rather dry and dusty. The latest technology, and simple technology at that, is revolutionising the content of dictionaries and the way they are put together. B For the first time, dictionary publishers are incorporating real, spoken English into their data. It gives lexicographers (people who write dictionaries) access to a more vibrant, up-to-date vernacular language which has never really been studied before. In one project, 150 volunteers each agreed to discreetly tie a Walkman recorder to their waist and leave it running for anything up to two weeks. Every conversation they had was recorded. When the data was collected, the length of tapes was 35 times the depth of the Atlantic Ocean. Teams of audio typists transcribed the tapes to produce a computerised database of ten million words. C This has been the basis - along with an existing written corpus - for the Language Activator dictionary, described by lexicographer Professor Randolph Quirk as “the book the world has been waiting for”. It shows advanced foreign learners of English how the language is really used. In the dictionary, key words such as “eat” are followed by related phrases such as “wolf down” or “be a picky eater”, allowing the student to choose the appropriate phrase. D “This kind of research would be impossible without computers,” said Delia Summers, a director of dictionaries. “It has transformed the way lexicographers work. If you look at the word “like”, you may intuitively think that the first and most frequent meaning is the verb, as in “I like swimming”. It is not. It is the preposition, as in: “she walked like a duck”. Just because a word or phrase is used doesn’t mean it ends up in a dictionary. The sifting out process is as vital as ever. But the database does allow lexicographers to search for a word and find out how frequently it is used - something that could only be guessed at intuitively before. E Researchers have found that written English works in a very different way to spoken English. The phrase “say what you like” literally means “feel free to say anything you want”, but in reality it is used, evidence shows, by someone to prevent the other person voicing disagreement. The phrase “it”s a question of crops up on the database over and over again. It has nothing to do with enquiry, but it’s one of the most frequent English phrases which has never been in a language learner’s dictionary before: it is now. F The Spoken Corpus computer shows how inventive and humorous people are when they are using language by twisting familiar phrases for effect. It also reveals the power of the pauses and noises we use to play for time, convey emotion, doubt and irony. G For the moment, those benefiting most from the Spoken Corpus are foreign learners. “Computers allow lexicographers to search quickly through more examples of real English,” said Professor Geoffrey Leech of Lancaster University. “They allow dictionaries to be more accurate and give a feel for how language is being used.” The Spoken Corpus is part of the larger British National Corpus, an initiative carried out by several groups involved in the production of language learning materials: publishers, universities and the British Library.",
+      "questions_instructions": "Questions 1-6 Reading Passage 1 has seven paragraphs (A-G). Choose the most suitable heading for each paragraph from the list of headings below. Write the appropriate numbers (i-xi) in boxes 1-6 on your answer sheet. Paragraph C has been done for you as an example. NB There are more headings than paragraphs so you will not use all of them. You may use any heading more than once. List of Headings i Grammar is corrected ii New method of research iii Technology learns from dictionaries iv Non-verbal content v The first study of spoken language vi Traditional lexicographical methods vii Written English tells the truth viii New phrases enter dictionary ix A cooperative research project x Accurate word frequency counts xi Alternative expressions provided 1 Paragraph A 2 Paragraph B Example Answer Paragraph C xi 3 Paragraph D 4 Paragraph E 5 Paragraph F 6 Paragraph G Questions 7-11 The diagram below illustrates the information provided in paragraphs B-F of Reading Passage 1 Complete the labels on the diagram with an appropriate word or words Use NO MORE THAN THREE WORDS for each space Write your answers in boxes 7 11 on your answer sheet Example Current, real-life data The portrayal of collected during feelings through Reseach ........................................ ... (11) ... Spoken Corpus Data from computer ... (7) ... written corpus LANGUAGE ACTIVATOR Key words Differences between and written and ... (8) ... Most frequently ... (10) ... use used ... (9) ... of words. Choose the appropriate letter A-D and write it in box 12 on your answer sheet 12 Why was this article written? A To give an example of a current dictionary. B To announce a new approach to dictionary writing. C To show how dictionaries have progressed over the years. D To compare the content of different dictionaries",
+      "questions": [
+        {
+          "number": 1,
+          "question_text": "Paragraph A",
+          "answer": "vi",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "vi"
+        },
+        {
+          "number": 2,
+          "question_text": "Paragraph B Example                                                    Answer",
+          "answer": "ii",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "ii"
+        },
+        {
+          "number": 3,
+          "question_text": "Paragraph D",
+          "answer": "x",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "x"
+        },
+        {
+          "number": 4,
+          "question_text": "Paragraph E",
+          "answer": "viii",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "viii"
+        },
+        {
+          "number": 5,
+          "question_text": "Paragraph F",
+          "answer": "iv",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "iv"
+        },
+        {
+          "number": 6,
+          "question_text": "Paragraph G",
+          "answer": "ix",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "ix"
+        },
+        {
+          "number": 7,
+          "question_text": "... (7) ... written corpus",
+          "answer": "existing",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "existing"
+        },
+        {
+          "number": 8,
+          "question_text": "... (8) ... Most frequently           ... (10) ... use",
+          "answer": "(related) phrases",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "(related) phrases"
+        },
+        {
+          "number": 9,
+          "question_text": "used ... (9) ... of words.",
+          "answer": "meanings",
+          "acceptable_alternatives": [
+            "forms"
+          ],
+          "answer_as_printed_in_key": "meanings//forms"
+        },
+        {
+          "number": 10,
+          "question_text": "Most frequently           ... (10) ... use used ... (9) ... of",
+          "answer": "spoken",
+          "acceptable_alternatives": [
+            "real",
+            "oral"
+          ],
+          "answer_as_printed_in_key": "spoken//real//oral"
+        },
+        {
+          "number": 11,
+          "question_text": "........................................                                  ... (11) ...",
+          "answer": "noise",
+          "acceptable_alternatives": [
+            "pauses",
+            "noises and pauses"
+          ],
+          "answer_as_printed_in_key": "noise//pauses//noises and pauses"
+        },
+        {
+          "number": 12,
+          "question_text": "Why was this article written?",
+          "answer": "B",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "B"
+        }
+      ]
+    },
+    {
+      "id": "PracticeTest3-P2",
+      "test": "Practice Test 3",
+      "module": "Academic",
+      "passage_number": 2,
+      "title": "Moles happy as homes go underground",
+      "question_range": [
+        13,
+        26
+      ],
+      "passage": "READING PASSAGE 2 You should spend about 20 minutes on Questions 13-26 which are based on Reading Passage 2 below. Moles happy as homes go underground A The first anybody knew about Dutchman moles. Growing numbers of Europeans Frank Siegmund and his family was are burrowing below ground to create when workmen tramping through a field houses, offices, discos and shopping found a narrow steel chimney protruding malls. It is already proving a way of life in through the grass. Closer inspection extreme climates; in winter months in revealed a chink of sky-light window Montreal, Canada, for instance, citizens among the thistles, and when amazed can escape the cold in an underground investigators moved down the side of the complex complete with shops and even hill they came across a pine door health clinics. In Tokyo builders are complete with leaded diamond glass and planning a massive underground city to a brass knocker set into an underground be begun in the next decade, and building. The Siegmunds had managed underground shopping malls are already to live undetected for six years outside common in Japan, where 90 percent of the border town of Breda, in Holland. the population is squeezed into 20 They are the latest in a clutch of percent of the landspace. individualistic homemakers who have burrowed underground in search of D Building big commercial buildings tranquillity. underground can be a way to avoid disfiguring or threatening a beautiful or B Most, falling foul of strict building “environmentally sensitive” landscape. regulations, have been forced to Indeed many of the buildings which dismantle their individualistic homes and consume most land -such as cinemas, return to more conventional lifestyles. supermarkets, theatres, warehouses or But subterranean suburbia, Dutch-style, libraries -have no need to be on the is about to become respectable and surface since they do not need windows. chic. Seven luxury homes cosseted away inside a high earth-covered noise E There are big advantages, too, when it embankment next to the main Tilburg comes to private homes. A development city road recently went on the market for of 194 houses which would take up 14 $296,500 each. The foundations had yet hectares of land above ground would to be dug, but customers queued up to occupy 2.7 hectares below it, while the buy the unusual part-submerged number of roads would be halved. Under houses, whose back wall consists of a several metres of earth, noise is minimal grassy mound and whose front is a long and insulation is excellent. “We get 40 to glass gallery. 50 enquiries a week,” says Peter Carpenter, secretary of the British Earth C The Dutch are not the only would-be Sheltering Association, which builds similar homes in Britain. \"People see this Roberto Olivetti in 1969, it comprises as a way of building for the future.\" An 82 one-bedroomed apartments and underground dweller himself, Carpenter 12 maisonettes and forms a house/ has never paid a heating bill, thanks to hotel for Olivetti employees. It is built solar panels and natural insulation. into a hill and little can be seen from outside except a glass facade. Patnzia F In Europe the obstacle has been Vallecchi, a resident since 1992, says conservative local authorities and it is little different from living in a developers who prefer to ensure quick conventional apartment. sales with conventional mass produced housing. But the Dutch development was H Not everyone adapts so well, and in greeted with undisguised relief by South Japan scientists at the Shimizu Limburg planners because of Holland's Corporation have developed \"space chronic shortage of land. It was the creation\" systems which mix light, Tilburg architect Jo Hurkmans who hit on sounds, breezes and scents to the idea of making use of noise stimulate people who spend long embankments on main roads. His two- periods below ground. Underground floored, four-bedroomed, two- offices in Japan are being equipped bathroomed detached homes are now with \"virtual\" windows and mirrors, taking shape. \"They are not so much while underground departments in the below the earth as in it,\" he says. \"All the University of Minnesota have light will come through the glass front, periscopes to reflect views and light. which runs from the second floor ceiling to the ground. Areas which do not need I But Frank Siegmund and his family love much natural lighting are at the back. The their hobbit lifestyle. Their home living accommodation is to the front so evolved when he dug a cool room for nobody notices that the back is dark.\" his bakery business in a hill he had created. During a heatwave they took G In the US, where energy-efficient homes to sleeping there. \"We felt at peace became popular after the oil crisis of and so close to nature,\" he says. 1973, 10,000 underground houses have \"Gradually I began adding to the been built. A terrace of five homes, rooms. It sounds strange but we are Britain's first subterranean development, so close to the earth we draw strength is under way in Nottinghamshire. Italy's from its vibrations. Our children love it; outstanding example of subterranean not every child can boast of being architecture is the Olivetti residential watched through their playroom centre in Ivrea. Commissioned by windows by rabbits.",
+      "questions_instructions": "Questions 13-20 Reading Passage 2 has nine paragraphs (A-I). Choose the most suitable heading for each paragraph from the list of headings below. Write the appropriate numbers (i-xii) in boxes 13 20 on your answer sheet. Paragraph A has been done for you as an example. NB There are more headings than paragraphs so you will not use all of them. List of Headings i A designer describes his houses ii Most people prefer conventional housing iii Simulating a natural environment iv How an underground family home developed v Demands on space and energy are reduced vi The plans for future homes vii Worldwide examples of underground living accommodation viii Some buildings do not require natural light ix Developing underground services around the world x Underground living improves health xi Homes sold before completion xii An underground home is discovered Example Answer Paragraph A xii 13 Paragraph B 14 Paragraph C 15 Paragraph D 16 Paragraph E 17 Paragraph F 18 Paragraph G 19 Paragraph H 20 Paragraph I Questions 21-26 Complete the sentences below with words taken from the reading passage. Use NO MORE THAN THREE WORDS for each answer. Write your answers in boxes 21-26 on your answer sheet. 21 Many developers prefer mass-produced houses because they ... 22 The Dutch development was welcomed by ... 23 Hurkmans’ houses are built into ... 24 The Ivrea centre was developed for ... 25 Japanese scientists are helping people ... underground life. 26 Frank Siegmund’s first underground room was used for ...",
+      "questions": [
+        {
+          "number": 13,
+          "question_text": "Paragraph B",
+          "answer": "xi",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "xi"
+        },
+        {
+          "number": 14,
+          "question_text": "Paragraph C",
+          "answer": "ix",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "ix"
+        },
+        {
+          "number": 15,
+          "question_text": "Paragraph D",
+          "answer": "viii",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "viii"
+        },
+        {
+          "number": 16,
+          "question_text": "Paragraph E",
+          "answer": "v",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "v"
+        },
+        {
+          "number": 17,
+          "question_text": "Paragraph F",
+          "answer": "i",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "i"
+        },
+        {
+          "number": 18,
+          "question_text": "Paragraph G",
+          "answer": "vii",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "vii"
+        },
+        {
+          "number": 19,
+          "question_text": "Paragraph H",
+          "answer": "iii",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "iii"
+        },
+        {
+          "number": 20,
+          "question_text": "on your answer sheet. Paragraph A has been done for you as an example. NB There are more headings than paragraphs so you will not use all of them.",
+          "answer": "iv",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "iv"
+        },
+        {
+          "number": 21,
+          "question_text": "Many developers prefer mass-produced houses because they ...",
+          "answer": "sell (more) quickly",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "sell (more) quickly"
+        },
+        {
+          "number": 22,
+          "question_text": "The Dutch development was welcomed by ...",
+          "answer": "(South Limburg) planners",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "(South Limburg) planners"
+        },
+        {
+          "number": 23,
+          "question_text": "Hurkmans’ houses are built into ...",
+          "answer": "(road/noise) embankments",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "(road/noise) embankments"
+        },
+        {
+          "number": 24,
+          "question_text": "The Ivrea centre was developed for ...",
+          "answer": "Olivetti employees",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "Olivetti employees"
+        },
+        {
+          "number": 25,
+          "question_text": "Japanese scientists are helping people ... underground life.",
+          "answer": "adapt to",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "adapt to"
+        },
+        {
+          "number": 26,
+          "question_text": "Frank Siegmund’s first underground room was used for ...",
+          "answer": "his bakery business",
+          "acceptable_alternatives": [
+            "a cool room"
+          ],
+          "answer_as_printed_in_key": "his bakery business//a cool room"
+        }
+      ]
+    },
+    {
+      "id": "PracticeTest3-P3",
+      "test": "Practice Test 3",
+      "module": "Academic",
+      "passage_number": 3,
+      "title": "A Workaholic Economy",
+      "question_range": [
+        27,
+        38
+      ],
+      "passage": "READING PASSAGE 3 You should spend about 20 minutes on Questions 27-38 which are based on Reading Passage 3 below. A Workaholic Economy FOR THE first century or so of the increased production has been almost industrial revolution, increased entirel} decoupled from employment. productivity led to decreases in working Some firms are even downsizing as their hours. Employees who had been putting profits climb. “All things being equal, in 12-hour days, six days a week, found we”d be better off spreading around the their time on the job shrinking to 10 hours work,’ observes labour economist daily, then, finally, to eight hours, five Ronald G. Ehrenberg of Cornell days a week. Only a generation ago social University. planners worried about what people Yet a host of factors pushes employers would do with all this new-found free to hire fewer workers for more hours time. In the US, at least, it seems they and, at the same time, compels workers need not have bothered. to spend more time on the job. Most of Although the output per hour of work has those incentives involve what Ehrenberg more than doubled since 1945, leisure calls the structure of compensation: seems reserved largely for the quirks in the way salaries and benefits unemployed and underemployed. Those are organised that make it more who work full-time spend as much time profitable to ask 40 employees to labour on the job as they did at the end of World an extra hour each than to hire one more War II. In fact, working hours have worker to do the same 40-hour job. increased noticeably since 1970 — Professional and managerial employees perhaps because real wages have supply the most obvious lesson along stagnated since that year. Bookstores now these lines. Once people are on salary, abound with manuals describing how to their cost to a firm is the same whether manage time and cope with stress. they spend 35 hours a week in the office There are several reasons for lost leisure. or 70. Diminishing returns may Since 1979, companies have responded eventually set in as overworked to improvements in the business climate employees lose efficiency or leave for by having employees work overtime more arable pastures. But in the short rather than by hiring extra personnel, says run, the employer’s incentive is clear. economist Juliet B. Schor of Harvard Even hourly employees receive benefits - University. Indeed, the current economic such as pension contributions and medical recovery has gained a certain amount of insurance - that are not tied to the number notoriety for its “jobless” nature: of hours they work. Therefore, it is more Reprinted with permission. Copyright © 1994 by Scientific American, Inc. All rights reserved. Writing profitable for employers to work their crises take people away from the existing employees harder. workplace.’ Positive experiences with For all that employees complain about reduced hours have begun to change the long hours, they, too, have reasons not more-is-better culture at some to trade money for leisure. “People who companies, Schor reports. work reduced hours pay a huge penalty Larger firms, in particular, appear to be in career terms,” Schor maintains. “It”s more willing to experiment with flexible taken as a negative signal’ about their working arrangements... commitment to the firm.’ [Lotte] Bailyn It may take even more than changes in [of Massachusetts Institute of the financial and cultural structures of Technology] adds that many corporate employment for workers successfully to managers find it difficult to measure the trade increased productivity and money contribution of their underlings to a for leisure time, Schor contends. She firm’s well-being, so they use the number says the U.S. market for goods has of hours worked as a proxy for output. become skewed by the assumption of “Employees know this,” she says, and full-time, two-career households. they adjust their behavior accordingly. Automobile makers no longer “Although the image of the good worker manufacture cheap models, and is the one whose life belongs to the developers do not build the tiny company,” Bailyn says, “it doesn”t fit the bungalows that served the first postwar facts.’ She cites both quantitative and generation of home buyers. Not even the qualitative studies that show increased humblest household object is made productivity for part-time workers: they without a microprocessor. As Schor make better use of the time they have, and notes, the situation is a curious inversion they are less likely to succumb to fatigue in of the “appropriate technology” vision stressful jobs. Companies that employ more that designers have had for developing workers for less time also gain from the countries: U.S. goods are appropriate resulting redundancy, she asserts. “The extra only for high incomes and long hours. people can cover the contingencies that you know are going to happen, such as when Paul Walluh",
+      "questions_instructions": "Questions 27-32 Do the following statements agree with the views of the writer in Reading Passage 3? In boxes 27-32 write YES if the statement agrees with the views of the writer NO if the statement contradicts the views of the writer NOT GIVEN if it is impossible to say what the writer thinks about this Example Answer During the industrial revolution people worked harder. NOT GIVEN 27 Today, employees are facing a reduction in working hours. 28 Social planners have been consulted about US employment figures. 29 Salaries have not risen significantly since the 1970s. 30 The economic recovery created more jobs. 31 Bailyn’s research shows that part-time employees work more efficiently. 32 Increased leisure time would benefit two-career households. Questions 33-34 Choose the appropriate letters A-D and write them in boxes 33 and 34 on your answer sheet. 33 Bailyn argues that it is better for a company to employ more workers because A it is easy to make excess staff redundant. B crises occur if you are under-staffed. C people are available to substitute for absent staff. D they can project a positive image at work. 34 Schor thinks it will be difficult for workers in the US to reduce their working hours because A they would not be able to afford cars or homes. B employers are offering high incomes for long hours. C the future is dependent on technological advances. D they do not wish to return to the humble post-war era. Questions 35-38 The writer mentions a number of factors that have resulted, in employees working longer hours. Which FOUR of the following factors are mentioned? Write your answers (A-H) in boxes 35-38 on your answer sheet. List of Factors A Books are available to help employees cope with stress. B Extra work is offered to existing employees. C Increased production has led to joblessness. D Benefits and hours spent on the job are not linked. E Overworked employees require longer to do their work. F Longer hours indicate greater commitment to the firm. G Managers estimate staff productivity in terms of hours worked. H Employees value a career more than a family. WRITING",
+      "questions": [
+        {
+          "number": 27,
+          "question_text": "Today, employees are facing a reduction in working hours.",
+          "answer": "NO",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NO"
+        },
+        {
+          "number": 28,
+          "question_text": "Social planners have been consulted about US employment figures.",
+          "answer": "NOT GIVEN",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NOT GIVEN"
+        },
+        {
+          "number": 29,
+          "question_text": "Salaries have not risen significantly since the 1970s.",
+          "answer": "YES",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "YES"
+        },
+        {
+          "number": 30,
+          "question_text": "The economic recovery created more jobs.",
+          "answer": "NO",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NO"
+        },
+        {
+          "number": 31,
+          "question_text": "Bailyn’s research shows that part-time employees work more efficiently.",
+          "answer": "YES",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "YES"
+        },
+        {
+          "number": 32,
+          "question_text": "Increased leisure time would benefit two-career households.",
+          "answer": "NOT GIVEN",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NOT GIVEN"
+        },
+        {
+          "number": 33,
+          "question_text": "Bailyn argues that it is better for a company to employ more workers because",
+          "answer": "C",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "C"
+        },
+        {
+          "number": 34,
+          "question_text": "Schor thinks it will be difficult for workers in the US to reduce their working hours because",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 35,
+          "question_text": "",
+          "answer": "B",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "B"
+        },
+        {
+          "number": 36,
+          "question_text": "",
+          "answer": "D",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "D"
+        },
+        {
+          "number": 37,
+          "question_text": "",
+          "answer": "F",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "F"
+        },
+        {
+          "number": 38,
+          "question_text": "",
+          "answer": "G",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "G"
+        }
+      ]
+    },
+    {
+      "id": "PracticeTest4-P1",
+      "test": "Practice Test 4",
+      "module": "Academic",
+      "passage_number": 1,
+      "title": "Glass: Capturing the Dance of Light",
+      "question_range": [
+        1,
+        13
+      ],
+      "passage": "READING PASSAGE 1 You should spend about 20 minutes on Questions 1-13 which are based on Reading Passage 1 below GLASS CAPTURING THE DANCE OF LIGHT A Glass, in one form or another, has long been in noble service to humans As one of the most widely used of manufactured materials, and certainly the most versatile, it can be as imposing as a telescope mirror the width of a tennis court or as small and simple as a marble rolling across dirt The uses of this adaptable material have been broadened dramatically by new technologies glass fibre optics — more than eight million miles — carrying telephone and television signals across nations, glass ceramics serving as the nose cones of missiles and as crowns for teeth; tiny glass beads taking radiation doses inside the body to specific organs, even a new type of glass fashioned of nuclear waste in order to dispose of that unwanted material. B On the horizon are optical computers These could store programs and process information by means of light - pulses from tiny lasers - rather than electrons And the pulses would travel over glass fibres, not copper wire These machines could function hundreds of times faster than today’s electronic computers and hold vastly more information Today fibre optics are used to obtain a clearer image of smaller and smaller objects than ever before - even bacterial viruses. A new generation of optical shape the glass. In this way, the envelope instruments is emerging that can provide of a light bulb is made by a single detailed imaging of the inner workings machine at the rate of 66,000 an hour, as of cells. It is the surge in fibre optic use compared with 1,200 a day produced by and in liquid crystal displays that has set a team of four glassblowers. the U.S. glass industry (a 16 billion dollar business employing some 150,000 E The secret of the versatility of glass lies workers) to building new plants to meet in its interior structure. Although it is demand. rigid, and thus like a solid, the atoms are arranged in a random disordered fashion, C But it is not only in technology and characteristic of a liquid. In the melting commerce that glass has widened its process, the atoms in the raw materials horizons. The use of glass as art, a are disturbed from their normal position tradition spins back at least to Roman in the molecular structure; before they times, is also booming. Nearly can find their way back to crystalline everywhere, it seems, men and women arrangements the glass cools. This are blowing glass and creating works of looseness in molecular structure gives art. «I didn’t sell a piece of glass until the material what engineers call 1975,» Dale Chihuly said, smiling, for tremendous “formability” which allows in the 18 years since the end of the dry technicians to tailor glass to whatever spell, he has become one of the most they need. financially successful artists of the 20th century. He now has a new commission F Today, scientists continue to experiment - a glass sculpture for the headquarters with new glass mixtures and building building of a pizza company - for which designers test their imaginations with his fee is half a million dollars. applications of special types of glass. A London architect, Mike Davies, sees D But not all the glass technology that even more dramatic buildings using touches our lives is ultra-modern. molecular chemistry. “Glass is the great Consider the simple light bulb; at the turn building material of the future, the of the century most light bulbs were hand «dynamic skin»,’ he said. “Think of glass blown, and the cost of one was equivalent that has been treated to react to electric to half a day’s pay for the average worker. currents going through it, glass that will In effect, the invention of the ribbon change from clear to opaque at the push machine by Corning in the 1920s lighted of a button, that gives you instant a nation. The price of a bulb plunged. curtains. Think of how the tall buildings Small wonder that the machine has been in New York could perform a symphony called one of the great mechanical of colours as the glass in them is made achievements of all time. Yet it is very to change colours instantly.” Glass as simple: a narrow ribbon of molten glass instant curtains is available now, but the travels over a moving belt of steel in cost is exorbitant. As for the glass which there are holes. The glass sags changing colours instantly, that may through the holes and into waiting come true. Mike Davies’s vision may moulds. Puffs of compressed air then indeed be on the way to fulfilment. Adapted from “Glass: Capturing the Dance of Light” by William S. Ellis, National Geographic",
+      "questions_instructions": "Questions 1-5 Reading Passage 1 has six paragraphs (A-F). Choose the most suitable heading/or each paragraph from the list of headings below. Write the appropriate numbers (i-x) in boxes 1-5 on your answer sheet. Paragraph A has been done for you as an example. NB There are more headings than paragraphs so you will not use all of them. You may use any heading more at once. Example Answer Paragraph A x List of Headings i Growth in the market for glass crafts ii Computers and their dependence on glass iii What makes glass so adaptable iv Historical development of glass v Scientists’ dreams cost millions vi Architectural experiments with glass vii Glass art galleries flourish viii Exciting innovations in fibre optics ix A former glass technology x Everyday uses of glass 1 Paragraph B 2 Paragraph C 3 Paragraph D 4 Paragraph E 5 Paragraph F Questions 6-8 The diagram below shows the principle of Coming’s ribbon machine. Label the diagram by selecting NO MORE THAN THREE WORDS from the Reading Passage to fill each numbered space. Write your answers in boxes 6-8 on your answer sheet. Questions 9-13 Look at the list below of the uses of glass. According to the passage, state whether these uses exist today, will exist in the future or are not mentioned by the writer. In boxes 9-13 write A if the uses exist today B if the uses will exist in the future C if the uses are not mentioned by the writer 9 dental fittings 10 optical computers 11 sculptures 12 fashions 13 curtains",
+      "questions": [
+        {
+          "number": 1,
+          "question_text": "Paragraph B",
+          "answer": "viii",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "viii"
+        },
+        {
+          "number": 2,
+          "question_text": "Paragraph C",
+          "answer": "i",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "i"
+        },
+        {
+          "number": 3,
+          "question_text": "Paragraph D",
+          "answer": "ix",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "ix"
+        },
+        {
+          "number": 4,
+          "question_text": "Paragraph E",
+          "answer": "iii",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "iii"
+        },
+        {
+          "number": 5,
+          "question_text": "Paragraph F",
+          "answer": "vi",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "vi"
+        },
+        {
+          "number": 6,
+          "question_text": "",
+          "answer": "molten glass",
+          "acceptable_alternatives": [
+            "ribbon of glass",
+            "molten glass ribbon"
+          ],
+          "answer_as_printed_in_key": "molten glass//ribbon of glass//molten glass ribbon"
+        },
+        {
+          "number": 7,
+          "question_text": "",
+          "answer": "belt of steel",
+          "acceptable_alternatives": [
+            "steel belt",
+            "moving belt"
+          ],
+          "answer_as_printed_in_key": "belt of steel//steel belt//moving belt"
+        },
+        {
+          "number": 8,
+          "question_text": "",
+          "answer": "(lightbulb) moulds",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "(lightbulb) moulds"
+        },
+        {
+          "number": 9,
+          "question_text": "dental fittings",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 10,
+          "question_text": "optical computers",
+          "answer": "B",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "B"
+        },
+        {
+          "number": 11,
+          "question_text": "sculptures",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 12,
+          "question_text": "fashions",
+          "answer": "C",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "C"
+        },
+        {
+          "number": 13,
+          "question_text": "curtains",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        }
+      ]
+    },
+    {
+      "id": "PracticeTest4-P2",
+      "test": "Practice Test 4",
+      "module": "Academic",
+      "passage_number": 2,
+      "title": "Why some women cross the finish line ahead of men",
+      "question_range": [
+        14,
+        27
+      ],
+      "passage": "READING PASSAGE 2 You should spend about 20 minutes on Questions 14-27 which are based on Reading Passage 2 below Why some women cross the finish line ahead of men RECRUITMENT Selection, shows that while one in six The course is tougher but women are men who appear on interview shortlists staying the distance, reports Andrew get jobs, the figure rises to one in four Crisp. for women. B The study concentrated on applications A Women who apply for jobs in middle or for management positions in the $45,000 senior management have a higher success to $110,000 salary range and found that rate than men, according to an women are more successful than men in employment survey. But of course far both the private and public sectors Dr fewer of them apply for these positions. Elisabeth Marx from London-based NB The study, by recruitment consultants NB Selection described the findings as encouraging for women, in that they send E In Europe a recent feature of corporate a positive message to them to apply for life in the recession has been the de- interesting management positions. But layering of management structures. she added, “We should not lose sight of Sears said that this has halted progress the fact that significantly fewer women for women in as much as de-layering has apply for senior positions in comparison taken place either where women are with men.” working or in layers they aspire to. Sears also noted a positive trend from the C Reasons for higher success rates among recession, which has been the growing women are difficult to isolate. One number of women who have started up explanation suggested is that if a woman on their own. candidate manages to get on a shortlist, then she has probably already proved F In business as a whole, there are a herself to be an exceptional candidate. number of factors encouraging the Dr Marx said that when women apply prospect of greater equality in the for positions they tend to be better workforce. Demographic trends suggest qualified than their male counterparts but that the number of women going into are more selective and conservative in employment is steadily increasing. In their job search. Women tend to research addition a far greater number of women thoroughly before applying for positions are now passing through higher or attending interviews. Men, on the education, making them better qualified other hand, seem to rely on their ability to move into management positions. to sell themselves and to convince employers that any shortcomings they G Organisations such as the European have will not prevent them from doing a Women’s Management Development good job. Network provide a range of opportunities for women to enhance D Managerial and executive progress made their skills and contacts. Through a series by women is confirmed by the annual of both pan-European and national survey of boards of directors carried out workshops and conferences the barriers by Korn/Ferry/Carre/ Orban to women in employment are being International. This year the survey shows broken down. However, Ariane Berthoin a doubling of the number of women Antal, director of the International serving as non-executive directors Institute for Organisational Change of compared with the previous year. Archamps in France, said that there is However, progress remains painfully only anecdotal evidence of changes in slow and there were still only 18 posts recruitment patterns. And she said, “It”s filled by women out of a total of 354 non- still so hard for women to even get on to executive positions surveyed. Hilary shortlists -there are so many hurdles and Sears, a partner with Korn/Ferry, said, barriers.’ Antal agreed that there have “Women have raised the level of grades been some positive signs but said “Until we are employed in but we have still not there is a belief among employers, until broken through barriers to the top.” they value the difference, nothing will change.”",
+      "questions_instructions": "Questions 14-19 Reading Passage 2 has 7 paragraphs (A-G). State which paragraph discusses each of the points below. Write the appropriate letter (A-G) in boxes 14-19 on your answer sheet. Example Answer The salary range studied in the NB Selection survey. B 14 The drawbacks of current company restructuring patterns. 15 Associations that provide support for professional women. 16 The success rate of female job applicants for management positions. 17 Male and female approaches to job applications. 18 Reasons why more women are being employed in the business sector. 19 The improvement in female numbers on company management structures. Questions 20-23 The author makes reference to three consultants in the Reading Passage. Which of the list of points below do these consultants make? In boxes 20-23 write M if the point is made by Dr Marx S if the point is made by Hilary Sears A if the point is made by Ariane Berthoin Antal 20 Selection procedures do not favour women. 21 The number of female-run businesses is increasing. 22 Male applicants exceed female applicants for top posts. 23 Women hold higher positions now than they used to. Questions 24-27 Using NO MORE THAN THREE WORDS answer the following questions. Write your answers in boxes 24-27 on your answer sheet. 24 What change has there been in the number of women in top management positions detailed in the annual survey? 25 What aspect of company structuring has disadvantaged women? 26 What information tells us that more women are working nowadays? 27 Which group of people should change their attitude to recruitment?",
+      "questions": [
+        {
+          "number": 14,
+          "question_text": "The drawbacks of current company restructuring patterns.",
+          "answer": "E",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "E"
+        },
+        {
+          "number": 15,
+          "question_text": "Associations that provide support for professional women.",
+          "answer": "G",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "G"
+        },
+        {
+          "number": 16,
+          "question_text": "The success rate of female job applicants for management positions.",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 17,
+          "question_text": "Male and female approaches to job applications.",
+          "answer": "C",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "C"
+        },
+        {
+          "number": 18,
+          "question_text": "Reasons why more women are being employed in the business sector.",
+          "answer": "F",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "F"
+        },
+        {
+          "number": 19,
+          "question_text": "The improvement in female numbers on company management structures.",
+          "answer": "D",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "D"
+        },
+        {
+          "number": 20,
+          "question_text": "Selection procedures do not favour women.",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 21,
+          "question_text": "The number of female-run businesses is increasing.",
+          "answer": "S",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "S"
+        },
+        {
+          "number": 22,
+          "question_text": "Male applicants exceed female applicants for top posts.",
+          "answer": "M",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "M"
+        },
+        {
+          "number": 23,
+          "question_text": "Women hold higher positions now than they used to.",
+          "answer": "S",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "S"
+        },
+        {
+          "number": 24,
+          "question_text": "What change has there been in the number of women in top management positions detailed in the annual survey?",
+          "answer": "(it has) double(d)",
+          "acceptable_alternatives": [
+            "doubling"
+          ],
+          "answer_as_printed_in_key": "(it has) double(d)//doubling"
+        },
+        {
+          "number": 25,
+          "question_text": "What aspect of company structuring has disadvantaged women?",
+          "answer": "de-layering",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "de-layering"
+        },
+        {
+          "number": 26,
+          "question_text": "What information tells us that more women are working nowadays?",
+          "answer": "demographic trends",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "demographic trends"
+        },
+        {
+          "number": 27,
+          "question_text": "Which group of people should change their attitude to recruitment?",
+          "answer": "employers",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "employers"
+        }
+      ]
+    },
+    {
+      "id": "PracticeTest4-P3",
+      "test": "Practice Test 4",
+      "module": "Academic",
+      "passage_number": 3,
+      "title": "Population viability analysis",
+      "question_range": [
+        28,
+        39
+      ],
+      "passage": "READING PASSAGE 3 You should spend about 20 minutes on Questions 28-39 which are based on Reading Passage 3 below. Population viability analysis Part A To make political decisions about the extent and type of forestry in a region it is important to understand the consequences of those decisions. One tool for assessing the impact of forestry on the ecosystem is population viability analysis (PVA). This is a tool for predicting the probability that a species will become extinct in a particular region over a specific period. It has been successfully used in the United States to provide input into resource exploitation decisions and assist wildlife managers and there is now enormous potential for using population viability to assist wildlife management in Australia’s forests. A species becomes extinct when the last individual dies. This observation is a useful starting point for any discussion of extinction as it highlights the role of luck and chance in the extinction process. To make a prediction about extinction we need to understand the processes that can contribute to it and these fall into four broad categories which are discussed below. Part B A Early attempts to predict population viability were based on demographic uncertainty Whether an individual survives from one year to the next will largely be a matter of chance. Some pairs may produce several young in a single year while others may produce none in that same year. Small populations will fluctuate enormously because of the random nature of birth and death and these chance fluctuations can cause species extinctions even if, on average, the population size should increase. Taking only this uncertainty of ability to reproduce into account, extinction is unlikely if the number of individuals in a population is above about 50 and the population is growing. B Small populations cannot avoid a certain amount of inbreeding. This is particularly true if there is a very small number of one sex. For example, if there are only 20 individuals of a species and only one is a male, all future individuals in the species must be descended from that one male. For most animal species such individuals are less likely to survive and reproduce. Inbreeding increases the chance of extinction. C Variation within a species is the raw material upon which natural selection acts. Without genetic variability a species lacks the capacity to evolve and cannot adapt to changes in its environment or to new predators and new diseases. The loss of genetic diversity associated with reductions in population size will contribute to the likelihood of extinction. D Recent research has shown that other factors need to be considered. Australia’s environment fluctuates enormously from year to year. These fluctuations add yet another degree of uncertainty to the survival of many species. Catastrophes such as fire, flood, drought or epidemic may reduce population sizes to a small fraction of their average level. When allowance is made for these two additional elements of uncertainty the population size necessary to be confident of persistence for a few hundred years may increase to several thousand. Part C Beside these processes we need to bear in mind the distribution of a population. A species that occurs in five isolated places each containing 20 individuals will not have the same probability of extinction as a species with a single population of 100 individuals in a single locality. Where logging occurs (that is, the cutting down of forests for timber) forest- dependent creatures in that area will be forced to leave. Ground-dwelling herbivores may return within a decade. However, arboreal marsupials (that is animals which live in trees) may not recover to pre-logging densities for over a century. As more forests are logged, animal population sizes will be reduced further. Regardless of the theory or model that we choose, a reduction in population size decreases the genetic diversity of a population and increases the probability of extinction because of any or all of the processes listed above. It is therefore a scientific fact that increasing the area that is loaded in any region will increase the probability that forest-dependent animals will become extinct.",
+      "questions_instructions": "Questions 28-31 Do the following statements agree with the views of the writer in Part A of Reading Passage 3? In boxes 28-31 on your answer sheet write YES if the statement agrees with the writer NO if the statement contradicts the writer NOT GIVEN if it is impossible to say what the writer thinks about this Example Answer A link exist between the consequences of decisions and the decision making process itself. YES 28 Scientists are interested in the effect of forestry on native animals. 29 PVA has been used in Australia for many years. 30 A species is said to be extinct when only one individual exists. 31 Extinction is a naturally occurring phenomenon. Questions 32-35 These questions are based on Part B of Reading Passage 3. In paragraphs A to D the author describes four processes which may contribute to the extinction of a species. Match the list of processes (i-vi) to the paragraphs. Write the appropriate number (i-vi) in boxes 32-35 on your answer sheet. NB There are more processes than paragraphs so you will not use all of them. Processes 32 Paragraph A i Loss of ability to adapt ii Natural disasters 33 Paragraph B iii An imblance of the sexes 34 Paragraph C iv Human disasters 35 Paragraph D v Evolution vi The haphazard nature of reproduction Questions 36-38 Based on your reading of Part C, complete the sentences below with words taken from the passage. Use NO MORE THAN THREE WORDS for each answer. Write your answers in boxes 36-38 on your answer sheet. While the population of a species may be on the increase, there is always a chance that small isolated groups ... (36) ... Survival of a species depends on a balance between the size of a population and its ... (37) ... The likelihood that animals which live in forests will become extinct is increased when ... (38) ... Question 39 Choose the appropriate letter A-D and write it in box 39 on your answer sheet. 39 An alternative heading for the passage could be: A The protection of native flora and fauna B Influential factors in assessing survival probability C An economic rationale for the logging of forests D Preventive measures for the extinction of a species Writing WRITING",
+      "questions": [
+        {
+          "number": 28,
+          "question_text": "Scientists are interested in the effect of forestry on native animals.",
+          "answer": "YES",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "YES"
+        },
+        {
+          "number": 29,
+          "question_text": "PVA has been used in Australia for many years.",
+          "answer": "NO",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NO"
+        },
+        {
+          "number": 30,
+          "question_text": "A species is said to be extinct when only one individual exists.",
+          "answer": "NO",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NO"
+        },
+        {
+          "number": 31,
+          "question_text": "Extinction is a naturally occurring phenomenon.",
+          "answer": "NOT GIVEN",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NOT GIVEN"
+        },
+        {
+          "number": 32,
+          "question_text": "Paragraph A                                 i     Loss of ability to adapt ii    Natural disasters",
+          "answer": "vi",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "vi"
+        },
+        {
+          "number": 33,
+          "question_text": "Paragraph B iii   An imblance of the sexes",
+          "answer": "iii",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "iii"
+        },
+        {
+          "number": 34,
+          "question_text": "Paragraph C                                 iv    Human disasters",
+          "answer": "i",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "i"
+        },
+        {
+          "number": 35,
+          "question_text": "Paragraph D                                 v     Evolution vi    The haphazard nature of",
+          "answer": "ii",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "ii"
+        },
+        {
+          "number": 36,
+          "question_text": "chance that small isolated groups ... (36) ... Survival of a species depends on a balance between the size of a population",
+          "answer": "will/may not survive",
+          "acceptable_alternatives": [
+            "will/may/could become extinct"
+          ],
+          "answer_as_printed_in_key": "will/may not survive//will/may/could become extinct"
+        },
+        {
+          "number": 37,
+          "question_text": "and its ... (37) ... The likelihood that animals which live in forests will become extinct is",
+          "answer": "locality",
+          "acceptable_alternatives": [
+            "distribution"
+          ],
+          "answer_as_printed_in_key": "locality//distribution"
+        },
+        {
+          "number": 38,
+          "question_text": "increased when ... (38) ...",
+          "answer": "logging takes place/occurs",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "logging takes place/occurs"
+        },
+        {
+          "number": 39,
+          "question_text": "An alternative heading for the passage could be:",
+          "answer": "B",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "B"
+        }
+      ]
+    },
+    {
+      "id": "GT-Part1",
+      "test": "General Training",
+      "module": "General Training",
+      "passage_number": 1,
+      "title": "Your Moulmex Iron + Cambridge Coach Services (GT Part 1)",
+      "question_range": [
+        1,
+        14
+      ],
+      "passage": "PART ONE You are advised to spend 20 minutes on Questions 1-14. First, read the text below and answer Questions 1-8. YOUR MOULEX IRON D Pressing button This button activates a super shot of steam which momentarily gives you an additional 40g of steam when needed. Important: Do not use this more than five successive times. E Suits etc. It is possible to use this iron in a vertical position so that you can remove creases from A Filling the reservoir clothes on coathangers or from curtains. Your iron is designed to function using tap Turning the thermostat control and the steam water. However, it will last longer if you use button to maximum, hold the iron in a vertical distilled water. position close to the fabric but without - Always unplug the iron before filling the touching it. Hold down the pressing button for reservoir. a maximum of one second. The steam - Always empty the reservoir after use. produced is not always visible but is still able to remove creases. B Temperature and steam control Important: Hold the iron at a sufficient distance from silk and wool to avoid all risk of Your Moulex iron has two buttons which scorching Do not attempt to remove creases control the intensity of heat produced by the from an item of clothing that is being worn, iron. You can, therefore, adjust the always use a coathanger. temperature of the iron and the amount of steam being given off depending upon the F Auto-clean type of fabric being ironed. - Turn the steam control to the desired In order that your iron does not become furred intensity. up, Moulex have integrated an auto-clean - Turn the thermostat control to the desired system and we advise you to use it very temperature. regularly (1-2 times per month). - Turn the steam control to the off position. Important: If your iron produces droplets of - Fill the reservoir and turn the thermostat water instead of giving off steam, your control to maximum. temperature control is set too low. - As soon as the indicator light goes out, unplug the iron and, holding it over the sink, C Spray button turn the steam control to auto-clean. Any This button activates a jet of cold water which calcium deposits will be washed out by the allows you to iron out any unintentional steam. Continue the procedure until the creases. Press the button for one second. reservoir is empty. Part One Questions 1-4 Match the pictures below to the appropriate section in the instructions. Write the correct letter A-F in boxes 1-4 on your answer sheet. Questions 5-8 Answer the following questions on the Moulex iron using NO MORE THAN THREE WORDS. Write your answers in boxes 5-8 on your answer sheet. 5 What sort of water are you advised to use? 6 What factor makes you decide on the quantity of steam to use? 7 What should you do if your iron starts to drip water? 8 What could damage your iron if you do not clean it? Now, read the information below and answer Questions 9-14. CLASSIC TOURS - COACH BREAK INFORMATION Luggage We ask you to keep luggage down to one medium-sized suitcase per person, but a small holdall can also be taken on board the coach. Seat Allocation Requests for particular seats can be made on most coach breaks when booking, but since allocations are made on a first come first served basis, early booking is advisable. When bookings are made with us you will be offered the best seats that are available on the coach at that time. Travel Documents When you have paid your deposit we will send to you all the necessary documents and labels, so that you receive them in good time before the coach break departure date. Certain documents, for example air or boat tickets, may have to be retained and your driver or courier will then issue them to you at the relevant point. Special Diets If you require a special diet you must inform us at the time of booking with a copy of the diet. This will be notified to the hotel or hotels on your coach break, but on certain coach breaks the hotels used are tourist class and whilst offering value for money within the price range, they may not have the full facilities to cope with special diets. Any extra costs incurred must be paid to the hotel by yourself before departure from the hotel. Accommodation Many of our coach breaks now include, within the price, accommodation with private facilities, and this will be indicated on the coach break page. Other coach breaks have a limited number of rooms with private facilities which, subject to availability, can be reserved and guaranteed at the time of booking - the supplementary charge shown in the price panel will be added to your account. On any coach break there are only a limited number of single rooms. When a single room is available it may be subject to a supplementary charge and this will be shown on the brochure page. Entertainment Some of our hotels arrange additional entertainment which could include music, dancing, film shows, etc. The nature and frequency of the entertainment presented is at the discretion of the hotel and therefore not guaranteed and could be withdrawn if there is a lack of demand or insufficient numbers in the hotel. Part One Questions 9-14 Choose the appropriate letters A-D and write them in boxes 9-14 on your answer sheet. 9 If you want to sit at the front of the coach A ask when you get on the coach. B arrive early on the departure date. C book your seat well in advance. D avoid travelling at peak times. 10 Your air tickets A will be sent to your departure point. B must be collected before leaving. C will be enclosed with other documents. D may be held by your coach driver. 11 If you need a special diet you should A inform the hotel when you arrive. B pay extra with the booking. C tell the coach company. D book tourist class. 12 It may be necessary to pay extra for A a bathroom. B boat tickets. C additional luggage. D entertainment. 13 Entertainment is available A at all hotels. B if there is the demand. C upon request. D for an additional cost. 14 With every booking Classic Tours guarantee you will be able to A request high quality meals. B take hand luggage on the coach. C use your own personal bathroom. D see a film if you want to.",
+      "questions_instructions": "Questions 1-4 Match the pictures below to the appropriate section in the instructions. Write the correct letter A-F in boxes 1-4 on your answer sheet. Questions 5-8 Answer the following questions on the Moulex iron using NO MORE THAN THREE WORDS. Write your answers in boxes 5-8 on your answer sheet. 5 What sort of water are you advised to use? 6 What factor makes you decide on the quantity of steam to use? 7 What should you do if your iron starts to drip water? 8 What could damage your iron if you do not clean it? Now, read the information below and answer Questions 9-14. CLASSIC TOURS - COACH BREAK INFORMATION Luggage We ask you to keep luggage down to one medium-sized suitcase per person, but a small holdall can also be taken on board the coach. Seat Allocation Requests for particular seats can be made on most coach breaks when booking, but since allocations are made on a first come first served basis, early booking is advisable. When bookings are made with us you will be offered the best seats that are available on the coach at that time. Travel Documents When you have paid your deposit we will send to you all the necessary documents and labels, so that you receive them in good time before the coach break departure date. Certain documents, for example air or boat tickets, may have to be retained and your driver or courier will then issue them to you at the relevant point. Special Diets If you require a special diet you must inform us at the time of booking with a copy of the diet. This will be notified to the hotel or hotels on your coach break, but on certain coach breaks the hotels used are tourist class and whilst offering value for money within the price range, they may not have the full facilities to cope with special diets. Any extra costs incurred must be paid to the hotel by yourself before departure from the hotel. Accommodation Many of our coach breaks now include, within the price, accommodation with private facilities, and this will be indicated on the coach break page. Other coach breaks have a limited number of rooms with private facilities which, subject to availability, can be reserved and guaranteed at the time of booking - the supplementary charge shown in the price panel will be added to your account. On any coach break there are only a limited number of single rooms. When a single room is available it may be subject to a supplementary charge and this will be shown on the brochure page. Entertainment Some of our hotels arrange additional entertainment which could include music, dancing, film shows, etc. The nature and frequency of the entertainment presented is at the discretion of the hotel and therefore not guaranteed and could be withdrawn if there is a lack of demand or insufficient numbers in the hotel. Part One Questions 9-14 Choose the appropriate letters A-D and write them in boxes 9-14 on your answer sheet. 9 If you want to sit at the front of the coach A ask when you get on the coach. B arrive early on the departure date. C book your seat well in advance. D avoid travelling at peak times. 10 Your air tickets A will be sent to your departure point. B must be collected before leaving. C will be enclosed with other documents. D may be held by your coach driver. 11 If you need a special diet you should A inform the hotel when you arrive. B pay extra with the booking. C tell the coach company. D book tourist class. 12 It may be necessary to pay extra for A a bathroom. B boat tickets. C additional luggage. D entertainment. 13 Entertainment is available A at all hotels. B if there is the demand. C upon request. D for an additional cost. 14 With every booking Classic Tours guarantee you will be able to A request high quality meals. B take hand luggage on the coach. C use your own personal bathroom. D see a film if you want to.",
+      "questions": [
+        {
+          "number": 1,
+          "question_text": "",
+          "answer": "D",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "D"
+        },
+        {
+          "number": 2,
+          "question_text": "",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 3,
+          "question_text": "",
+          "answer": "C",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "C"
+        },
+        {
+          "number": 4,
+          "question_text": "",
+          "answer": "E",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "E"
+        },
+        {
+          "number": 5,
+          "question_text": "What sort of water are you advised to use?",
+          "answer": "distilled (water)",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "distilled (water)"
+        },
+        {
+          "number": 6,
+          "question_text": "What factor makes you decide on the quantity of steam to use?",
+          "answer": "the (type of) fabric",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "the (type of) fabric"
+        },
+        {
+          "number": 7,
+          "question_text": "What should you do if your iron starts to drip water?",
+          "answer": "turn up/increase temperature",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "turn up/increase temperature"
+        },
+        {
+          "number": 8,
+          "question_text": "What could damage your iron if you do not clean it?",
+          "answer": "calcium deposits",
+          "acceptable_alternatives": [
+            "furring up"
+          ],
+          "answer_as_printed_in_key": "calcium deposits//furring up"
+        },
+        {
+          "number": 9,
+          "question_text": "If you want to sit at the front of the coach",
+          "answer": "C",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "C"
+        },
+        {
+          "number": 10,
+          "question_text": "Your air tickets A will be sent to your departure point.",
+          "answer": "D",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "D"
+        },
+        {
+          "number": 11,
+          "question_text": "If you need a special diet you should",
+          "answer": "C",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "C"
+        },
+        {
+          "number": 12,
+          "question_text": "It may be necessary to pay extra for A a bathroom.",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 13,
+          "question_text": "Entertainment is available",
+          "answer": "B",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "B"
+        },
+        {
+          "number": 14,
+          "question_text": "With every booking Classic Tours guarantee you will be able to",
+          "answer": "B",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "B"
+        }
+      ]
+    },
+    {
+      "id": "GT-Part2",
+      "test": "General Training",
+      "module": "General Training",
+      "passage_number": 2,
+      "title": "International Students House (GT Part 2)",
+      "question_range": [
+        15,
+        29
+      ],
+      "passage": "PART TWO You are advised to spend 20 minutes on Questions 15-29. Questions 15-21 Look at the article Clubs for Students. Which club would you contact for each of the requirements below? Write the appropriate letter A-G in boxes 15-21 on your answer sheet. You may use each letter more than once. The first one has been done for you as an example. Example Answer You wish to go swimming at 7am every morning. G 15 You would like to take Spanish classes. 16 You want to join a club that has international branches. 17 You would like an opportunity to speak in public. 18 You would like to take part in amateur theatrical productions. 19 You want to visit some famous sites with a group of other students. 20 You are interested in finding out about part-time work. 21 You want to meet some English people who have started their careers. Part Two CLUBS FOR STUDENTS There are a variety of Clubs which provide There are branches around the world and 57 social and cultural activities for those wishing reciprocal clubs world-wide. Quarterly to meet others with similar interests from the magazine, literary lectures, annual music and same or from different national backgrounds. art competitions, and summer and winter programme of events for members. A Commonwealth Trust Membership fees overseas students aged 17- Organised discussion meetings, learned talks, 24 £47 per year + initial joining fee £23.50; cultural events excursions to places of interest others £70 per year + initial joining fee £35 and invitations to major British diary events (half price after July). Further information from Open to overseas visitors and students. the Membership Secretary. B Charles Peguy Centre E YMCA London Central French youth centre providing advice, support Facilities include photography art drama, and information to young Europeans aged pottery, language courses, badminton, between 18-30. Facilities include an squash, exercise to music, circuit training, information and advice service regarding sports clinic, fitness testing and other education, work placement and general activities. welfare rights. Moreover the centre holds a Hours weekdays 07.00-22.30, weekends database of jobs, accommodation and au pair 10.00-21.00. Membership fees: aged 16-17 placements specifically in London. Members £25 per year plus attendance charge of £1 30 may use a fax machine a copier and per visit; aged 18-19 £213 per year; aged 20- computers for CVs. 25 £366 per year Hours Monday: 14.00-17.00 Tuesday-Friday: 10.00-17.00 F London Inter-Varsity Club (IVC) Membership: £35 per year, plus £5 per month. IVC is an activities and social club with a varied range of events, from cycling and C Kensington Committee of drama to windsurfing and yoga. Most Friendship for Overseas Students members are young English professionals, but KCOF is the society for young people from all overseas visitors are welcome. The club countries. Each month there are some 40 arranges restaurant meals, dancing and parties, discos, visits to theatres, concerts, parties, weekends away around Britain, plus a walks and other gatherings where you will be weekly club night in a Covent Garden bar. able to meet lots of people. A new programme There are usually over 25 different events is sent each month directly to members (£5 to every week run by IVG members for IVC join in October, less later in the year). Events members. To find out more, telephone the are free or at low often reduced prices. Office club or write (Freepost) to the office. open 10.30-17.30 weekdays only G Central Club D Royal Overseas League Provides accommodation and club facilities. Open 365 days per year, this is a club with No membership fee. Coffee shop open for all facilities in London and Edinburgh with meals swimming pool (open 06.00), multi- restaurants, bars and accommodation. gym, hairdressing salon. Questions 22-29 Read the article on International Students House and look at the statements below. In boxes 22-29 on your answer sheet write TRUE if the statement is true FALSE if the statement is false NOT GIVEN if the information is not given in the passage The first one has been done for you as an example. Example Answer Answer The club is for overseas students only. FALSE 22 The club has long-term dormitory accommodation. 23 Membership must be renewed monthly. 24 The club provides subsidised restaurant meals. 25 The club is open to non-members on Tuesday evenings. 26 STA Travel help finance the Students Adviser. 27 The services of the Students Adviser are free to all club members. 28 You must make an appointment to see the Students Adviser. 29 There will be a surcharge for accommodation over the Christmas period. Part Two INTERNATIONAL Club Room. This is an opportunity for you to meet the staff and other club members, enjoy a free cup of coffee STUDENTS and find out all about what’s going on. You can take advantage of HOUSE special membership offers. (Useful tip: bring along 3 passport size International Students House is a photographs if you wish to take out unique club and accommodation membership.) centre for British and overseas students in London. It is located in the ADVICE SERVICE heart of London’s West End and is Thanks to the support of STA Travel close to all public transport facilities. and in association with LCOS (the ACCOMMODATION London Conference on Overseas Students) International Students * comfortable accommodation for up House now provides the service of an to 450 people in single, twin, 3/4 International Students Adviser. This bedded and multi-bedded rooms new welfare service is open to all * 44 self-contained flats for married students at London’s bona-fide students and families academic institutions. It aims to * long and short stays welcomed provide welfare support to help MEMBERSHIP students overcome any personal or practical difficulties they may be Club membership is open to all full- experiencing whilst studying in time students, professional trainees, Britain. One of the key features of the student nurses and au pairs. Advice Service is that the Adviser can Membership costs are kept to an be seen during the evenings until absolute minimum to enable the about 8 pm, Monday to Thursday. widest possible access. You can join for as little as one month and for up to CHRISTMAS & NEW YEAR one year at a time. Membership Unable to get home for Christmas? entitles you to use the various facilities How about joining in the fun at of the House. It has: International Students House! Check * restaurants out our special programme of activity * student bars and coffee shop taking place over the Christmas * study rooms period. Even come and stay - the * clubs and societies House will be offering reduced * aerobics and fitness training accommodation rates for students * discos, dance, jazz and cinema wishing to spend a few days in * travel and excursions and much London over Christmas. We’ll also more! The best way to check out all have an exciting New Year’s Eve we have on offer is to drop in any party so come and join us and ring in Tuesday evening between 7.15 pm the new year in the spirit of and 8.30 pm for Open House in the internationalism.",
+      "questions_instructions": "Questions 15-21 Look at the article Clubs for Students. Which club would you contact for each of the requirements below? Write the appropriate letter A-G in boxes 15-21 on your answer sheet. You may use each letter more than once. The first one has been done for you as an example. Example Answer You wish to go swimming at 7am every morning. G 15 You would like to take Spanish classes. 16 You want to join a club that has international branches. 17 You would like an opportunity to speak in public. 18 You would like to take part in amateur theatrical productions. 19 You want to visit some famous sites with a group of other students. 20 You are interested in finding out about part-time work. 21 You want to meet some English people who have started their careers. Part Two CLUBS FOR STUDENTS There are a variety of Clubs which provide There are branches around the world and 57 social and cultural activities for those wishing reciprocal clubs world-wide. Quarterly to meet others with similar interests from the magazine, literary lectures, annual music and same or from different national backgrounds. art competitions, and summer and winter programme of events for members. A Commonwealth Trust Membership fees overseas students aged 17- Organised discussion meetings, learned talks, 24 £47 per year + initial joining fee £23.50; cultural events excursions to places of interest others £70 per year + initial joining fee £35 and invitations to major British diary events (half price after July). Further information from Open to overseas visitors and students. the Membership Secretary. B Charles Peguy Centre E YMCA London Central French youth centre providing advice, support Facilities include photography art drama, and information to young Europeans aged pottery, language courses, badminton, between 18-30. Facilities include an squash, exercise to music, circuit training, information and advice service regarding sports clinic, fitness testing and other education, work placement and general activities. welfare rights. Moreover the centre holds a Hours weekdays 07.00-22.30, weekends database of jobs, accommodation and au pair 10.00-21.00. Membership fees: aged 16-17 placements specifically in London. Members £25 per year plus attendance charge of £1 30 may use a fax machine a copier and per visit; aged 18-19 £213 per year; aged 20- computers for CVs. 25 £366 per year Hours Monday: 14.00-17.00 Tuesday-Friday: 10.00-17.00 F London Inter-Varsity Club (IVC) Membership: £35 per year, plus £5 per month. IVC is an activities and social club with a varied range of events, from cycling and C Kensington Committee of drama to windsurfing and yoga. Most Friendship for Overseas Students members are young English professionals, but KCOF is the society for young people from all overseas visitors are welcome. The club countries. Each month there are some 40 arranges restaurant meals, dancing and parties, discos, visits to theatres, concerts, parties, weekends away around Britain, plus a walks and other gatherings where you will be weekly club night in a Covent Garden bar. able to meet lots of people. A new programme There are usually over 25 different events is sent each month directly to members (£5 to every week run by IVG members for IVC join in October, less later in the year). Events members. To find out more, telephone the are free or at low often reduced prices. Office club or write (Freepost) to the office. open 10.30-17.30 weekdays only G Central Club D Royal Overseas League Provides accommodation and club facilities. Open 365 days per year, this is a club with No membership fee. Coffee shop open for all facilities in London and Edinburgh with meals swimming pool (open 06.00), multi- restaurants, bars and accommodation. gym, hairdressing salon. Questions 22-29 Read the article on International Students House and look at the statements below. In boxes 22-29 on your answer sheet write TRUE if the statement is true FALSE if the statement is false NOT GIVEN if the information is not given in the passage The first one has been done for you as an example. Example Answer Answer The club is for overseas students only. FALSE 22 The club has long-term dormitory accommodation. 23 Membership must be renewed monthly. 24 The club provides subsidised restaurant meals. 25 The club is open to non-members on Tuesday evenings. 26 STA Travel help finance the Students Adviser. 27 The services of the Students Adviser are free to all club members. 28 You must make an appointment to see the Students Adviser. 29 There will be a surcharge for accommodation over the Christmas period. Part Two INTERNATIONAL Club Room. This is an opportunity for you to meet the staff and other club members, enjoy a free cup of coffee STUDENTS and find out all about what’s going on. You can take advantage of HOUSE special membership offers. (Useful tip: bring along 3 passport size International Students House is a photographs if you wish to take out unique club and accommodation membership.) centre for British and overseas students in London. It is located in the ADVICE SERVICE heart of London’s West End and is Thanks to the support of STA Travel close to all public transport facilities. and in association with LCOS (the ACCOMMODATION London Conference on Overseas Students) International Students * comfortable accommodation for up House now provides the service of an to 450 people in single, twin, 3/4 International Students Adviser. This bedded and multi-bedded rooms new welfare service is open to all * 44 self-contained flats for married students at London’s bona-fide students and families academic institutions. It aims to * long and short stays welcomed provide welfare support to help MEMBERSHIP students overcome any personal or practical difficulties they may be Club membership is open to all full- experiencing whilst studying in time students, professional trainees, Britain. One of the key features of the student nurses and au pairs. Advice Service is that the Adviser can Membership costs are kept to an be seen during the evenings until absolute minimum to enable the about 8 pm, Monday to Thursday. widest possible access. You can join for as little as one month and for up to CHRISTMAS & NEW YEAR one year at a time. Membership Unable to get home for Christmas? entitles you to use the various facilities How about joining in the fun at of the House. It has: International Students House! Check * restaurants out our special programme of activity * student bars and coffee shop taking place over the Christmas * study rooms period. Even come and stay - the * clubs and societies House will be offering reduced * aerobics and fitness training accommodation rates for students * discos, dance, jazz and cinema wishing to spend a few days in * travel and excursions and much London over Christmas. We’ll also more! The best way to check out all have an exciting New Year’s Eve we have on offer is to drop in any party so come and join us and ring in Tuesday evening between 7.15 pm the new year in the spirit of and 8.30 pm for Open House in the internationalism.",
+      "questions": [
+        {
+          "number": 15,
+          "question_text": "You would like to take Spanish classes.",
+          "answer": "E",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "E"
+        },
+        {
+          "number": 16,
+          "question_text": "You want to join a club that has international branches.",
+          "answer": "D",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "D"
+        },
+        {
+          "number": 17,
+          "question_text": "You would like an opportunity to speak in public.",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 18,
+          "question_text": "You would like to take part in amateur theatrical productions.",
+          "answer": "E",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "E"
+        },
+        {
+          "number": 19,
+          "question_text": "You want to visit some famous sites with a group of other students.",
+          "answer": "A",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "A"
+        },
+        {
+          "number": 20,
+          "question_text": "You are interested in finding out about part-time work.",
+          "answer": "B",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "B"
+        },
+        {
+          "number": 21,
+          "question_text": "You want to meet some English people who have started their careers.",
+          "answer": "F",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "F"
+        },
+        {
+          "number": 22,
+          "question_text": "The club has long-term dormitory accommodation.",
+          "answer": "T (TRUE)",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "T (TRUE)"
+        },
+        {
+          "number": 23,
+          "question_text": "Membership must be renewed monthly.",
+          "answer": "F (FALSE)",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "F (FALSE)"
+        },
+        {
+          "number": 24,
+          "question_text": "The club provides subsidised restaurant meals.",
+          "answer": "NG (NOT GIVEN)",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NG (NOT GIVEN)"
+        },
+        {
+          "number": 25,
+          "question_text": "The club is open to non-members on Tuesday evenings.",
+          "answer": "T (TRUE)",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "T (TRUE)"
+        },
+        {
+          "number": 26,
+          "question_text": "STA Travel help finance the Students Adviser.",
+          "answer": "T (TRUE)",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "T (TRUE)"
+        },
+        {
+          "number": 27,
+          "question_text": "The services of the Students Adviser are free to all club members.",
+          "answer": "NG (NOT GIVEN)",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NG (NOT GIVEN)"
+        },
+        {
+          "number": 28,
+          "question_text": "You must make an appointment to see the Students Adviser.",
+          "answer": "NG (NOT GIVEN)",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "NG (NOT GIVEN)"
+        },
+        {
+          "number": 29,
+          "question_text": "There will be a surcharge for accommodation over the Christmas period.",
+          "answer": "F (FALSE)",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "F (FALSE)"
+        }
+      ]
+    },
+    {
+      "id": "GT-Part3",
+      "test": "General Training",
+      "module": "General Training",
+      "passage_number": 3,
+      "title": "The Science and Technology Project Book - paper recycling (GT Part 3)",
+      "question_range": [
+        30,
+        41
+      ],
+      "passage": "PART THREE READING PASSAGE 3 You should spend about 20 minutes on Questions 30-41 which are based on the Reading Passage below. PAPER RECYCLING A Paper is different from other waste recycling, the community must also produce because it comes from a contribute. We need to accept a sustainable resource: trees. Unlike the change in the quality of paper prod- minerals and oil used to make plastics ucts; for example stationery may be and metals, trees are replaceable. less white and of a rougher texture. Paper is also biodegradable, so it There also needs to be support from does not pose as much threat to the the community for waste paper collec- environment when it is discarded. tion programs. Not only do we need to While 45 out of every 100 tonnes of make the paper available to collectors wood fibre used to make paper in but it also needs to be separated into Australia comes from waste paper, the different types and sorted from con- rest comes directly from virgin fibre taminants such as staples, paperclips, from forests and plantations. By world string and other miscellaneous items. standards this is a good performance C There are technical limitations to the since the world-wide average is 33 per amount of paper which can be recycled cent waste paper. Governments have and some paper products cannot be encouraged waste paper collection collected for re-use. These include and sorting schemes and at the same paper in the form of books and perma- time, the paper industry has re- nent records, photographic paper and sponded by developing new recycling paper which is badly contaminated. technologies that have paved the way The four most common sources of for even greater utilisation of used paper for recycling are factories and fibre. As a result, industry’s use of retail stores which gather large recycled fibres is expected to increase amounts of packaging material in at twice the rate of virgin fibre over the which goods are delivered, also offices coming years. which have unwanted business docu- B Already, waste paper constitutes 70% ments and computer output, paper of paper used for packaging and converters and printers and lastly advances in the technology required households which discard newspapers to remove ink from the paper have and packaging material. The paper allowed a higher recycled content in manufacturer pays a price for the newsprint and writing paper. To paper and may also incur the collection achieve the benefits of cost. Part Three D Once collected, the paper has to be bleaching agents. Before the recycled sorted by hand by people trained to fibres can be made into paper they recognise various types of paper. This must be refined or treated in such a is necessary because some types of way that they bond together. paper can only be made from particular E Most paper products must contain kinds of recycled fibre. The sorted some virgin fibre as well as recycled paper then has to be repulped or mixed fibres and unlike glass, paper cannot with water and broken down into its be recycled indefinitely. Most paper is individual fibres. This mixture is called down-cycled which means that a prod- stock and may contain a wide variety of uct made from recycled paper is of an contaminating materials, particularly if it inferior quality to the original paper. is made from mixed waste paper which Recycling paper is beneficial in that it has had little sorting. Various machin- saves some of the energy, labour and ery is used to remove other materials capital that goes into producing virgin from the stock. After passing through pulp. However, recycling requires the the repulping process, the fibres from use of fossil fuel, a non-renewable printed waste paper are grey in colour energy source, to collect the waste because the printing ink has soaked paper from the community and to into the individual fibres. This recycled process it to produce new paper. And material can only be used in products the recycling process still creates where the grey colour does not matter, emissions which require treatment such as cardboard boxes but if the grey before they can be disposed of safely. colour is not acceptable, the fibres Nevertheless, paper recycling is an must be de-inked. This involves adding important economical and environmen- chemicals such as caustic soda or tal practice but one which must be other alkalis, soaps and detergents, carried out in a rational and viable water-hardening agents such as cal- manner for it to be useful to both indus- cium chloride, frothing agents and try and the community.",
+      "questions_instructions": "Questions 30-36 Complete the summary below of the first two paragraphs of the Reading Passage. Choose ONE OR TWO WORDS from the Reading Passage for each answer. Write your answers in boxes 30-36 on your answer sheet. SUMMARY Example From the point of view of recycling, paper has two advantages over minerals and oil in that firstly it comes from a resource which is ... (30) ... and secondly it is less threatening to our environment when we throw it away because it is ... (31) ... Although Australia’s record in the re-use of waste paper is good, it is still necessary to use a combination of recycled fibre and ... (32) .. to make new paper. The paper industry has contributed positively and people have also been encouraged by ... (33) ... to collect their waste on a regular basis. One major difficulty is the removal of ink from used paper but ... (34) ... are being made in this area. However, we need to learn to accept paper which is generally of a lower ... (35) ... than before and to sort our waste paper by removing .. (36) .. before discarding it for collection. Questions 37-41 Look at paragraphs C, D, and E and, using the information in the passage, complete the flow chart below. Write your answers in boxes 37-41 on your answer sheet. Use ONE OR TWO WORDS for each answer. Waste paper collected from: The paper is then Factories Retail stores → (38) ............................................ ↓ (37) ............................................ Paper converters and printers Households and (39) ........................................... by adding water ↓ Chemicals are ← The fibres are then (41) ................................. added in order to (40) ........................................... Writing WRITING",
+      "questions": [
+        {
+          "number": 30,
+          "question_text": "in that firstly it comes from a resource which is ... (30) ... and secondly it is less threatening to our environment when we throw it away because it is ... (31) ... Although",
+          "answer": "sustainable",
+          "acceptable_alternatives": [
+            "replaceable"
+          ],
+          "answer_as_printed_in_key": "sustainable//replaceable"
+        },
+        {
+          "number": 31,
+          "question_text": "threatening to our environment when we throw it away because it is ... (31) ... Although Australia’s record in the re-use of waste paper is good, it is still necessary to use a",
+          "answer": "biodegradable",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "biodegradable"
+        },
+        {
+          "number": 32,
+          "question_text": "combination of recycled fibre and ... (32) .. to make new paper. The paper industry has contributed positively and people have also been encouraged by ... (33) ...",
+          "answer": "virgin fibre/pulp",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "virgin fibre/pulp"
+        },
+        {
+          "number": 33,
+          "question_text": "contributed positively and people have also been encouraged by ... (33) ... to collect their waste on a regular basis. One major difficulty is the removal of ink from",
+          "answer": "governments",
+          "acceptable_alternatives": [
+            "the government"
+          ],
+          "answer_as_printed_in_key": "governments//the government"
+        },
+        {
+          "number": 34,
+          "question_text": "used paper but ... (34) ... are being made in this area. However, we need to learn to accept paper which is generally of a lower ... (35) ... than before and to sort our waste paper by",
+          "answer": "advances",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "advances"
+        },
+        {
+          "number": 35,
+          "question_text": "paper which is generally of a lower ... (35) ... than before and to sort our waste paper by removing .. (36) .. before discarding it for collection.",
+          "answer": "quality",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "quality"
+        },
+        {
+          "number": 36,
+          "question_text": "removing .. (36) .. before discarding it for collection.",
+          "answer": "contaminants",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "contaminants"
+        },
+        {
+          "number": 37,
+          "question_text": "............................................ Paper converters and printers",
+          "answer": "offices",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "offices"
+        },
+        {
+          "number": 38,
+          "question_text": "Retail stores                                       →   (38) ............................................",
+          "answer": "sorted",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "sorted"
+        },
+        {
+          "number": 39,
+          "question_text": "........................................... by adding water",
+          "answer": "(re)pulped",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "(re)pulped"
+        },
+        {
+          "number": 40,
+          "question_text": "...........................................",
+          "answer": "de-ink/remove ink",
+          "acceptable_alternatives": [
+            "make white"
+          ],
+          "answer_as_printed_in_key": "de-ink/remove ink//make white"
+        },
+        {
+          "number": 41,
+          "question_text": ".................................              added in order to (40) ...........................................",
+          "answer": "refined",
+          "acceptable_alternatives": [],
+          "answer_as_printed_in_key": "refined"
+        }
+      ]
+    }
+  ]
+}
